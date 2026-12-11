@@ -165,6 +165,11 @@ is at `loot-midget/bl2_save_edit.py` instead.)
 - `loot-midget/bl2_save_edit.py` — save editor (used for the overflow fix)
 - `*.sh` — the launchers in the table above
 
+## License
+
+This project is licensed under the GNU General Public License v3.0 - see [LICENSE](LICENSE).
+The Gearbox / 2K material listed below is not covered by it.
+
 ## Credits
 
 - The save-file reading code in `borderlands/` is adapted from
