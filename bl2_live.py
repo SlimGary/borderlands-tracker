@@ -1662,7 +1662,7 @@ def _log_error(note: str) -> None:
     import traceback
     path = os.path.join(HERE, 'bl2_live_error.log')
     try:
-        with open(path, 'a') as fh:
+        with open(path, 'a', encoding='utf-8') as fh:
             fh.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {note}\n{traceback.format_exc()}")
     except OSError:
         pass

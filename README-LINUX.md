@@ -121,9 +121,36 @@ For the overlay to sit on top of the game, set BL2 to **Windowed Borderless**
 
 ## 3. Requirements
 
-- `python3` (3.8+)
-- Tkinter for the window surfaces: `sudo apt install python3-tk` (Debian/Ubuntu)
+- `python3` (3.8+) — on Windows, the python.org installer (see *Windows* below)
+- Tkinter for the window surfaces: `sudo apt install python3-tk` (Debian/Ubuntu); bundled on Windows
 - Nothing else — no pip installs. The decoder is bundled.
+
+### Windows
+
+Everything works on Windows too, with the same features:
+
+1. Install Python 3 from <https://www.python.org/downloads/> (tick **"Add python.exe to PATH"**;
+   Tkinter comes with it).
+2. Download the project (green **Code** button on GitHub → **Download ZIP**, then extract it).
+3. Double-click a launcher. Each `.sh` script has a `.bat` twin with the same arguments:
+
+| Windows | Linux | What it does |
+|---|---|---|
+| `serve.bat` | `./serve.sh` | web dashboard only, on `http://127.0.0.1:8788/` |
+| `screen.bat` | `./screen.sh` | fills a spare monitor and serves the dashboard |
+| `live.bat` | `./live.sh` | small always-on-top panel |
+| `hud.bat` | `./hud.sh` | console view (shows the error if a window does not appear) |
+| `watch.bat` | `./watch.sh` | scrolling log of changes |
+| `monitor.bat` | `./monitor.sh` | list your monitors |
+| `bl2_ca.bat` | `./bl2_ca.sh` | one-off report (`bl2_ca.bat --list-saves`, ...) |
+
+- Saves are found in your **Documents** folder wherever it lives (moved to another drive or
+  OneDrive included), and Steam wherever it is installed (read from the registry).
+- The first time `serve.bat` runs, Windows Firewall asks whether to allow Python: allow it on
+  **private networks** to open the dashboard from your phone; you can refuse if you only use
+  this PC.
+- `screen.bat` and `live.bat` run without a console window; if nothing appears, run `hud.bat`
+  or look at `bl2_live_error.log`.
 
 ## 4. Locked challenges — do not trust the count
 
@@ -169,7 +196,7 @@ is at `loot-midget/bl2_save_edit.py` instead.)
 - `steam_zones/*.json` — where each achievement is earned, per game (hand-written, with sources)
 - `i18n.py`, `fr_challenges.py` — French/English text
 - `loot-midget/bl2_save_edit.py` — save editor (used for the overflow fix)
-- `*.sh` — the launchers in the table above
+- `*.sh` — the launchers in the table above; `*.bat` — the same for Windows
 
 ## License
 

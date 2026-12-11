@@ -172,9 +172,26 @@ def read_kv(path: str) -> Dict[str, Any]:
 # locating the files
 # --------------------------------------------------------------------------
 
+def _windows_steam_dirs() -> List[str]:
+    """Where Steam is installed on Windows, as the registry says (it is often not C:\\Program Files)."""
+    if os.name != 'nt':
+        return []
+    import winreg
+    found = []
+    for hive, key, value in ((winreg.HKEY_CURRENT_USER, r'Software\Valve\Steam', 'SteamPath'),
+                             (winreg.HKEY_LOCAL_MACHINE, r'SOFTWARE\WOW6432Node\Valve\Steam', 'InstallPath'),
+                             (winreg.HKEY_LOCAL_MACHINE, r'SOFTWARE\Valve\Steam', 'InstallPath')):
+        try:
+            with winreg.OpenKey(hive, key) as k:
+                found.append(os.path.normpath(winreg.QueryValueEx(k, value)[0]))
+        except OSError:
+            pass
+    return found
+
+
 def steam_roots() -> List[str]:
     seen, roots = set(), []
-    for raw in STEAM_ROOTS:
+    for raw in _windows_steam_dirs() + STEAM_ROOTS:
         path = os.path.expandvars(os.path.expanduser(raw))
         if '%' in path or not os.path.isdir(os.path.join(path, 'appcache', 'stats')):
             continue

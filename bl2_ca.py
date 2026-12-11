@@ -305,9 +305,27 @@ def _is_steamid(name: str) -> bool:
     return len(name) == 17 and name.isdigit() and name.startswith('7656')
 
 
+def _windows_documents() -> Optional[str]:
+    """The real Documents folder on Windows, wherever the user moved it."""
+    if os.name != 'nt':
+        return None
+    try:
+        import ctypes
+        buf = ctypes.create_unicode_buffer(260)
+        if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, buf) == 0:   # 5 = CSIDL_PERSONAL
+            return buf.value or None
+    except (OSError, AttributeError):
+        pass
+    return None
+
+
 def find_saves() -> List[str]:
     """All detected saves, most recently written first (that is the one being played)."""
     found: List[str] = []
+    docs = _windows_documents()
+    if docs:
+        found.extend(glob.glob(os.path.join(glob.escape(docs), 'My Games', 'Borderlands 2', 'WillowGame',
+                                            'SaveData', '*', '*.sav')))
     for pattern in SAVE_GLOBS:
         found.extend(glob.glob(os.path.expandvars(os.path.expanduser(pattern)), recursive=True))
     return sorted({os.path.normpath(p) for p in found}, key=_safe_mtime, reverse=True)
@@ -320,7 +338,7 @@ def resolve_save(explicit: Optional[str]) -> str:
         return os.path.normpath(os.environ['BL2_SAVE'])
     if os.path.exists(CONFIG):
         try:
-            with open(CONFIG) as fh:
+            with open(CONFIG, encoding='utf-8') as fh:
                 cfg = json.load(fh)
             if cfg.get('save'):
                 return os.path.normpath(os.path.expanduser(cfg['save']))
@@ -552,7 +570,7 @@ def load_snapshot(save: str) -> Optional[Dict[str, Any]]:
     if not os.path.exists(path):
         return None
     try:
-        with open(path) as fh:
+        with open(path, encoding='utf-8') as fh:
             return json.load(fh)
     except (OSError, ValueError):
         return None
@@ -560,7 +578,7 @@ def load_snapshot(save: str) -> Optional[Dict[str, Any]]:
 
 def save_snapshot(save: str, state: Dict[str, Any]) -> None:
     os.makedirs(STATE_DIR, exist_ok=True)
-    with open(snapshot_path(save), 'w') as fh:
+    with open(snapshot_path(save), 'w', encoding='utf-8') as fh:
         json.dump(state, fh, indent=1)
 
 
@@ -715,7 +733,7 @@ def main() -> int:
     lang = args.lang
     if not lang:
         try:
-            with open(CONFIG) as fh:
+            with open(CONFIG, encoding='utf-8') as fh:
                 lang = json.load(fh).get('lang')
         except (OSError, ValueError):
             lang = None
@@ -758,7 +776,7 @@ def main() -> int:
     if not args.no_snapshot:
         save_snapshot(save, state)
     if args.json:
-        with open(args.json, 'w') as fh:
+        with open(args.json, 'w', encoding='utf-8') as fh:
             json.dump(state, fh, indent=1)
     return 0
 
