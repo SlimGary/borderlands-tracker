@@ -1,0 +1,173 @@
+# BL2 — Challenge Accepted tracker (Linux / Proton)
+
+A live tracker for the Borderlands 2 achievement **Challenge Accepted**
+(complete all 114 base-game non-level-specific challenges).
+It reads your save file and shows **only what is still missing**, live, while you play.
+
+Interface language is **French by default** (`--lang en` for English).
+
+## 1. Find your save (game running through Proton)
+
+With Proton/Steam the save lives *inside the game's Windows prefix*:
+
+```
+~/.local/share/Steam/steamapps/compatdata/49520/pfx/drive_c/users/steamuser/
+        My Documents/My Games/Borderlands 2/WillowGame/SaveData/<SteamID64>/Save000N.sav
+```
+
+(`49520` is the BL2 AppID. Flatpak Steam uses
+`~/.var/app/com.valvesoftware.Steam/data/Steam/...`; Snap uses
+`~/snap/steam/common/.local/share/Steam/...` — all are searched automatically.)
+
+The tracker already looks in every one of those places, plus a Windows partition
+mounted on this box, plus `~/bl2saves/**/*.sav`. So just run it:
+
+```bash
+./bl2_ca.sh --list-saves        # every character found, most recently written first
+```
+
+If your save is somewhere unusual, pin it explicitly:
+
+```bash
+./bl2_ca.sh --save "~/.local/share/Steam/steamapps/compatdata/49520/pfx/drive_c/users/steamuser/My Documents/My Games/Borderlands 2/WillowGame/SaveData/76561198.../Save0005.sav"
+```
+
+## 2. Run it
+
+| Command | What you get |
+|---|---|
+| `./bl2_ca.sh` | one-off report: remaining list, closest-to-done first |
+| `./bl2_ca.sh --brief` | one line (good for scripts/logs) |
+| `./bl2_ca.sh --blockers` | only the challenges hidden until you unlock another |
+| `./bl2_ca.sh --by-category` | grouped by category instead of closest-first |
+| `./bl2_ca.sh --all` | include the ones already done |
+| `./bl2_ca.sh --list-saves` | every character + progress → play the one furthest along |
+
+### Live while playing
+
+| Command | Surface |
+|---|---|
+| `./screen.sh` | fills a spare monitor (default monitor 2), big and opaque; serves the dashboard on `http://127.0.0.1:8788/` |
+| `./screen.sh 3` | same, on monitor 3 |
+| `./live.sh` | small floating always-on-top panel, for the screen you play on |
+| `./serve.sh` | **no window** — dashboard only on `http://127.0.0.1:8788/`; open it (F11) on any screen or your phone (prints a LAN URL) |
+| `./hud.sh` | console view that redraws in place — works over SSH, and is the one to run if a window does not appear (it prints the error) |
+| `./watch.sh` | scrolling log of changes while you play |
+| `./monitor.sh` | list your monitors if you are not sure which number to give `screen.sh` |
+
+The overlay/HUD needs a graphical session (`DISPLAY` or `WAYLAND_DISPLAY`).
+Over SSH with no display, use `serve.sh` (open the URL in a browser on your phone)
+or `hud.sh`.
+
+### Steam achievements tab
+
+The web dashboard (`./serve.sh`, `./screen.sh`) has two tabs: **Challenges** and
+**Steam achievements**. The Steam tab covers every Borderlands game found in your Steam cache,
+with one button per game: Borderlands GOTY Enhanced and the original GOTY, Borderlands 2,
+The Pre-Sequel, Borderlands 3, Tiny Tina's Wonderlands and Borderlands 4 (DLC achievements
+included). Direct link: `http://127.0.0.1:8788/?tab=steam&game=bl3&sort=zone`
+(`game` = `bl1e`, `bl1`, `bl2`, `tps`, `bl3`, `ttw`, `bl4`).
+
+- Read from the local Steam client cache (`<Steam>/appcache/stats/UserGameStats*_<appid>.bin`):
+  no API key, no login, works with a private profile. The Steam account is taken from the
+  BL2 save's `SaveData/<SteamID64>/` folder.
+- A game's achievements are only readable once it has been launched through Steam on this
+  machine (Steam writes `UserGameStatsSchema_<appid>.bin` then; owning or installing the game is
+  not enough). Until then its button is greyed out, and clicking it explains what to do: launch
+  the game once, quit, and it appears within a minute. Not your game? Hide it with its `×`.
+- Don't care about a game (say the original BL1 next to the Enhanced one)? Hover its button and
+  click the `×` to hide it; "Show hidden games" brings them back. Like the other choices, this is
+  remembered per browser/device.
+- **Hidden achievements** are listed too, with their real name and description, blurred
+  until you hover or tap the card (no accidental spoilers).
+- **Sort by rarity**: locked ones most-common first (global unlock rate from Steam, fetched
+  anonymously once a day per game and cached in `state/`; nothing about you is sent).
+- **Sort by zone**: what is left in each map, planet region or DLC, in game order, with a hint
+  on where and how to get it. Missable ones are flagged. An achievement tied to several maps is
+  listed under each of them. The game, the sort and the tab are remembered on that device.
+- Steam has no zone data: the mapping is hand-written in `steam_zones/<game>.json`
+  (`zones`, `places`, plus the `sources` it was checked against and the `uncertain` entries).
+  Fix a location there - the dashboard picks the change up on its next refresh.
+- Each game gets its own colours plus its logo and banner, taken from Steam's local library
+  cache (`appcache/librarycache/<appid>/`) and served by the dashboard at `/art/<appid>/logo|hero`.
+  The Challenges tab uses the Borderlands 2 art.
+- Easter egg: a little yellow one-wheeled robot rolls across the web page after every 3 minutes
+  spent looking at it (hidden tabs do not count). Click him. Can't wait? Type `cl4p` on the page,
+  or open it with `?cl4p`. He rushes in from either side, brakes, says his line and leaves.
+  Want your own animation instead of the drawn robot? Drop a looping file in `assets/` named
+  `cl4p.webp`, `cl4p.gif`, `cl4p.png` (APNG) or `cl4p.webm` (transparent video). It is shown in
+  his place, about 165 px tall, and still rolls across, talks and reacts to clicks. A `.webm`
+  can come with `assets/cl4p.json` (`{"fps": 29.97, "x": [...]}`: the robot's horizontal position
+  in each frame, 0 = left edge, 1 = right edge): he then crosses the window exactly as in the clip,
+  sometimes mirrored. Any art you
+  use there is yours to bring; nothing is shipped with the tracker.
+- The cache is refreshed by Steam when it syncs the game stats - usually right away,
+  sometimes only when the game closes.
+
+Console: `python3 steam_achievements.py --list-games`, then
+`python3 steam_achievements.py --game bl3 --by-zone` (`--all` to include unlocked ones,
+`--offline` to skip the unlock rates, `--lang en`).
+
+### Proton / borderless
+
+For the overlay to sit on top of the game, set BL2 to **Windowed Borderless**
+(in-game: Options → Video → Window Mode). Exclusive fullscreen hides any overlay.
+
+## 3. Requirements
+
+- `python3` (3.8+)
+- Tkinter for the window surfaces: `sudo apt install python3-tk` (Debian/Ubuntu)
+- Nothing else — no pip installs. The decoder is bundled.
+
+## 4. Locked challenges — do not trust the count
+
+25 of the 114 are invisible in-game until something else happens: 15 need another challenge at
+level 1, **two only at level 5** (`Shotgun Sniper` needs `Open Wide!` at level 5 = 750 shotgun
+kills; `Catch-a-Rocket!` needs `Splish Splash` at level 5 = 200), and 8 need a map visit.
+
+A still-locked challenge **is never counted as done**, even when its own counter is already past
+the target — the game does not list it, so the achievement cannot credit it. The tracker keeps
+them in a dedicated block instead, with the blocker's live progress, and prints `-> already at
+210/10` when a single unlock would complete them instantly:
+
+```
+UNLOCK WORK REQUIRED (1) - these are invisible in the game until the blocker
+reaches its tier, and they hold the achievement back:
+* Shotgun Sniper   needs Open Wide! [Shotgun] at level 5: 750 on its counter, you are at 569/750
+    -> already at 210/10 (2100%) - it will complete by itself the moment it unlocks
+```
+
+`./bl2_ca.sh --blockers` shows only this block. `./watch.sh` prints an `UNLOCKED` line the moment
+a blocker tier is reached.
+
+## 5. "My counters are wrapped"
+
+If a challenge counter overflows past its target the game reads it as negative and
+**blocks the achievement**. The report flags these as *compteur(s) dépassé(s)*.
+Close the game, back up the save, then fix:
+
+```bash
+cp SAVE SAVE.bak
+python3 bl2_save_edit.py --fix-challenge-overflow SAVE SAVE.fixed
+mv SAVE.fixed SAVE
+```
+
+(If you are running from the source workspace rather than this bundle, the helper
+is at `loot-midget/bl2_save_edit.py` instead.)
+
+## 6. Files
+
+- `bl2_ca.py` — the tracker (reads the save, computes remaining challenges)
+- `bl2_live.py` — live surfaces: `--overlay`, `--hud`, `--serve`
+- `steam_achievements.py` — Steam achievements of every Borderlands game, from the local Steam cache
+- `steam_zones/*.json` — where each achievement is earned, per game (hand-written, with sources)
+- `i18n.py`, `fr_challenges.py` — French/English text
+- `loot-midget/bl2_save_edit.py` — save editor (used for the overflow fix)
+- `*.sh` — the launchers in the table above
+
+## Credits
+
+- The save-file reading code in `borderlands/` is adapted from
+  [apocalyptech/borderlands2](https://github.com/apocalyptech/borderlands2) (GPL-3.0).
+- Borderlands, Claptrap and the BL3 loading-screen clip used in `assets/cl4p.webm` belong to
+  Gearbox Software / 2K. This is an unofficial fan tool, not affiliated with them.

@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local data: your own saves' snapshots and cached Steam stats
+state/
+
+# Built archive to hand out
+*.zip

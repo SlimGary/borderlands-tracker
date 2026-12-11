@@ -1,0 +1,616 @@
+{
+ "zones": [
+  {
+   "key": "story",
+   "en": "Main Story",
+   "fr": "Histoire principale",
+   "kind": "story"
+  },
+  {
+   "key": "fadefields",
+   "en": "The Fadefields",
+   "fr": "The Fadefields",
+   "kind": "map"
+  },
+  {
+   "key": "terminus_range",
+   "en": "Terminus Range",
+   "fr": "Terminus Range",
+   "kind": "map"
+  },
+  {
+   "key": "carcadia_burn",
+   "en": "Carcadia Burn",
+   "fr": "Carcadia Burn",
+   "kind": "map"
+  },
+  {
+   "key": "dominion",
+   "en": "Dominion",
+   "fr": "Dominion",
+   "kind": "map"
+  },
+  {
+   "key": "dlc_stone_demon",
+   "en": "Bounty Pack 2: Legend of the Stone Demon",
+   "fr": "Bounty Pack 2: Legend of the Stone Demon",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_mad_ellie",
+   "en": "Story Pack 1: Mad Ellie and the Vault of the Damned",
+   "fr": "Story Pack 1: Mad Ellie and the Vault of the Damned",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_zane",
+   "en": "Bounty Pack 3: A Zane to Kill For",
+   "fr": "Bounty Pack 3: A Zane to Kill For",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_murders",
+   "en": "Bounty Pack 4: Murders and Acquisitions",
+   "fr": "Bounty Pack 4: Murders and Acquisitions",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_amara",
+   "en": "Bounty Pack 5: Amara and the Vile Shadows",
+   "fr": "Bounty Pack 5: Amara and the Vile Shadows",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_fl4k",
+   "en": "Story Pack 2: FL4K and the Last Resort",
+   "fr": "Story Pack 2: FL4K and the Last Resort",
+   "kind": "dlc"
+  },
+  {
+   "key": "anywhere",
+   "en": "Anywhere",
+   "fr": "Partout",
+   "kind": "any"
+  }
+ ],
+ "places": {
+  "Achievement_00": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_01": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "A new character created after the story starts at level 30 and pops it instantly.",
+   "hint_fr": "Un nouveau perso créé après l'histoire démarre niveau 30 et le débloque direct.",
+   "missable": false
+  },
+  "Achievement_02": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Main + side missions get you most of the way; top up with contracts or Primordial Vaults.",
+   "hint_fr": "Missions principales et secondaires suffisent presque ; complète avec contrats ou Primordial Vaults.",
+   "missable": false
+  },
+  "Achievement_03": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "After the story, finish the UVH 1-4 challenges and the UVH missions.",
+   "hint_fr": "Après l'histoire, termine les défis UVH 1 à 4 et les missions UVH.",
+   "missable": false
+  },
+  "Achievement_04": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Mostly from mission and challenge reward boxes (Equipment menu).",
+   "hint_fr": "Surtout via les caisses de récompense de missions et défis (menu Équipement).",
+   "missable": false
+  },
+  "Achievement_05": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "6 come from story missions, the rest from reaching level 50 with each class (+ free DLC vehicle).",
+   "hint_fr": "6 viennent de l'histoire, le reste en montant chaque classe niveau 50 (+ véhicule DLC gratuit).",
+   "missable": false
+  },
+  "Achievement_06": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "9 slots: 4 weapons, Repkit, Ordnance, Class Mod, Shield, Enhancement. Stash spares in the Bank.",
+   "hint_fr": "9 emplacements : 4 armes, Repkit, Ordnance, Class Mod, bouclier, Enhancement. Stocke à la banque.",
+   "missable": false
+  },
+  "Achievement_07": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Assault Rifles is the easiest category; Primordial Vaults help farm kills.",
+   "hint_fr": "Les fusils d'assaut sont la catégorie la plus simple ; les Primordial Vaults aident à farmer.",
+   "missable": false
+  },
+  "Achievement_08": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Every challenge of one brand is needed; Jakobs is the easiest.",
+   "hint_fr": "Il faut tous les défis d'une marque ; Jakobs est la plus simple.",
+   "missable": false
+  },
+  "Achievement_09": {
+   "zones": [
+    "fadefields",
+    "terminus_range",
+    "carcadia_burn"
+   ],
+   "hint_en": "53 activities: silos, safehouses, crawlers, Auger mines, Order bunkers, Ripper drill sites.",
+   "hint_fr": "53 activités : silos, safehouses, crawlers, mines Auger, bunkers de l'Ordre, foreuses Ripper.",
+   "missable": false
+  },
+  "Achievement_10": {
+   "zones": [
+    "terminus_range"
+   ],
+   "hint_en": "Cuspid Climb: enter the fighting ring and survive 3 rounds.",
+   "hint_fr": "Cuspid Climb : entre dans l'arène et survis à 3 manches.",
+   "missable": false
+  },
+  "Achievement_11": {
+   "zones": [
+    "fadefields"
+   ],
+   "hint_en": "Hungering Plain > The Flarewell: survive 4 airships in a row.",
+   "hint_fr": "Hungering Plain > The Flarewell : survis à 4 dirigeables d'affilée.",
+   "missable": false
+  },
+  "Achievement_12": {
+   "zones": [
+    "carcadia_burn"
+   ],
+   "hint_en": "Lopside > Stardown Point (near Makeshift Chalet): load Creep ore into the artillery to hit meteors.",
+   "hint_fr": "Lopside > Stardown Point (près de Makeshift Chalet) : charge le minerai des Creeps dans l'artillerie.",
+   "missable": false
+  },
+  "Achievement_13": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Contract boards at safehouses and faction towns, max 5 active at once.",
+   "hint_fr": "Tableaux de contrats dans les safehouses et villes de faction, 5 actifs max.",
+   "missable": false
+  },
+  "Achievement_14": {
+   "zones": [
+    "fadefields"
+   ],
+   "hint_en": "Only uncovering is needed, activities don't have to be completed.",
+   "hint_fr": "Il suffit de révéler les lieux, pas besoin de finir les activités.",
+   "missable": false
+  },
+  "Achievement_15": {
+   "zones": [
+    "terminus_range"
+   ],
+   "hint_en": "Only uncovering is needed, activities don't have to be completed.",
+   "hint_fr": "Il suffit de révéler les lieux, pas besoin de finir les activités.",
+   "missable": false
+  },
+  "Achievement_16": {
+   "zones": [
+    "carcadia_burn"
+   ],
+   "hint_en": "Only uncovering is needed, activities don't have to be completed.",
+   "hint_fr": "Il suffit de révéler les lieux, pas besoin de finir les activités.",
+   "missable": false
+  },
+  "Achievement_17": {
+   "zones": [
+    "dominion"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_18": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Boss in a white bubble (common in Fadefields/Terminus). Stay inside and don't die or it vanishes.",
+   "hint_fr": "Boss dans une bulle blanche (fréquent Fadefields/Terminus). Reste dedans sans mourir sinon il disparaît.",
+   "missable": false
+  },
+  "Achievement_19": {
+   "zones": [
+    "fadefields",
+    "terminus_range",
+    "carcadia_burn"
+   ],
+   "hint_en": "One vault per region, each opened with 3 Vault Key Fragments; Guardian after 3 waves.",
+   "hint_fr": "Un coffre par région, ouvert avec 3 fragments de clé ; Gardien après 3 vagues.",
+   "missable": false
+  },
+  "Achievement_20": {
+   "zones": [
+    "fadefields"
+   ],
+   "hint_en": "Null and Void, All Charged Up, Bound for Launch.",
+   "hint_fr": "Null and Void, All Charged Up, Bound for Launch.",
+   "missable": false
+  },
+  "Achievement_21": {
+   "zones": [
+    "terminus_range"
+   ],
+   "hint_en": "Mob Mentality, Mob Rules, Angry Mob, Mob Justice.",
+   "hint_fr": "Mob Mentality, Mob Rules, Angry Mob, Mob Justice.",
+   "missable": false
+  },
+  "Achievement_22": {
+   "zones": [
+    "carcadia_burn"
+   ],
+   "hint_en": "5 missions, from Enter the Electi Part 1 to The Mole's Gambit.",
+   "hint_fr": "5 missions, de Enter the Electi Part 1 à The Mole's Gambit.",
+   "missable": false
+  },
+  "Achievement_23": {
+   "zones": [
+    "fadefields",
+    "terminus_range",
+    "carcadia_burn"
+   ],
+   "hint_en": "No Place Like Home, Sum of His Parts, Potty Mouth, Peak Performance, Father of the Glide.",
+   "hint_fr": "No Place Like Home, Sum of His Parts, Potty Mouth, Peak Performance, Father of the Glide.",
+   "missable": false
+  },
+  "Achievement_24": {
+   "zones": [
+    "fadefields",
+    "terminus_range",
+    "carcadia_burn"
+   ],
+   "hint_en": "98 base-game side missions, all on the same character (DLC ones don't count).",
+   "hint_fr": "98 missions secondaires du jeu de base, toutes sur le même perso (DLC exclus).",
+   "missable": false
+  },
+  "Achievement_25": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main Mission 6, unmissable.",
+   "hint_fr": "Mission principale 6, impossible à rater.",
+   "missable": false
+  },
+  "Achievement_26": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main Mission 14, unmissable.",
+   "hint_fr": "Mission principale 14, impossible à rater.",
+   "missable": false
+  },
+  "Achievement_27": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main Mission 10, unmissable.",
+   "hint_fr": "Mission principale 10, impossible à rater.",
+   "missable": false
+  },
+  "Achievement_28": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main Mission 16, unmissable.",
+   "hint_fr": "Mission principale 16, impossible à rater.",
+   "missable": false
+  },
+  "Achievement_29": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main Mission 20, unmissable.",
+   "hint_fr": "Mission principale 20, impossible à rater.",
+   "missable": false
+  },
+  "Achievement_30": {
+   "zones": [
+    "carcadia_burn"
+   ],
+   "hint_en": "Ruined Sumplands > Moxxi's Bottoms Up: put a $100 or $1000 tip in the counter jar.",
+   "hint_fr": "Ruined Sumplands > Moxxi's Bottoms Up : mets 100 $ ou 1000 $ dans le pot du comptoir.",
+   "missable": false
+  },
+  "Achievement_31": {
+   "zones": [
+    "fadefields"
+   ],
+   "hint_en": "The Howl, gazebo by the water: shoot barrels green, light blue, red, dark blue, yellow.",
+   "hint_fr": "The Howl, kiosque au bord de l'eau : tire les barils vert, bleu clair, rouge, bleu foncé, jaune.",
+   "missable": false
+  },
+  "Achievement_32": {
+   "zones": [
+    "carcadia_burn"
+   ],
+   "hint_en": "Side mission Vend of the Line: sell 3 greens then buy 1 legendary; give the photo to Zane at Moxxi's.",
+   "hint_fr": "Mission Vend of the Line : vends 3 verts puis achète 1 légendaire ; donne la photo à Zane chez Moxxi.",
+   "missable": true
+  },
+  "Achievement_33": {
+   "zones": [
+    "terminus_range"
+   ],
+   "hint_en": "End of Exit Through the Rift Shop: PUNCH Oddman (don't shoot), then find him frozen at Windspear.",
+   "hint_fr": "Fin de Exit Through the Rift Shop : FRAPPE Oddman (ne tire pas), puis trouve-le gelé à Windspear.",
+   "missable": true
+  },
+  "Achievement_34": {
+   "zones": [
+    "dominion"
+   ],
+   "hint_en": "Collect the 15 hidden burritos in Dominion, then find Dave in Upper Dominion.",
+   "hint_fr": "Ramasse les 15 burritos cachés de Dominion, puis trouve Dave dans Upper Dominion.",
+   "missable": false
+  },
+  "Achievement_35": {
+   "zones": [
+    "dlc_stone_demon"
+   ],
+   "hint_en": "Ordonite-encrusted enemies populate the Stone Demon's cavern; repeat the mission if needed.",
+   "hint_fr": "Les ennemis incrustés d'Ordonite peuplent la caverne du Stone Demon ; refais la mission si besoin.",
+   "missable": false
+  },
+  "Achievement_36": {
+   "zones": [
+    "dlc_stone_demon"
+   ],
+   "hint_en": "The Stone Demon plus 3 minibosses.",
+   "hint_fr": "Le Stone Demon et ses 3 mini-boss.",
+   "missable": false
+  },
+  "Achievement_37": {
+   "zones": [
+    "dlc_stone_demon"
+   ],
+   "hint_en": "Repeatable mission in the Terminus Range mines alongside Defiant Calder.",
+   "hint_fr": "Mission rejouable dans les mines de Terminus Range avec Defiant Calder.",
+   "missable": false
+  },
+  "Achievement_38": {
+   "zones": [
+    "dlc_mad_ellie"
+   ],
+   "hint_en": "3 '?' activities: The Gurgling Stent, Crisis Scar Weeping (DAHL bunker), Thrombosis Purge.",
+   "hint_fr": "3 activités « ? » : The Gurgling Stent, Crisis Scar Weeping (bunker DAHL), Thrombosis Purge.",
+   "missable": false
+  },
+  "Achievement_39": {
+   "zones": [
+    "dlc_mad_ellie"
+   ],
+   "hint_en": "11 side missions, appearing during the main mission It Grows Below.",
+   "hint_fr": "11 missions secondaires, débloquées pendant It Grows Below.",
+   "missable": false
+  },
+  "Achievement_40": {
+   "zones": [
+    "dlc_mad_ellie"
+   ],
+   "hint_en": "Whispering Glacier: interact with a random glowing orange-red rift to enter a boss arena.",
+   "hint_fr": "Whispering Glacier : interagis avec une faille rouge-orangé aléatoire pour entrer dans l'arène.",
+   "missable": false
+  },
+  "Achievement_41": {
+   "zones": [
+    "dlc_mad_ellie"
+   ],
+   "hint_en": "DLC story. Starts after A Lot to Process via Zadra's Backup Plan (Dissected Plateau).",
+   "hint_fr": "Histoire du DLC. Démarre après A Lot to Process via Zadra's Backup Plan (Dissected Plateau).",
+   "missable": false
+  },
+  "Achievement_42": {
+   "zones": [
+    "dlc_mad_ellie"
+   ],
+   "hint_en": "DLC story, unmissable.",
+   "hint_fr": "Histoire du DLC, impossible à rater.",
+   "missable": false
+  },
+  "Achievement_43": {
+   "zones": [
+    "dlc_mad_ellie"
+   ],
+   "hint_en": "DLC story, unmissable.",
+   "hint_fr": "Histoire du DLC, impossible à rater.",
+   "missable": false
+  },
+  "Achievement_44": {
+   "zones": [
+    "dlc_mad_ellie"
+   ],
+   "hint_en": "DLC story, unmissable.",
+   "hint_fr": "Histoire du DLC, impossible à rater.",
+   "missable": false
+  },
+  "Achievement_45": {
+   "zones": [
+    "dlc_mad_ellie"
+   ],
+   "hint_en": "Final DLC story mission.",
+   "hint_fr": "Dernière mission de l'histoire du DLC.",
+   "missable": false
+  },
+  "Achievement_46": {
+   "zones": [
+    "dlc_zane"
+   ],
+   "hint_en": "Collect the 15 coins hidden in the mission (5 per chest), open chests in Zane's Arcade.",
+   "hint_fr": "Ramasse les 15 pièces cachées dans la mission (5 par coffre), ouvre les coffres de Zane's Arcade.",
+   "missable": false
+  },
+  "Achievement_47": {
+   "zones": [
+    "dlc_zane"
+   ],
+   "hint_en": "PRIVATE DICK is Zane's arcade machine: 1 boss plus 2 hidden minibosses.",
+   "hint_fr": "PRIVATE DICK est la borne d'arcade de Zane : 1 boss et 2 mini-boss cachés.",
+   "missable": false
+  },
+  "Achievement_48": {
+   "zones": [
+    "dlc_zane"
+   ],
+   "hint_en": "Accept from a Raid Bounty Board, then enter Zane's Arcade behind Moxxi's bar (Carcadia Burn).",
+   "hint_fr": "Accepte-la au Raid Bounty Board, puis entre dans Zane's Arcade derrière le bar de Moxxi (Carcadia Burn).",
+   "missable": false
+  },
+  "Achievement_49": {
+   "zones": [
+    "dlc_murders"
+   ],
+   "hint_en": "Replay the mission on the same character and pick each option at every choice.",
+   "hint_fr": "Rejoue la mission avec le même perso en prenant chaque option à chaque choix.",
+   "missable": false
+  },
+  "Achievement_50": {
+   "zones": [
+    "dlc_murders"
+   ],
+   "hint_en": "1 boss + 3 minibosses; which minibosses appear depends on your choices.",
+   "hint_fr": "1 boss + 3 mini-boss ; les mini-boss rencontrés dépendent de tes choix.",
+   "missable": false
+  },
+  "Achievement_51": {
+   "zones": [
+    "dlc_murders"
+   ],
+   "hint_en": "After meeting Levaine, use the mushroom crate near a hub Bounty Board.",
+   "hint_fr": "Après avoir rencontré Levaine, utilise la caisse de champignons près d'un Bounty Board.",
+   "missable": false
+  },
+  "Achievement_52": {
+   "zones": [
+    "dlc_amara"
+   ],
+   "hint_en": "During The Rift Crisis, shoot the 4 red targets along the Nuada Cove path in a single run.",
+   "hint_fr": "Pendant The Rift Crisis, tire sur les 4 cibles rouges du parcours de Nuada Cove en une seule fois.",
+   "missable": false
+  },
+  "Achievement_53": {
+   "zones": [
+    "dlc_amara"
+   ],
+   "hint_en": "Boss and minibosses of the Bounty Pack 5 mission, in Nuada Cove (Fadefields) and on Elpis.",
+   "hint_fr": "Boss et mini-boss de la mission du Bounty Pack 5, à Nuada Cove (Fadefields) et sur Elpis.",
+   "missable": false
+  },
+  "Achievement_54": {
+   "zones": [
+    "dlc_amara"
+   ],
+   "hint_en": "Starts at Nuada Cove in The Fadefields.",
+   "hint_fr": "Commence à Nuada Cove dans The Fadefields.",
+   "missable": false
+  },
+  "Achievement_55": {
+   "zones": [
+    "dlc_fl4k"
+   ],
+   "hint_en": "7 in total: 3 Tiki Bars, 2 Tediore Lockdowns, 2 Occupied Sectors.",
+   "hint_fr": "7 au total : 3 Tiki Bars, 2 Tediore Lockdowns, 2 Occupied Sectors.",
+   "missable": false
+  },
+  "Achievement_56": {
+   "zones": [
+    "dlc_fl4k"
+   ],
+   "hint_en": "15 side missions; some chains only unlock after story progress or the campaign.",
+   "hint_fr": "15 missions secondaires ; certaines chaînes ne s'ouvrent qu'après l'histoire.",
+   "missable": false
+  },
+  "Achievement_57": {
+   "zones": [
+    "dlc_fl4k"
+   ],
+   "hint_en": "Digi-Rifts are portals that spawn randomly across Providence Island.",
+   "hint_fr": "Les Digi-Rifts sont des portails qui apparaissent au hasard sur Providence Island.",
+   "missable": false
+  },
+  "Achievement_58": {
+   "zones": [
+    "dlc_fl4k"
+   ],
+   "hint_en": "Switches in Vinechoked Canopy, Bagheera Range, Pyroclast Field; beat Vulkorr in Substation Control.",
+   "hint_fr": "Interrupteurs à Vinechoked Canopy, Bagheera Range, Pyroclast Field ; bats Vulkorr dans Substation Control.",
+   "missable": false
+  },
+  "Achievement_59": {
+   "zones": [
+    "dlc_fl4k"
+   ],
+   "hint_en": "First DLC story mission (Vinechoked Canopy).",
+   "hint_fr": "Première mission de l'histoire du DLC (Vinechoked Canopy).",
+   "missable": false
+  },
+  "Achievement_60": {
+   "zones": [
+    "dlc_fl4k"
+   ],
+   "hint_en": "DLC story mission (Pyroclast Field / Vinechoked Canopy).",
+   "hint_fr": "Mission de l'histoire du DLC (Pyroclast Field / Vinechoked Canopy).",
+   "missable": false
+  },
+  "Achievement_61": {
+   "zones": [
+    "dlc_fl4k"
+   ],
+   "hint_en": "Hunt down Tediore's 5 elite managers to open the volcano fortress.",
+   "hint_fr": "Élimine les 5 managers d'élite de Tediore pour ouvrir la forteresse du volcan.",
+   "missable": false
+  },
+  "Achievement_62": {
+   "zones": [
+    "dlc_fl4k"
+   ],
+   "hint_en": "Final DLC story mission, ends with Harmony in the volcano fortress.",
+   "hint_fr": "Dernière mission du DLC, se termine contre Harmony dans la forteresse du volcan.",
+   "missable": false
+  }
+ },
+ "sources": [
+  "https://www.powerpyx.com/borderlands-4-trophy-guide-roadmap/",
+  "https://www.powerpyx.com/borderlands-4-dlc-1-mad-ellie-and-the-vault-of-the-damned-trophy-guide-roadmap/",
+  "https://2k.com/games/borderlands/borderlands-4/dlc-additional-content",
+  "https://mentalmars.com/borderlands-4/dlc/zane-to-kill-for/",
+  "https://boostroom.com/blog/borderlands-4-fl4k-and-the-last-resort-guide-story-missions-bosses-rewards",
+  "https://allthings.how/borderlands-4-thief-in-the-night-how-to-unlock-the-nuada-cove-treasure-room/",
+  "https://allthings.how/borderlands-4-all-bounty-pack-5-weapons-and-gear-drop-locations/",
+  "https://mentalmars.com/borderlands-4/gameplay/world-events/creep-impact/",
+  "https://www.icy-veins.com/borderlands-4/news/vend-of-the-line-side-mission-guide-guaranteed-legendary-weapon",
+  "https://www.fdaytalk.com/claptrap-mission-location-guide-borderlands-4/",
+  "https://borderlands.2k.com/borderlands-4/news/bounty-pack-4-out-now/",
+  "https://gamingbolt.com/borderlands-4s-legend-of-the-stone-demon-dlc-is-out-now-adds-new-missions-bosses-and-more",
+  "https://mobalytics.gg/borderlands-4/guides/how-to-find-all-arcade-coins-bounty-pack-3-zane",
+  "https://www.powerpyx.com/borderlands-4-wiki/"
+ ],
+ "uncertain": [
+  "Achievement_09: activities confirmed in Fadefields/Terminus/Carcadia; not confirmed whether Dominion also has some.",
+  "Achievement_24: side missions span the regions, but per-region breakdown (incl. Dominion) not confirmed.",
+  "Achievement_23: sources say Claptrap missions span Fadefields, Carcadia Burn and Terminus Range; exact spot of each not verified.",
+  "Achievement_35: Ordonite enemies attributed to Bounty Pack 2 (official pack description); unclear if they also spawn elsewhere.",
+  "Achievement_37: Bounty Pack 2 start point (board/NPC) not confirmed; only 'Terminus Range mines with Defiant Calder' from news coverage.",
+  "Achievement_53: boss names/distribution between Nuada Cove and Dark Side of Elpis from a single guide; hint kept generic.",
+  "Achievement_57: Digi-Rift bosses attributed to Story Pack 2 (Providence Island) from guides; no achievement-specific source.",
+  "Achievement_58: Substation trail stage count differs between sources (5 switches vs 7 stages)."
+ ]
+}

@@ -1,0 +1,760 @@
+{
+ "zones": [
+  {
+   "key": "story",
+   "en": "Main story",
+   "fr": "Histoire principale",
+   "kind": "story"
+  },
+  {
+   "key": "sanctuary",
+   "en": "Sanctuary",
+   "fr": "Sanctuary",
+   "kind": "map"
+  },
+  {
+   "key": "three_horns",
+   "en": "Three Horns",
+   "fr": "Three Horns",
+   "kind": "map"
+  },
+  {
+   "key": "fridge",
+   "en": "The Fridge",
+   "fr": "The Fridge",
+   "kind": "map"
+  },
+  {
+   "key": "frostburn",
+   "en": "Frostburn Canyon",
+   "fr": "Frostburn Canyon",
+   "kind": "map"
+  },
+  {
+   "key": "tundra",
+   "en": "Tundra Express",
+   "fr": "Tundra Express",
+   "kind": "map"
+  },
+  {
+   "key": "highlands",
+   "en": "The Highlands",
+   "fr": "Les Highlands",
+   "kind": "map"
+  },
+  {
+   "key": "thousand_cuts",
+   "en": "Thousand Cuts",
+   "fr": "Thousand Cuts",
+   "kind": "map"
+  },
+  {
+   "key": "wildlife",
+   "en": "Wildlife Exploitation Preserve",
+   "fr": "Wildlife Exploitation Preserve",
+   "kind": "map"
+  },
+  {
+   "key": "opportunity",
+   "en": "Opportunity",
+   "fr": "Opportunity",
+   "kind": "map"
+  },
+  {
+   "key": "lynchwood",
+   "en": "Lynchwood",
+   "fr": "Lynchwood",
+   "kind": "map"
+  },
+  {
+   "key": "eridium_blight",
+   "en": "Eridium Blight",
+   "fr": "Eridium Blight",
+   "kind": "map"
+  },
+  {
+   "key": "arid_nexus",
+   "en": "Arid Nexus",
+   "fr": "Arid Nexus",
+   "kind": "map"
+  },
+  {
+   "key": "sawtooth",
+   "en": "Sawtooth Cauldron",
+   "fr": "Sawtooth Cauldron",
+   "kind": "map"
+  },
+  {
+   "key": "terramorphous",
+   "en": "Terramorphous Peak",
+   "fr": "Terramorphous Peak",
+   "kind": "map"
+  },
+  {
+   "key": "dlc_scarlett",
+   "en": "Captain Scarlett and Her Pirate's Booty",
+   "fr": "Captain Scarlett and Her Pirate's Booty",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_torgue",
+   "en": "Mr. Torgue's Campaign of Carnage",
+   "fr": "Mr. Torgue's Campaign of Carnage",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_hammerlock",
+   "en": "Sir Hammerlock's Big Game Hunt",
+   "fr": "Sir Hammerlock's Big Game Hunt",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_tina",
+   "en": "Tiny Tina's Assault on Dragon Keep",
+   "fr": "Tiny Tina's Assault on Dragon Keep",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_lilith",
+   "en": "Commander Lilith & the Fight for Sanctuary",
+   "fr": "Commander Lilith & the Fight for Sanctuary",
+   "kind": "dlc"
+  },
+  {
+   "key": "class",
+   "en": "Class skills",
+   "fr": "Compétences de classe",
+   "kind": "class"
+  },
+  {
+   "key": "anywhere",
+   "en": "Anywhere",
+   "fr": "Partout",
+   "kind": "any"
+  }
+ ],
+ "places": {
+  "Achievement_1": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_2": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_3": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_4": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_5": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_6": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_7": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_8": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_9": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_10": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_11": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_12": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_13": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_14": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_15": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_16": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_17": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "level 1 of the 114 general challenges, one character",
+   "hint_fr": "niveau 1 des 114 défis généraux, un seul personnage",
+   "missable": false
+  },
+  "Achievement_18": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_19": {
+   "zones": [
+    "fridge"
+   ],
+   "hint_en": "Fink's Slaughterhouse (entered from The Fridge) - the easiest arena; play all 5 rounds yourself",
+   "hint_fr": "Abattoir de Fink (accès depuis The Fridge) - l'arène la plus facile ; enchaîne les 5 rounds toi-même",
+   "missable": false
+  },
+  "Achievement_20": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_21": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_22": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_23": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_24": {
+   "zones": [
+    "three_horns",
+    "tundra",
+    "frostburn"
+   ],
+   "hint_en": "every named location of these 3 maps",
+   "hint_fr": "tous les lieux nommés de ces 3 cartes",
+   "missable": false
+  },
+  "Achievement_25": {
+   "zones": [
+    "sanctuary",
+    "opportunity",
+    "lynchwood"
+   ],
+   "hint_en": "every named location of these 3 maps",
+   "hint_fr": "tous les lieux nommés de ces 3 cartes",
+   "missable": false
+  },
+  "Achievement_26": {
+   "zones": [
+    "highlands",
+    "thousand_cuts",
+    "wildlife"
+   ],
+   "hint_en": "every named location of these 3 maps",
+   "hint_fr": "tous les lieux nommés de ces 3 cartes",
+   "missable": false
+  },
+  "Achievement_27": {
+   "zones": [
+    "eridium_blight",
+    "arid_nexus",
+    "sawtooth"
+   ],
+   "hint_en": "every named location of these 3 maps",
+   "hint_fr": "tous les lieux nommés de ces 3 cartes",
+   "missable": false
+  },
+  "Achievement_28": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "every named location of the base game",
+   "hint_fr": "tous les lieux nommés du jeu de base",
+   "missable": false
+  },
+  "Achievement_29": {
+   "zones": [
+    "sanctuary"
+   ],
+   "hint_en": "Moxxi's bar",
+   "hint_fr": "bar de Moxxi",
+   "missable": false
+  },
+  "Achievement_30": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_31": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Axton (Commando)",
+   "hint_fr": "Axton (Commando)",
+   "missable": false
+  },
+  "Achievement_32": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Maya (Siren)",
+   "hint_fr": "Maya (Sirène)",
+   "missable": false
+  },
+  "Achievement_33": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Salvador (Gunzerker)",
+   "hint_fr": "Salvador (Flingueur)",
+   "missable": false
+  },
+  "Achievement_34": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "rare spawn: Chubby / Tubby enemies",
+   "hint_fr": "apparition rare : ennemis « Chubby / Tubby »",
+   "missable": false
+  },
+  "Achievement_35": {
+   "zones": [
+    "sanctuary"
+   ],
+   "hint_en": "random NPC in Sanctuary - reload until he shows up",
+   "hint_fr": "PNJ aléatoire à Sanctuary - recharge jusqu'à ce qu'il apparaisse",
+   "missable": false
+  },
+  "Achievement_36": {
+   "zones": [
+    "eridium_blight"
+   ],
+   "hint_en": "random spawn, south-west toward Hero's Pass - reload if absent",
+   "hint_fr": "apparition aléatoire, au sud-ouest vers Hero's Pass - recharge s'il n'est pas là",
+   "missable": false
+  },
+  "Achievement_37": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "reload-throw a Tediore gun at a rakk, bloodwing or buzzard",
+   "hint_fr": "lance une arme Tediore (rechargement) sur un rakk, un bloodwing ou un buzzard",
+   "missable": false
+  },
+  "Achievement_38": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_39": {
+   "zones": [
+    "highlands"
+   ],
+   "hint_en": "look at the double rainbow near the Hyperion Bridge outpost, east side toward the Outwash",
+   "hint_fr": "regarde le double arc-en-ciel près de l'avant-poste du pont Hyperion, côté est vers l'Outwash",
+   "missable": false
+  },
+  "Achievement_40": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Zer0 (Assassin)",
+   "hint_fr": "Zer0 (Assassin)",
+   "missable": false
+  },
+  "Achievement_41": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_42": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_43": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_47": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_48": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_51": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_44": {
+   "zones": [
+    "terramorphous"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_45": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "co-op with someone on your Steam friends list",
+   "hint_fr": "en coop avec un ami Steam",
+   "missable": false
+  },
+  "Achievement_46": {
+   "zones": [
+    "sanctuary"
+   ],
+   "hint_en": "black market (Crazy Earl)",
+   "hint_fr": "marché noir (Crazy Earl)",
+   "missable": false
+  },
+  "Achievement_49": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "every base-game side mission",
+   "hint_fr": "toutes les missions secondaires du jeu de base",
+   "missable": false
+  },
+  "Achievement_50": {
+   "zones": [
+    "arid_nexus"
+   ],
+   "hint_en": "Fyrestone, Arid Nexus - Badlands",
+   "hint_fr": "Fyrestone, Arid Nexus - Badlands",
+   "missable": false
+  },
+  "Achievement_52": {
+   "zones": [
+    "dlc_scarlett"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_53": {
+   "zones": [
+    "dlc_scarlett"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_54": {
+   "zones": [
+    "dlc_torgue"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_55": {
+   "zones": [
+    "dlc_torgue"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_56": {
+   "zones": [
+    "dlc_torgue"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_57": {
+   "zones": [
+    "dlc_hammerlock"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_58": {
+   "zones": [
+    "dlc_hammerlock"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_59": {
+   "zones": [
+    "dlc_hammerlock"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_60": {
+   "zones": [
+    "dlc_tina"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_61": {
+   "zones": [
+    "dlc_tina"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_62": {
+   "zones": [
+    "dlc_tina"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_63": {
+   "zones": [
+    "dlc_tina"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_64": {
+   "zones": [
+    "dlc_tina"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_65": {
+   "zones": [
+    "dlc_tina"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_66": {
+   "zones": [
+    "dlc_tina"
+   ],
+   "hint_en": "Murderlin's Temple, Flamerock Refuge - last round of Magic Slaughter",
+   "hint_fr": "Temple de Murderlin, Flamerock Refuge - dernier round du Magic Slaughter",
+   "missable": false
+  },
+  "Achievement_67": {
+   "zones": [
+    "dlc_tina"
+   ],
+   "hint_en": "sold by Mr. Miz (random visit after \"Dwarven Allies\") - punching him loses it until the next playthrough",
+   "hint_fr": "vendue par Mr. Miz (passage aléatoire après « Dwarven Allies ») - si tu le frappes, plus d'amulette avant le mode suivant",
+   "missable": false
+  },
+  "Achievement_68": {
+   "zones": [
+    "dlc_tina"
+   ],
+   "hint_en": "open a dice chest and roll a 1 or a 20",
+   "hint_fr": "ouvre un coffre-dé et fais 1 ou 20",
+   "missable": false
+  },
+  "Achievement_69": {
+   "zones": [
+    "dlc_tina"
+   ],
+   "hint_en": "raid boss in The Winged Storm (quest \"Raiders of the Last Boss\", Flamerock Refuge)",
+   "hint_fr": "boss de raid dans The Winged Storm (quête « Raiders of the Last Boss », Flamerock Refuge)",
+   "missable": false
+  },
+  "Achievement_70": {
+   "zones": [
+    "dlc_lilith"
+   ],
+   "hint_en": "story mission",
+   "hint_fr": "mission principale",
+   "missable": false
+  },
+  "Achievement_71": {
+   "zones": [
+    "dlc_lilith"
+   ],
+   "hint_en": "mission \"Shooting the Moon\": let Tina arm the cannon",
+   "hint_fr": "mission « Shooting the Moon » : laisse Tina armer le canon",
+   "missable": true
+  },
+  "Achievement_72": {
+   "zones": [
+    "dlc_lilith"
+   ],
+   "hint_en": "raid boss in the Writhing Deep (level 30+, costs eridium)",
+   "hint_fr": "boss de raid dans le Writhing Deep (niveau 30+, coûte de l'éridium)",
+   "missable": false
+  },
+  "Achievement_73": {
+   "zones": [
+    "dlc_lilith"
+   ],
+   "hint_en": "mission \"Claptocurrency\": kill Dark Web in The Veiny Shaft",
+   "hint_fr": "mission « Claptocurrency » : tue Dark Web dans The Veiny Shaft",
+   "missable": true
+  },
+  "Achievement_74": {
+   "zones": [
+    "dlc_lilith"
+   ],
+   "hint_en": "farm effervescent gear",
+   "hint_fr": "farm de matériel effervescent",
+   "missable": false
+  },
+  "Achievement_75": {
+   "zones": [
+    "dlc_lilith"
+   ],
+   "hint_en": "last story mission",
+   "hint_fr": "dernière mission principale",
+   "missable": false
+  }
+ },
+ "sources": [
+  "https://gamerguides.com/borderlands-2/guide/borderlands-2/main-game-trophiesachievements-2787/trophyachievement-guide-part-2",
+  "https://www.gamerguides.com/borderlands-2/steam-achievements/went-five-rounds",
+  "https://www.magicgameworld.com/borderlands-2-commander-lilith-the-fight-for-sanctuary-100-achievement-guide/",
+  "https://prodigygamers.com/2019/06/11/borderlands-2-commander-lilith-dlc-location-of-crawmerax-haderax/",
+  "https://www.lootlemon.com/bonus-item/mysterious-amulet-bl2",
+  "https://www.gamerguides.com/borderlands-2/guide/assault-on-dragon-keep-dlc/tiny-tina-side-missions/find-murderlins-temple"
+ ],
+ "uncertain": [
+  "Achievement_67: map where Mr. Miz appears not confirmed (hint names the NPC only)",
+  "Achievement_70: Backburner firewall - story mission, map not confirmed",
+  "Achievement_75: Paradise Found - last story mission, map not confirmed",
+  "Achievement_74: effervescent gear - farming spot not confirmed"
+ ]
+}

@@ -1,0 +1,656 @@
+{
+ "zones": [
+  {
+   "key": "story",
+   "en": "Main story",
+   "fr": "Histoire principale",
+   "kind": "story"
+  },
+  {
+   "key": "serenitys_waste",
+   "en": "Serenity's Waste",
+   "fr": "Serenity's Waste",
+   "kind": "map"
+  },
+  {
+   "key": "concordia",
+   "en": "Concordia",
+   "fr": "Concordia",
+   "kind": "map"
+  },
+  {
+   "key": "triton_flats",
+   "en": "Triton Flats",
+   "fr": "Triton Flats",
+   "kind": "map"
+  },
+  {
+   "key": "stantons_liver",
+   "en": "Stanton's Liver",
+   "fr": "Stanton's Liver",
+   "kind": "map"
+  },
+  {
+   "key": "pitys_fall",
+   "en": "Pity's Fall",
+   "fr": "Pity's Fall",
+   "kind": "map"
+  },
+  {
+   "key": "outlands_canyon",
+   "en": "Outlands Canyon",
+   "fr": "Outlands Canyon",
+   "kind": "map"
+  },
+  {
+   "key": "sub_level_13",
+   "en": "Sub-Level 13",
+   "fr": "Sub-Level 13",
+   "kind": "map"
+  },
+  {
+   "key": "outlands_spur",
+   "en": "Outlands Spur",
+   "fr": "Outlands Spur",
+   "kind": "map"
+  },
+  {
+   "key": "helios",
+   "en": "Helios",
+   "fr": "Hélios",
+   "kind": "map"
+  },
+  {
+   "key": "vorago_solitude",
+   "en": "Vorago Solitude",
+   "fr": "Vorago Solitude",
+   "kind": "map"
+  },
+  {
+   "key": "tychos_ribs",
+   "en": "Tycho's Ribs",
+   "fr": "Tycho's Ribs",
+   "kind": "map"
+  },
+  {
+   "key": "eleseer",
+   "en": "Eleseer",
+   "fr": "Eleseer",
+   "kind": "map"
+  },
+  {
+   "key": "holodome",
+   "en": "The Holodome Onslaught",
+   "fr": "The Holodome Onslaught",
+   "kind": "dlc"
+  },
+  {
+   "key": "claptastic_voyage",
+   "en": "Claptastic Voyage",
+   "fr": "Claptastic Voyage",
+   "kind": "dlc"
+  },
+  {
+   "key": "class",
+   "en": "Class skills",
+   "fr": "Compétences de classe",
+   "kind": "class"
+  },
+  {
+   "key": "anywhere",
+   "en": "Anywhere",
+   "fr": "Partout",
+   "kind": "any"
+  }
+ ],
+ "places": {
+  "Achievement_1": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Opening mission aboard Helios.",
+   "hint_fr": "Mission d'ouverture, à bord d'Hélios.",
+   "missable": false
+  },
+  "Achievement_2": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_3": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_4": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Story mission through Triton Flats, Crisis Scar and back to Concordia (the Meriff's office).",
+   "hint_fr": "Mission principale : Triton Flats, Crisis Scar puis retour à Concordia (bureau du Mérif).",
+   "missable": false
+  },
+  "Achievement_5": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Story mission; the AI is retrieved in Pity's Fall.",
+   "hint_fr": "Mission principale ; tu récupères l'IA à Pity's Fall.",
+   "missable": false
+  },
+  "Achievement_6": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Story mission; ends with the fight against Felicity Rampant.",
+   "hint_fr": "Mission principale ; se termine par le combat contre Felicity Rampant.",
+   "missable": false
+  },
+  "Achievement_7": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Story mission on Helios: Hub of Heroism, Jack's Office, then Research and Development.",
+   "hint_fr": "Mission principale sur Hélios : Hub of Heroism, bureau de Jack puis Research and Development.",
+   "missable": false
+  },
+  "Achievement_8": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_9": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_10": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_11": {
+   "zones": [
+    "eleseer"
+   ],
+   "hint_en": "Boss at the Vault entrance in Eleseer, during the final story mission (The Beginning of the End).",
+   "hint_fr": "Boss à l'entrée de l'Arche à Eleseer, pendant la dernière mission principale (The Beginning of the End).",
+   "missable": false
+  },
+  "Achievement_12": {
+   "zones": [
+    "eleseer"
+   ],
+   "hint_en": "Final story boss, inside the Vault reached from Eleseer.",
+   "hint_fr": "Boss final de l'histoire, dans l'Arche accessible depuis Eleseer.",
+   "missable": false
+  },
+  "Achievement_13": {
+   "zones": [
+    "vorago_solitude"
+   ],
+   "hint_en": "Side mission after The Voyage of Captain Chef; same as before but against the Lost Legion.",
+   "hint_fr": "Mission secondaire après The Voyage of Captain Chef ; même principe, mais contre la Légion perdue.",
+   "missable": false
+  },
+  "Achievement_14": {
+   "zones": [
+    "tychos_ribs",
+    "triton_flats",
+    "concordia"
+   ],
+   "hint_en": "Side mission Don't Shoot the Messenger: ECHO in Tycho's Ribs, give it to Brittania at Moxxi's bar.",
+   "hint_fr": "Mission secondaire Don't Shoot the Messenger : ECHO à Tycho's Ribs, à remettre à Brittania au bar de Moxxi.",
+   "missable": false
+  },
+  "Achievement_15": {
+   "zones": [
+    "stantons_liver"
+   ],
+   "hint_en": "Needs Badass Rank 2,500. Jump across the two isolated islands to the north; the stone is at the end.",
+   "hint_fr": "Il faut un rang Badass de 2 500. Saute sur les deux îlots au nord ; la pierre est au bout.",
+   "missable": false
+  },
+  "Achievement_16": {
+   "zones": [
+    "sub_level_13"
+   ],
+   "hint_en": "Entrance in Titan Industrial Facility. Part 1 can be solo; finish Part 2 with 4 players.",
+   "hint_fr": "Entrée dans Titan Industrial Facility. Partie 1 en solo possible ; termine la partie 2 à 4 joueurs.",
+   "missable": true
+  },
+  "Achievement_17": {
+   "zones": [
+    "vorago_solitude"
+   ],
+   "hint_en": "Post-story side mission Guardian Hunter (Sterwin): kill the Master Poacher instead of handing over the wraiths.",
+   "hint_fr": "Mission secondaire post-histoire Guardian Hunter (Sterwin) : tue le Master Poacher au lieu de lui livrer les spectres.",
+   "missable": true
+  },
+  "Achievement_18": {
+   "zones": [
+    "triton_flats",
+    "concordia"
+   ],
+   "hint_en": "Side mission To Arms! (bounty board in Triton Flats): donate 50 white weapons; the art piece is in Concordia.",
+   "hint_fr": "Mission secondaire To Arms! (tableau de Triton Flats) : donne 50 armes blanches ; l'œuvre est à Concordia.",
+   "missable": false
+  },
+  "Achievement_19": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_20": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "About 60 optional missions; some unlock only after the story or other side missions.",
+   "hint_fr": "Environ 60 missions optionnelles ; certaines ne se débloquent qu'après l'histoire ou d'autres missions.",
+   "missable": false
+  },
+  "Achievement_21": {
+   "zones": [
+    "concordia"
+   ],
+   "hint_en": "Grinder in Janey Springs' workshop, unlocked by the side mission Grinders (after A New Direction).",
+   "hint_fr": "Le Broyeur est dans l'atelier de Janey Springs, débloqué par la mission Grinders (après A New Direction).",
+   "missable": false
+  },
+  "Achievement_22": {
+   "zones": [
+    "eleseer"
+   ],
+   "hint_en": "Post-story raid boss via the side mission The Bestest Story Ever Told. Bring a strong team.",
+   "hint_fr": "Boss raid post-histoire via la mission The Bestest Story Ever Told. Viens avec une équipe solide.",
+   "missable": false
+  },
+  "Achievement_23": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Co-op: revive a downed ally with the oxygen revive (separate button from the normal revive).",
+   "hint_fr": "Coop : réanime un allié à terre avec l'oxygène (bouton distinct de la réanimation normale).",
+   "missable": false
+  },
+  "Achievement_24": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Side missions: It Ain't Rocket Surgery (3 rockets), then Home Delivery, No Such Thing as a Free Launch or Wiping the Slate.",
+   "hint_fr": "Missions secondaires : It Ain't Rocket Surgery (3 fusées), puis Home Delivery, No Such Thing as a Free Launch ou Wiping the Slate.",
+   "missable": false
+  },
+  "Achievement_25": {
+   "zones": [
+    "pitys_fall"
+   ],
+   "hint_en": "Side mission The Secret Chamber (after Intelligences...): find 3 Zarpedon ECHOs to open the door.",
+   "hint_fr": "Mission secondaire The Secret Chamber (après Intelligences...) : trouve 3 ECHO de Zarpedon pour ouvrir la porte.",
+   "missable": false
+  },
+  "Achievement_26": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Wilhelm (Wolf drone). Hunter-Killer tree skills help.",
+   "hint_fr": "Wilhelm (drone Wolf). Les compétences de l'arbre Hunter-Killer aident.",
+   "missable": false
+  },
+  "Achievement_27": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Athena (Aspis shield). Phalanx tree; Wrath of the Goddess capstone bounces it.",
+   "hint_fr": "Athena (bouclier Aspis). Arbre Phalanx ; la compétence ultime Wrath of the Goddess le fait rebondir.",
+   "missable": false
+  },
+  "Achievement_28": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Claptrap. Level 25+ and respecs needed; Medbot and Senseless Sacrifice need a co-op partner.",
+   "hint_fr": "Claptrap. Niveau 25+ et réinitialisations nécessaires ; Medbot et Senseless Sacrifice exigent un coéquipier.",
+   "missable": false
+  },
+  "Achievement_29": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Nisha. Ruthless (Fan the Hammer) extends Showdown; farm Guardian Wraiths or Kraggon packs.",
+   "hint_fr": "Nisha. Ruthless (Fan the Hammer) prolonge Showdown ; farme des spectres Gardiens ou des Kraggons.",
+   "missable": false
+  },
+  "Achievement_30": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "4 weapons, shield, Oz kit, grenade mod and class mod all purple or better.",
+   "hint_fr": "4 armes, bouclier, kit Oz, mod de grenade et mod de classe, tous violets ou mieux.",
+   "missable": false
+  },
+  "Achievement_31": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Location challenges don't count.",
+   "hint_fr": "Les défis de lieu ne comptent pas.",
+   "missable": false
+  },
+  "Achievement_32": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_33": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_34": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_35": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_36": {
+   "zones": [
+    "concordia"
+   ],
+   "hint_en": "8 drinks, 10 Moonstones each, from Moxxi.",
+   "hint_fr": "8 cocktails à 10 pierres de lune chez Moxxi.",
+   "missable": false
+  },
+  "Achievement_37": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Grey Moonstone chests found across the game; 40 Moonstones each.",
+   "hint_fr": "Coffres gris à pierres de lune, partout dans le jeu ; 40 pierres de lune chacun.",
+   "missable": false
+  },
+  "Achievement_38": {
+   "zones": [
+    "serenitys_waste",
+    "triton_flats",
+    "stantons_liver"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_39": {
+   "zones": [
+    "helios"
+   ],
+   "hint_en": "Every map aboard the station counts; check each map's location list.",
+   "hint_fr": "Toutes les cartes de la station comptent ; vérifie la liste des lieux de chaque carte.",
+   "missable": false
+  },
+  "Achievement_40": {
+   "zones": [
+    "outlands_canyon",
+    "outlands_spur",
+    "vorago_solitude"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_41": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Every named location in all base-game maps (includes the three regional exploration achievements).",
+   "hint_fr": "Tous les lieux nommés de toutes les cartes du jeu de base (inclut les 3 succès d'exploration régionaux).",
+   "missable": false
+  },
+  "Achievement_42": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Heads and skins drop from enemies, bosses, missions and challenges; use them from the inventory.",
+   "hint_fr": "Têtes et skins tombent des ennemis, boss, missions et défis ; utilise-les depuis l'inventaire.",
+   "missable": false
+  },
+  "Achievement_43": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Co-op: melee another player to start a duel (duels enabled in options).",
+   "hint_fr": "Coop : frappe un autre joueur au corps à corps pour lancer un duel (duels activés dans les options).",
+   "missable": false
+  },
+  "Achievement_44": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Damage an Eternal until it ascends; an Eternal Magus's orbs work best. Easy at the start of Vorago Solitude.",
+   "hint_fr": "Blesse un Éternel jusqu'à son ascension ; les orbes d'un Eternal Magus sont idéales. Facile au début de Vorago Solitude.",
+   "missable": false
+  },
+  "Achievement_45": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Easiest with Nisha on one-shot Kraggons in Serenity's Waste.",
+   "hint_fr": "Plus simple avec Nisha sur les Kraggons de Serenity's Waste, tués en un tir.",
+   "missable": false
+  },
+  "Achievement_46": {
+   "zones": [
+    "concordia"
+   ],
+   "hint_en": "Grinder with 3 purples or legendaries. Iwajira (Serenity's Waste) drops the Thingy legendary.",
+   "hint_fr": "Broyeur avec 3 objets violets ou légendaires. Iwajira (Serenity's Waste) lâche le Thingy, légendaire.",
+   "missable": false
+  },
+  "Achievement_47": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Freeze 3 enemies with cryo (e.g. Torks near Cryo vines) then butt slam. Stanton's Liver or Outlands Canyon.",
+   "hint_fr": "Gèle 3 ennemis au cryo (ex. Torks près des plantes Cryo) puis fais un butt slam. Stanton's Liver ou Outlands Canyon.",
+   "missable": false
+  },
+  "Achievement_48": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Easiest with Claptrap's Rainbow Coolant capstone. Fire only works where there is oxygen.",
+   "hint_fr": "Plus simple avec la compétence ultime Rainbow Coolant de Claptrap. Le feu ne marche qu'avec de l'oxygène.",
+   "missable": false
+  },
+  "Achievement_49": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Stingray unlocked in Intelligences... story mission. Slam down on a Kraggon in Serenity's Waste.",
+   "hint_fr": "Le Stingray se débloque avec la mission Intelligences... Écrase un Kraggon à Serenity's Waste.",
+   "missable": false
+  },
+  "Achievement_50": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Not possible as Claptrap. Use health regen and don't pick up any O2.",
+   "hint_fr": "Impossible avec Claptrap. Utilise de la régénération de vie et ne ramasse pas d'O2.",
+   "missable": false
+  },
+  "Achievement_51": {
+   "zones": [
+    "holodome"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_52": {
+   "zones": [
+    "holodome"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_53": {
+   "zones": [
+    "holodome"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_54": {
+   "zones": [
+    "claptastic_voyage"
+   ],
+   "hint_en": "Story: reach the Nexus after Deck 13½.",
+   "hint_fr": "Histoire : atteins le Nexus après le Deck 13½.",
+   "missable": false
+  },
+  "Achievement_55": {
+   "zones": [
+    "claptastic_voyage"
+   ],
+   "hint_en": "Story: in Cluster 00773 P4ND0R4, during the H-Source download.",
+   "hint_fr": "Histoire : dans Cluster 00773 P4ND0R4, pendant le téléchargement de la H-Source.",
+   "missable": false
+  },
+  "Achievement_56": {
+   "zones": [
+    "claptastic_voyage"
+   ],
+   "hint_en": "Story: after the Denial Subroutine fight, grab the key by the glitch pit.",
+   "hint_fr": "Histoire : après le combat contre la Denial Subroutine, prends la clé près du gouffre glitché.",
+   "missable": false
+  },
+  "Achievement_57": {
+   "zones": [
+    "claptastic_voyage"
+   ],
+   "hint_en": "Story, late in the DLC.",
+   "hint_fr": "Histoire, vers la fin du DLC.",
+   "missable": false
+  },
+  "Achievement_58": {
+   "zones": [
+    "claptastic_voyage"
+   ],
+   "hint_en": "Final boss of the DLC story.",
+   "hint_fr": "Boss final de l'histoire du DLC.",
+   "missable": false
+  },
+  "Achievement_59": {
+   "zones": [
+    "claptastic_voyage"
+   ],
+   "hint_en": "Subconscious, Temple of Boom: run without stopping or gliding. One try per playthrough.",
+   "hint_fr": "Subconscious, Temple of Boom : cours sans t'arrêter ni planer. Un seul essai par mode.",
+   "missable": true
+  },
+  "Achievement_60": {
+   "zones": [
+    "claptastic_voyage"
+   ],
+   "hint_en": "5 holograms in the Nexus: Springs, Lilith, Brick, Roland, and Pickle (under the Grinder).",
+   "hint_fr": "5 hologrammes dans le Nexus : Springs, Lilith, Brick, Roland et Pickle (sous le Broyeur).",
+   "missable": false
+  },
+  "Achievement_61": {
+   "zones": [
+    "claptastic_voyage"
+   ],
+   "hint_en": "Post-credits arena missions h4X0rz / l33t h4X0rz.",
+   "hint_fr": "Missions d'arène post-générique h4X0rz / l33t h4X0rz.",
+   "missable": false
+  },
+  "Achievement_62": {
+   "zones": [
+    "claptastic_voyage"
+   ],
+   "hint_en": "Post-credits arena mission l33t h4X0rz.",
+   "hint_fr": "Mission d'arène post-générique l33t h4X0rz.",
+   "missable": false
+  },
+  "Achievement_63": {
+   "zones": [
+    "claptastic_voyage"
+   ],
+   "hint_en": "Nexus trash piles below the System Administrator; rare AdBug variant. Kill before the shutter sound.",
+   "hint_fr": "Tas d'ordures du Nexus sous le System Administrator ; variante rare des AdBugs. Tue-les avant le déclic photo.",
+   "missable": false
+  }
+ },
+ "sources": [
+  "https://www.gamerguides.com/borderlands-the-presequel/guide/extras/trophiesachievements/trophiesachievements-guide-part-1",
+  "https://www.gamerguides.com/borderlands-the-presequel/guide/extras/trophiesachievements/trophiesachievements-guide-part-2",
+  "https://gamerguides.com/borderlands-the-presequel/guide/walkthrough/side-missions/to-arms",
+  "https://gamerguides.com/borderlands-the-presequel/guide/walkthrough/side-missions/the-secret-chamber",
+  "https://gamerguides.com/borderlands-the-presequel/guide/walkthrough/side-missions/dont-shoot-the-messenger",
+  "https://gamerguides.com/borderlands-the-presequel/guide/walkthrough/side-missions/guardian-hunter",
+  "https://gamerguides.com/borderlands-the-presequel/guide/walkthrough/side-missions/sub-level-13",
+  "https://gamerguides.com/borderlands-the-presequel/guide/walkthrough/side-missions/return-of-captain-chef",
+  "https://gamerguides.com/borderlands-the-presequel/guide/walkthrough/side-missions/grinders",
+  "https://gamerguides.com/borderlands-the-presequel/guide/walkthrough/story-missions/a-new-direction",
+  "https://gamerguides.com/borderlands-the-presequel/guide/walkthrough/story-missions/lets-build-a-robot-army",
+  "https://gamerguides.com/borderlands-the-presequel/guide/walkthrough/story-missions/home-sweet-home",
+  "https://segmentnext.com/borderlands-pre-sequel/side-missions",
+  "https://segmentnext.com/borderlands-pre-sequel/named-locations",
+  "https://psnprofiles.com/guide/2588-borderlands-the-pre-sequel-trophy-guide",
+  "https://www.lootlemon.com/loot-source/the-invincible-sentinel",
+  "https://www.ludo.guide/guide/borderlands-the-presequel/sterwin-forever",
+  "https://www.gameskinny.com/pfxcv/borderlands-pre-sequel-guide-how-to-use-the-grinder",
+  "https://www.fuzionbyte.com/borderlands-the-pre-sequel-claptastic-voyage-trophy-guide/",
+  "https://www.trueachievements.com/a199504/wheely-fast-achievement",
+  "https://www.playstationtrophies.org/game/borderlands-the-presequel/trophy/107051-no-photographs-please-.html"
+ ],
+ "uncertain": [
+  "Achievement_11: sources disagree whether the Opha Superior is the story boss at the Vault entrance or a capture target of the side mission Sterwin Forever; both are in Eleseer",
+  "Achievement_15: Badass Rank 2,500 requirement comes from a single guide (Gamer Guides)",
+  "Achievement_24: rockets come from several side missions; their exact maps were not confirmed, so placed under Anywhere",
+  "Achievement_39: the exact list of Helios maps that count was not confirmed (Hub of Heroism, Jack's Office, R&D, Veins of Helios, Lunar Launching Station...)",
+  "Achievement_41: covers every base-game map; placed under Anywhere rather than listing every map",
+  "Achievement_57: exact Claptastic Voyage map/mission for handing the H-Source to Jack not confirmed (the guide's description of this step is muddled)",
+  "Achievement_58: 5H4D0W-TP assumed to be the DLC's final boss; exact map not confirmed",
+  "Achievement_2: story mission kept under Main story with no hint; its maps were not verified",
+  "Achievement_3: story mission kept under Main story with no hint; its maps were not verified",
+  "Achievement_8: story mission kept under Main story with no hint; its maps were not verified",
+  "Achievement_9: story mission kept under Main story with no hint; its maps were not verified",
+  "Achievement_10: story mission kept under Main story with no hint; its maps were not verified"
+ ]
+}

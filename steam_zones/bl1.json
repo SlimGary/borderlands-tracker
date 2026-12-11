@@ -1,0 +1,809 @@
+{
+ "zones": [
+  {
+   "key": "arid_badlands",
+   "en": "Arid Badlands",
+   "fr": "Arid Badlands",
+   "kind": "map"
+  },
+  {
+   "key": "skag_gully",
+   "en": "Skag Gully",
+   "fr": "Skag Gully",
+   "kind": "map"
+  },
+  {
+   "key": "sledges_safe_house",
+   "en": "Sledge's Safe House",
+   "fr": "Sledge's Safe House",
+   "kind": "map"
+  },
+  {
+   "key": "headstone_mine",
+   "en": "Headstone Mine",
+   "fr": "Headstone Mine",
+   "kind": "map"
+  },
+  {
+   "key": "rust_commons",
+   "en": "Rust Commons",
+   "fr": "Rust Commons",
+   "kind": "map"
+  },
+  {
+   "key": "the_scrapyard",
+   "en": "The Scrapyard",
+   "fr": "The Scrapyard",
+   "kind": "map"
+  },
+  {
+   "key": "dahl_headlands",
+   "en": "Dahl Headlands",
+   "fr": "Dahl Headlands",
+   "kind": "map"
+  },
+  {
+   "key": "kroms_canyon",
+   "en": "Krom's Canyon",
+   "fr": "Krom's Canyon",
+   "kind": "map"
+  },
+  {
+   "key": "trash_coast",
+   "en": "Trash Coast",
+   "fr": "Trash Coast",
+   "kind": "map"
+  },
+  {
+   "key": "treachers_landing",
+   "en": "Treacher's Landing",
+   "fr": "Treacher's Landing",
+   "kind": "map"
+  },
+  {
+   "key": "salt_flats",
+   "en": "The Salt Flats",
+   "fr": "The Salt Flats",
+   "kind": "map"
+  },
+  {
+   "key": "crimson_lance_enclave",
+   "en": "Crimson Lance Enclave",
+   "fr": "Crimson Lance Enclave",
+   "kind": "map"
+  },
+  {
+   "key": "eridian_promontory",
+   "en": "Eridian Promontory",
+   "fr": "Eridian Promontory",
+   "kind": "map"
+  },
+  {
+   "key": "dlc_ned",
+   "en": "The Zombie Island of Dr. Ned",
+   "fr": "The Zombie Island of Dr. Ned",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_underdome",
+   "en": "Mad Moxxi's Underdome Riot",
+   "fr": "Mad Moxxi's Underdome Riot",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_knoxx",
+   "en": "The Secret Armory of General Knoxx",
+   "fr": "The Secret Armory of General Knoxx",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_claptrap",
+   "en": "Claptrap's New Robot Revolution",
+   "fr": "Claptrap's New Robot Revolution",
+   "kind": "dlc"
+  },
+  {
+   "key": "class",
+   "en": "Class skills",
+   "fr": "Compétences de classe",
+   "kind": "class"
+  },
+  {
+   "key": "anywhere",
+   "en": "Anywhere",
+   "fr": "Partout",
+   "kind": "any"
+  }
+ ],
+ "places": {
+  "Achievement_1": {
+   "zones": [
+    "arid_badlands"
+   ],
+   "hint_en": "Fyrestone area missions; pops around \"Fix'er Upper\".",
+   "hint_fr": "Missions autour de Fyrestone ; tombe vers « Fix'er Upper ».",
+   "missable": false
+  },
+  "Achievement_2": {
+   "zones": [
+    "arid_badlands"
+   ],
+   "hint_en": "All story and side missions of the Arid Badlands region; \"Leaving Fyrestone\" isn't required.",
+   "hint_fr": "Toutes les missions (histoire + annexes) de la région ; « Leaving Fyrestone » n'est pas requise.",
+   "missable": false
+  },
+  "Achievement_3": {
+   "zones": [
+    "rust_commons"
+   ],
+   "hint_en": "Missions from the New Haven bounty board.",
+   "hint_fr": "Missions du tableau de primes de New Haven.",
+   "missable": false
+  },
+  "Achievement_4": {
+   "zones": [
+    "rust_commons"
+   ],
+   "hint_en": "Includes two Claptrap Rescues and \"Get Some Answers\".",
+   "hint_fr": "Inclut deux Claptrap Rescue et « Get Some Answers ».",
+   "missable": false
+  },
+  "Achievement_5": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Kill an enemy by jumping on it; finish off a weak, nearly dead one (spiderant, small skag).",
+   "hint_fr": "Tue un ennemi en lui sautant dessus ; achève-en un faible presque mort (spiderant, petit skag).",
+   "missable": false
+  },
+  "Achievement_6": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Weapon/element kill counts (12 assault rifle kills down to 1 grenade kill); track it in the Challenges tab.",
+   "hint_fr": "Quotas de kills par arme/élément (12 au fusil d'assaut… 1 à la grenade) ; suis-les dans l'onglet Défis.",
+   "missable": false
+  },
+  "Achievement_7": {
+   "zones": [
+    "headstone_mine"
+   ],
+   "hint_en": "Story boss of \"Sledge: Battle for the Badlands\"; a shock weapon helps.",
+   "hint_fr": "Boss de l'histoire (« Sledge: Battle for the Badlands ») ; une arme électrique aide.",
+   "missable": false
+  },
+  "Achievement_8": {
+   "zones": [
+    "kroms_canyon"
+   ],
+   "hint_en": "Story boss; destroy his turret first.",
+   "hint_fr": "Boss de l'histoire ; détruis d'abord sa tourelle.",
+   "missable": false
+  },
+  "Achievement_9": {
+   "zones": [
+    "salt_flats"
+   ],
+   "hint_en": "Baron Flynt, on top of Thor (\"The Final Piece\"); clear his bandits first.",
+   "hint_fr": "Baron Flynt, au sommet de Thor (« The Final Piece ») ; nettoie ses bandits d'abord.",
+   "missable": false
+  },
+  "Achievement_10": {
+   "zones": [
+    "trash_coast"
+   ],
+   "hint_en": "Story boss of \"Another Piece of the Puzzle\"; shoot the Hive itself.",
+   "hint_fr": "Boss de « Another Piece of the Puzzle » ; vise la Ruche elle-même.",
+   "missable": false
+  },
+  "Achievement_11": {
+   "zones": [
+    "eridian_promontory"
+   ],
+   "hint_en": "Final story boss at the Vault; kill the Eridian parasites early.",
+   "hint_fr": "Boss final de l'histoire au Vault ; tue vite les parasites éridiens.",
+   "missable": false
+  },
+  "Achievement_12": {
+   "zones": [
+    "dahl_headlands"
+   ],
+   "hint_en": "Ludicrous Speedway race: about 31 s; boost on straights, take the tunnel shortcut and ramp.",
+   "hint_fr": "Course du Ludicrous Speedway : ~31 s ; boost en ligne droite, raccourci du tunnel et tremplin.",
+   "missable": false
+  },
+  "Achievement_13": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Artifacts come from \"Shock Crystal Harvest\" or \"The Legend of Moe and Marley\".",
+   "hint_fr": "Les artefacts s'obtiennent via « Shock Crystal Harvest » ou « The Legend of Moe and Marley ».",
+   "missable": false
+  },
+  "Achievement_14": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_15": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_16": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_17": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_18": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_19": {
+   "zones": [
+    "skag_gully"
+   ],
+   "hint_en": "Reached naturally during the first playthrough's main story.",
+   "hint_fr": "Tu y passes naturellement pendant l'histoire principale du premier run.",
+   "missable": false
+  },
+  "Achievement_20": {
+   "zones": [
+    "sledges_safe_house"
+   ],
+   "hint_en": "Reached naturally during the first playthrough's main story.",
+   "hint_fr": "Tu y passes naturellement pendant l'histoire principale du premier run.",
+   "missable": false
+  },
+  "Achievement_21": {
+   "zones": [
+    "headstone_mine"
+   ],
+   "hint_en": "Reached naturally during the first playthrough's main story.",
+   "hint_fr": "Tu y passes naturellement pendant l'histoire principale du premier run.",
+   "missable": false
+  },
+  "Achievement_22": {
+   "zones": [
+    "trash_coast"
+   ],
+   "hint_en": "Reached naturally during the first playthrough's main story.",
+   "hint_fr": "Tu y passes naturellement pendant l'histoire principale du premier run.",
+   "missable": false
+  },
+  "Achievement_23": {
+   "zones": [
+    "the_scrapyard"
+   ],
+   "hint_en": "Reached naturally during the first playthrough's main story.",
+   "hint_fr": "Tu y passes naturellement pendant l'histoire principale du premier run.",
+   "missable": false
+  },
+  "Achievement_24": {
+   "zones": [
+    "kroms_canyon"
+   ],
+   "hint_en": "Reached naturally during the first playthrough's main story.",
+   "hint_fr": "Tu y passes naturellement pendant l'histoire principale du premier run.",
+   "missable": false
+  },
+  "Achievement_25": {
+   "zones": [
+    "crimson_lance_enclave"
+   ],
+   "hint_en": "Reached naturally during the first playthrough's main story.",
+   "hint_fr": "Tu y passes naturellement pendant l'histoire principale du premier run.",
+   "missable": false
+  },
+  "Achievement_26": {
+   "zones": [
+    "eridian_promontory"
+   ],
+   "hint_en": "Reached naturally during the first playthrough's main story.",
+   "hint_fr": "Tu y passes naturellement pendant l'histoire principale du premier run.",
+   "missable": false
+  },
+  "Achievement_27": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_28": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Vehicles unlock at Catch-A-Ride stations after \"Bone Head's Theft\".",
+   "hint_fr": "Les véhicules se débloquent aux stations Catch-A-Ride après « Bone Head's Theft ».",
+   "missable": false
+  },
+  "Achievement_29": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Use a Runner's rocket turret on a Rakk flock (e.g. during \"Get the Flock Outta Here\").",
+   "hint_fr": "Utilise la tourelle à roquettes du Runner sur une nuée de Rakk (ex. « Get the Flock Outta Here »).",
+   "missable": false
+  },
+  "Achievement_30": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Cumulative earnings; selling loot to vending machines adds up.",
+   "hint_fr": "Gains cumulés ; revendre le butin aux distributeurs fait vite monter.",
+   "missable": false
+  },
+  "Achievement_31": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Any vending machine.",
+   "hint_fr": "N'importe quel distributeur.",
+   "missable": false
+  },
+  "Achievement_32": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Needs 2 players (split-screen works), e.g. the Fyrestone arena.",
+   "hint_fr": "Il faut 2 joueurs (l'écran partagé marche), ex. l'arène de Fyrestone.",
+   "missable": false
+  },
+  "Achievement_33": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Needs a second player; melee-hit them to start a duel.",
+   "hint_fr": "Il faut un 2e joueur ; frappe-le au corps à corps pour lancer un duel.",
+   "missable": false
+  },
+  "Achievement_34": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Revive a downed teammate in co-op.",
+   "hint_fr": "Réanime un coéquipier à terre en coop.",
+   "missable": false
+  },
+  "Achievement_35": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_36": {
+   "zones": [
+    "headstone_mine",
+    "kroms_canyon",
+    "trash_coast",
+    "salt_flats",
+    "eridian_promontory"
+   ],
+   "hint_en": "Sledge (Headstone Mine) is the easiest; just be in co-op for one of these boss kills.",
+   "hint_fr": "Sledge (Headstone Mine) est le plus simple ; sois juste en coop pour l'un de ces boss.",
+   "missable": false
+  },
+  "Achievement_37": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "3-player co-op game (can be done with 3 local controllers).",
+   "hint_fr": "Partie coop à 3 joueurs (faisable avec 3 manettes en local).",
+   "missable": false
+  },
+  "Achievement_38": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_39": {
+   "zones": [
+    "treachers_landing"
+   ],
+   "hint_en": "Jump onto the docked boat at the end of the small pier in the south-east.",
+   "hint_fr": "Saute sur le bateau amarré au bout du petit ponton au sud-est.",
+   "missable": false
+  },
+  "Achievement_40": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Needs a second player; split-screen works.",
+   "hint_fr": "Il faut un 2e joueur ; l'écran partagé marche.",
+   "missable": false
+  },
+  "Achievement_41": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Explosive/elemental barrels count too.",
+   "hint_fr": "Les barils élémentaires comptent aussi.",
+   "missable": false
+  },
+  "Achievement_42": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Explosive/elemental barrels count too.",
+   "hint_fr": "Les barils élémentaires comptent aussi.",
+   "missable": false
+  },
+  "Achievement_43": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Explosive/elemental barrels count too.",
+   "hint_fr": "Les barils élémentaires comptent aussi.",
+   "missable": false
+  },
+  "Achievement_44": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Explosive barrels count too.",
+   "hint_fr": "Les barils explosifs comptent aussi.",
+   "missable": false
+  },
+  "Achievement_45": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Your first class mod usually drops from Sledge.",
+   "hint_fr": "Ton premier mod de classe tombe en général sur Sledge.",
+   "missable": false
+  },
+  "Achievement_46": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Do all 10 Claptrap Rescue side missions; never sell or drop the backpack SDU rewards.",
+   "hint_fr": "Fais les 10 missions Claptrap Rescue ; ne vends/jette jamais les SDU de sac.",
+   "missable": true
+  },
+  "Achievement_47": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Lilith (Siren): kill with her Phasewalk.",
+   "hint_fr": "Lilith (Sirène) : tue avec son Phasewalk.",
+   "missable": false
+  },
+  "Achievement_48": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Mordecai (Hunter): kills with Bloodwing.",
+   "hint_fr": "Mordecai (Chasseur) : kills avec Bloodwing.",
+   "missable": false
+  },
+  "Achievement_49": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Brick (Berserker): kills while Berserk.",
+   "hint_fr": "Brick (Berserker) : kills en mode Berserk.",
+   "missable": false
+  },
+  "Achievement_50": {
+   "zones": [
+    "class"
+   ],
+   "hint_en": "Roland (Soldier): kills with the Scorpio turret.",
+   "hint_fr": "Roland (Soldat) : kills avec la tourelle Scorpio.",
+   "missable": false
+  },
+  "Achievement_51": {
+   "zones": [
+    "dlc_ned"
+   ],
+   "hint_en": "Story mission at Dr. Ned's treehouse in Hallow's End; clear the zombie wave, then ride the lift.",
+   "hint_fr": "Mission principale à la cabane de Dr. Ned (Hallow's End) ; vide la vague de zombies puis prends l'ascenseur.",
+   "missable": false
+  },
+  "Achievement_52": {
+   "zones": [
+    "dlc_ned"
+   ],
+   "hint_en": "Story mission in Dead Haven, after \"Secrets and Mysteries\".",
+   "hint_fr": "Mission principale à Dead Haven, après « Secrets and Mysteries ».",
+   "missable": false
+  },
+  "Achievement_53": {
+   "zones": [
+    "dlc_ned"
+   ],
+   "hint_en": "Dr. Ned, final boss of the DLC story (Lumbermill).",
+   "hint_fr": "Dr. Ned, boss final de l'histoire du DLC (Lumbermill).",
+   "missable": false
+  },
+  "Achievement_54": {
+   "zones": [
+    "dlc_ned"
+   ],
+   "hint_en": "Undead Ned, fought right after Dr. Ned.",
+   "hint_fr": "Undead Ned, affronté juste après Dr. Ned.",
+   "missable": false
+  },
+  "Achievement_55": {
+   "zones": [
+    "dlc_ned"
+   ],
+   "hint_en": "Side quest from zombie T.K. Baha (Hallow's End): 5 stages, 435 brains; start it before collecting.",
+   "hint_fr": "Quête annexe de T.K. Baha zombie (Hallow's End) : 5 étapes, 435 cerveaux ; lance-la avant de ramasser.",
+   "missable": false
+  },
+  "Achievement_56": {
+   "zones": [
+    "dlc_underdome"
+   ],
+   "hint_en": "Hell-Burbia, The Angelic Ruins and The Gully.",
+   "hint_fr": "Hell-Burbia, The Angelic Ruins et The Gully.",
+   "missable": false
+  },
+  "Achievement_57": {
+   "zones": [
+    "dlc_underdome"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_58": {
+   "zones": [
+    "dlc_underdome"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_59": {
+   "zones": [
+    "dlc_underdome"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_60": {
+   "zones": [
+    "dlc_underdome"
+   ],
+   "hint_en": "All three with the same character.",
+   "hint_fr": "Les trois avec le même personnage.",
+   "missable": false
+  },
+  "Achievement_61": {
+   "zones": [
+    "dlc_knoxx"
+   ],
+   "hint_en": "T-Bone Junction: Scooter's \"Boost the Monster\" (3 car parts), then turn in \"Greasemonkey\".",
+   "hint_fr": "T-Bone Junction : « Boost the Monster » de Scooter (3 pièces), puis rends « Greasemonkey ».",
+   "missable": false
+  },
+  "Achievement_62": {
+   "zones": [
+    "dlc_knoxx"
+   ],
+   "hint_en": "Lockdown Palace, \"Prison Break: Try Not to Get Shanked\"; beat Mr. Shank, bring Athena the PTD.",
+   "hint_fr": "Lockdown Palace, « Prison Break: Try Not to Get Shanked » ; bats Mr. Shank, apporte le PTD à Athena.",
+   "missable": false
+  },
+  "Achievement_63": {
+   "zones": [
+    "dlc_knoxx"
+   ],
+   "hint_en": "Final story mission \"Armory Assault\" (Road's End / Crimson Armory); stay until credits end.",
+   "hint_fr": "Dernière mission « Armory Assault » (Road's End / Crimson Armory) ; attends la fin du générique.",
+   "missable": false
+  },
+  "Achievement_64": {
+   "zones": [
+    "dlc_knoxx"
+   ],
+   "hint_en": "Post-story mission \"You. Will. Die. (Seriously.)\" from the T-Bone Junction board; take the lift up.",
+   "hint_fr": "Mission post-histoire « You. Will. Die. (Seriously.) » (tableau de T-Bone Junction) ; prends l'ascenseur.",
+   "missable": false
+  },
+  "Achievement_65": {
+   "zones": [
+    "dlc_knoxx"
+   ],
+   "hint_en": "5 types hiding in chests/fridges/lockers: Lockdown Palace, Sunken Sea, Road's End, T-Bone garage.",
+   "hint_fr": "5 types cachés dans coffres/frigos/casiers : Lockdown Palace, Sunken Sea, Road's End, garage de T-Bone.",
+   "missable": false
+  },
+  "Achievement_66": {
+   "zones": [
+    "dlc_knoxx"
+   ],
+   "hint_en": "Lancers patrol the highways (e.g. Crimson Tollway); use the Racer's rockets.",
+   "hint_fr": "Les Lancers patrouillent les autoroutes (ex. Crimson Tollway) ; utilise les roquettes du Racer.",
+   "missable": false
+  },
+  "Achievement_67": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Needs the Knoxx DLC (raises the level cap).",
+   "hint_fr": "Nécessite le DLC Knoxx (monte le niveau max).",
+   "missable": false
+  },
+  "Achievement_68": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Needs the Knoxx DLC (level cap 61).",
+   "hint_fr": "Nécessite le DLC Knoxx (niveau max 61).",
+   "missable": false
+  },
+  "Achievement_69": {
+   "zones": [
+    "dlc_knoxx"
+   ],
+   "hint_en": "About 43 missions (story + side); don't let the Marcus quests overlap.",
+   "hint_fr": "Environ 43 missions (histoire + annexes) ; évite de cumuler les quêtes de Marcus.",
+   "missable": false
+  },
+  "Achievement_70": {
+   "zones": [
+    "dlc_knoxx"
+   ],
+   "hint_en": "World's Largest Bullet, Sunken Sea: pay at the money box (needs ~$8M); reload without saving.",
+   "hint_fr": "World's Largest Bullet, Sunken Sea : paie à la caisse (~8 M$) ; recharge sans sauver.",
+   "missable": false
+  },
+  "Achievement_71": {
+   "zones": [
+    "dlc_claptrap"
+   ],
+   "hint_en": "Hyperion Dump, Sanders Gorge, Dividing Faults, Scorched Snake Canyon, Tartarus Station, Wayward Pass.",
+   "hint_fr": "Hyperion Dump, Sanders Gorge, Dividing Faults, Scorched Snake Canyon, Tartarus Station, Wayward Pass.",
+   "missable": false
+  },
+  "Achievement_72": {
+   "zones": [
+    "dlc_claptrap"
+   ],
+   "hint_en": "Wayward Pass arena, during \"Operation Trap Claptrap Trap, Phase Four: Reboot\".",
+   "hint_fr": "Arène de Wayward Pass, pendant « Operation Trap Claptrap Trap, Phase Four: Reboot ».",
+   "missable": false
+  },
+  "Achievement_73": {
+   "zones": [
+    "dlc_claptrap"
+   ],
+   "hint_en": "Wayward Pass arena, during \"Operation Trap Claptrap Trap, Phase Four: Reboot\".",
+   "hint_fr": "Arène de Wayward Pass, pendant « Operation Trap Claptrap Trap, Phase Four: Reboot ».",
+   "missable": false
+  },
+  "Achievement_74": {
+   "zones": [
+    "dlc_claptrap"
+   ],
+   "hint_en": "Wayward Pass arena, during \"Operation Trap Claptrap Trap, Phase Four: Reboot\".",
+   "hint_fr": "Arène de Wayward Pass, pendant « Operation Trap Claptrap Trap, Phase Four: Reboot ».",
+   "missable": false
+  },
+  "Achievement_75": {
+   "zones": [
+    "dlc_claptrap"
+   ],
+   "hint_en": "Final boss (MINAC then INAC) at the starting bus stop in the Arid Badlands; pops at the credits.",
+   "hint_fr": "Boss final (MINAC puis INAC) à l'arrêt de bus du début, Arid Badlands ; tombe au générique.",
+   "missable": false
+  },
+  "Achievement_76": {
+   "zones": [
+    "dlc_claptrap"
+   ],
+   "hint_en": "Tannis (Tartarus Station): 4 Claptrap-parts missions; extra parts don't carry over.",
+   "hint_fr": "Tannis (Tartarus Station) : 4 missions de pièces de Claptrap ; le surplus n'est pas reporté.",
+   "missable": false
+  },
+  "Achievement_77": {
+   "zones": [
+    "dlc_claptrap"
+   ],
+   "hint_en": "Random drops from Claptraps; farm the MINAC final fight.",
+   "hint_fr": "Butin aléatoire des Claptraps ; farme le combat final contre le MINAC.",
+   "missable": false
+  },
+  "Achievement_78": {
+   "zones": [
+    "dlc_claptrap"
+   ],
+   "hint_en": "Random drops from Claptraps; farm the MINAC final fight.",
+   "hint_fr": "Butin aléatoire des Claptraps ; farme le combat final contre le MINAC.",
+   "missable": false
+  },
+  "Achievement_79": {
+   "zones": [
+    "dlc_claptrap"
+   ],
+   "hint_en": "Random drops from Claptraps; farm the MINAC final fight.",
+   "hint_fr": "Butin aléatoire des Claptraps ; farme le combat final contre le MINAC.",
+   "missable": false
+  },
+  "Achievement_80": {
+   "zones": [
+    "dlc_claptrap"
+   ],
+   "hint_en": "Random drops from Claptraps (pizza is rarest); farm the MINAC final fight.",
+   "hint_fr": "Butin aléatoire des Claptraps (la pizza est la plus rare) ; farme le combat final contre le MINAC.",
+   "missable": false
+  }
+ },
+ "sources": [
+  "https://knoef.info/trophy-guides/ps4-guides/borderlands-goty/",
+  "https://trophieshunter.com/games/borderlands-xbox",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/tourist",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/sneaky-little-buggers",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/sucker-born-every-minute",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/making-a-monster",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/vincible",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/speed-kills",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/athena-out",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/depot-demolition",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/knoxx-trap",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/steele-trap",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/ned-trap",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/muerte-la-robo-lucion",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/the-collector",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/what-a-party",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/house-of-the-ned",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/jakobs-fodder",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/braaaaaaaaaaaaains",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/night-of-the-living-ned",
+  "https://trophieshunter.com/games/borderlands-xbox/achievements/ned-s-undead-baby",
+  "https://giantbomb.com/wiki/Locations/Jakobs_Cove",
+  "https://giantbomb.com/wiki/Characters/Mega_Interplanetary_Ninja_Assassin_Claptrap",
+  "https://borderlands.fandom.com/wiki/Wayward_Pass",
+  "https://borderlands.fandom.com/wiki/The_Salt_Flats",
+  "https://wand.com/en/maps/borderlands-game-of-the-year-enhanced/borderlands-game-of-the-year-enhanced-main/checklist/missions/claptrap-rescue-locations"
+ ],
+ "uncertain": [
+  "Achievement_6: exact per-weapon kill list only partly confirmed (source: 12 assault rifle kills down to 1 grenade kill); hint kept generic.",
+  "Achievement_29: the map of the mission \"Get the Flock Outta Here\" was not confirmed, so it stays under anywhere.",
+  "Achievement_32: arenas exist in several maps; only the Fyrestone arena is named by a source.",
+  "Achievement_46: missable flag comes from knoef.info (warns about the backpack SDUs / changing playthrough); the 10 rescues span many maps, not mapped individually.",
+  "Achievement_36: a PSNProfiles commenter suggested it is semi-missable (all bosses killed solo means replaying to Sledge); kept missable=false.",
+  "Achievement_53: Lumbermill as the Dr. Ned fight area comes from Giant Bomb only.",
+  "Achievement_57: no specific tips confirmed; hint left empty.",
+  "Achievement_58: no specific tips confirmed; hint left empty.",
+  "Achievement_59: no specific tips confirmed; hint left empty.",
+  "Achievement_65: loot midget spawn spots vary by player per comments; listed spots are the commonly reported ones.",
+  "Achievement_70: required cash reported between ~7.9M and 8M (one comment says random).",
+  "Achievement_72: Wayward Pass inferred from the wiki snippet (three spectator-arena boss fights there) and the Tourist statue tip; exact order of the fights varies by source.",
+  "Achievement_73: Wayward Pass inferred from the wiki snippet (three spectator-arena boss fights there) and the Tourist statue tip; exact order of the fights varies by source.",
+  "Achievement_74: Wayward Pass inferred from the wiki snippet (three spectator-arena boss fights there) and the Tourist statue tip; exact order of the fights varies by source.",
+  "Achievement_75: final fight location (starting bus stop, Arid Badlands) from Giant Bomb plus guide comments mentioning MINAC in the Arid Badlands."
+ ]
+}

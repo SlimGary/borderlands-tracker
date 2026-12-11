@@ -1,0 +1,907 @@
+{
+ "zones": [
+  {
+   "key": "story",
+   "en": "Main story",
+   "fr": "Histoire principale",
+   "kind": "story"
+  },
+  {
+   "key": "pandora",
+   "en": "Pandora (all maps)",
+   "fr": "Pandore (toutes les cartes)",
+   "kind": "map"
+  },
+  {
+   "key": "pandora_droughts",
+   "en": "Pandora - The Droughts",
+   "fr": "Pandore - The Droughts",
+   "kind": "map"
+  },
+  {
+   "key": "pandora_ascension_bluff",
+   "en": "Pandora - Ascension Bluff",
+   "fr": "Pandore - Ascension Bluff",
+   "kind": "map"
+  },
+  {
+   "key": "pandora_devils_razor",
+   "en": "Pandora - Devil's Razor",
+   "fr": "Pandore - Devil's Razor",
+   "kind": "map"
+  },
+  {
+   "key": "pandora_splinterlands",
+   "en": "Pandora - The Splinterlands",
+   "fr": "Pandore - The Splinterlands",
+   "kind": "map"
+  },
+  {
+   "key": "pandora_konrads_hold",
+   "en": "Pandora - Konrad's Hold",
+   "fr": "Pandore - Konrad's Hold",
+   "kind": "map"
+  },
+  {
+   "key": "pandora_cathedral",
+   "en": "Pandora - Cathedral of the Twin Gods",
+   "fr": "Pandore - Cathedral of the Twin Gods",
+   "kind": "map"
+  },
+  {
+   "key": "sanctuary",
+   "en": "Sanctuary III",
+   "fr": "Sanctuary III",
+   "kind": "map"
+  },
+  {
+   "key": "promethea",
+   "en": "Promethea (all maps)",
+   "fr": "Promethea (toutes les cartes)",
+   "kind": "map"
+  },
+  {
+   "key": "promethea_meridian_outskirts",
+   "en": "Promethea - Meridian Outskirts",
+   "fr": "Promethea - Meridian Outskirts",
+   "kind": "map"
+  },
+  {
+   "key": "promethea_meridian_metroplex",
+   "en": "Promethea - Meridian Metroplex",
+   "fr": "Promethea - Meridian Metroplex",
+   "kind": "map"
+  },
+  {
+   "key": "promethea_lectra_city",
+   "en": "Promethea - Lectra City",
+   "fr": "Promethea - Lectra City",
+   "kind": "map"
+  },
+  {
+   "key": "promethea_skywell27",
+   "en": "Promethea - Skywell-27",
+   "fr": "Promethea - Skywell-27",
+   "kind": "map"
+  },
+  {
+   "key": "athenas",
+   "en": "Athenas",
+   "fr": "Athenas",
+   "kind": "map"
+  },
+  {
+   "key": "eden6",
+   "en": "Eden-6 (all maps)",
+   "fr": "Eden-6 (toutes les cartes)",
+   "kind": "map"
+  },
+  {
+   "key": "eden6_floodmoor_basin",
+   "en": "Eden-6 - Floodmoor Basin",
+   "fr": "Eden-6 - Floodmoor Basin",
+   "kind": "map"
+  },
+  {
+   "key": "eden6_anvil",
+   "en": "Eden-6 - The Anvil",
+   "fr": "Eden-6 - The Anvil",
+   "kind": "map"
+  },
+  {
+   "key": "eden6_jakobs_estate",
+   "en": "Eden-6 - Jakobs Estate",
+   "fr": "Eden-6 - Jakobs Estate",
+   "kind": "map"
+  },
+  {
+   "key": "eden6_voracious_canopy",
+   "en": "Eden-6 - Voracious Canopy",
+   "fr": "Eden-6 - Voracious Canopy",
+   "kind": "map"
+  },
+  {
+   "key": "eden6_ambermire",
+   "en": "Eden-6 - Ambermire",
+   "fr": "Eden-6 - Ambermire",
+   "kind": "map"
+  },
+  {
+   "key": "nekrotafeyo",
+   "en": "Nekrotafeyo (all maps)",
+   "fr": "Nekrotafeyo (toutes les cartes)",
+   "kind": "map"
+  },
+  {
+   "key": "nekrotafeyo_desolations_edge",
+   "en": "Nekrotafeyo - Desolation's Edge",
+   "fr": "Nekrotafeyo - Desolation's Edge",
+   "kind": "map"
+  },
+  {
+   "key": "nekrotafeyo_tazendeer_ruins",
+   "en": "Nekrotafeyo - Tazendeer Ruins",
+   "fr": "Nekrotafeyo - Tazendeer Ruins",
+   "kind": "map"
+  },
+  {
+   "key": "nekrotafeyo_pyre_of_stars",
+   "en": "Nekrotafeyo - The Pyre of Stars",
+   "fr": "Nekrotafeyo - The Pyre of Stars",
+   "kind": "map"
+  },
+  {
+   "key": "dlc_moxxi",
+   "en": "Moxxi's Heist of the Handsome Jackpot",
+   "fr": "Moxxi's Heist of the Handsome Jackpot",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_tentacles",
+   "en": "Guns, Love, and Tentacles",
+   "fr": "Guns, Love, and Tentacles",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_bounty",
+   "en": "Bounty of Blood",
+   "fr": "Bounty of Blood",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_krieg",
+   "en": "Psycho Krieg and the Fantastic Fustercluck",
+   "fr": "Psycho Krieg and the Fantastic Fustercluck",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_designers_cut",
+   "en": "Designer's Cut (Arms Race)",
+   "fr": "Designer's Cut (Arms Race)",
+   "kind": "dlc"
+  },
+  {
+   "key": "dlc_directors_cut",
+   "en": "Director's Cut",
+   "fr": "Director's Cut",
+   "kind": "dlc"
+  },
+  {
+   "key": "anywhere",
+   "en": "Anywhere",
+   "fr": "Partout",
+   "kind": "any"
+  }
+ ],
+ "places": {
+  "Achievement_1": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_2": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_3": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_4": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Finish the story, then side missions and endgame; reachable in a single playthrough.",
+   "hint_fr": "Finis l'histoire puis les missions secondaires et le contenu de fin de jeu.",
+   "missable": false
+  },
+  "Achievement_5": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Redeem heads/skins from your inventory; only new unlocks count.",
+   "hint_fr": "Utilise les têtes/skins depuis ton inventaire ; seuls les nouveaux déblocages comptent.",
+   "missable": false
+  },
+  "Achievement_6": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Hijack vehicles and bring them to a Catch-a-Ride; only new parts count. First car in \"Cult Following\".",
+   "hint_fr": "Vole des véhicules et ramène-les à un Catch-a-Ride ; seules les nouvelles pièces comptent.",
+   "missable": false
+  },
+  "Achievement_7": {
+   "zones": [
+    "sanctuary"
+   ],
+   "hint_en": "Moxxi's bar on Sanctuary III: tip jar in the middle of the counter.",
+   "hint_fr": "Bar de Moxxi sur Sanctuary III : le pot à pourboires au milieu du comptoir.",
+   "missable": false
+  },
+  "Achievement_8": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Co-op only: trade with another player and both pick Duel.",
+   "hint_fr": "En coop : lance un échange avec un joueur et choisissez tous les deux Duel.",
+   "missable": false
+  },
+  "Achievement_9": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Co-op only: revive a downed partner before they bleed out.",
+   "hint_fr": "En coop : relève un coéquipier à terre avant qu'il ne meure.",
+   "missable": false
+  },
+  "Achievement_10": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Use the in-game mail (online); a second account works.",
+   "hint_fr": "Utilise le courrier du jeu (en ligne) ; un second compte fait l'affaire.",
+   "missable": false
+  },
+  "Achievement_11": {
+   "zones": [
+    "sanctuary"
+   ],
+   "hint_en": "Slot machines in Moxxi's bar on Sanctuary III; bring ~10,000 cash.",
+   "hint_fr": "Machines à sous du bar de Moxxi sur Sanctuary III ; prévois ~10 000 $.",
+   "missable": false
+  },
+  "Achievement_12": {
+   "zones": [
+    "sanctuary"
+   ],
+   "hint_en": "Firing Range on Sanctuary III (duck icon); Normal mode is easiest, co-op helps.",
+   "hint_fr": "Stand de tir de Sanctuary III (icône canard) ; plus facile en mode Normal, la coop aide.",
+   "missable": false
+  },
+  "Achievement_13": {
+   "zones": [
+    "sanctuary"
+   ],
+   "hint_en": "Crazy Earl sells cosmetics for Eridium on Sanctuary III; reported as buggy.",
+   "hint_fr": "Crazy Earl vend des cosmétiques contre de l'Eridium sur Sanctuary III ; signalé comme buggé.",
+   "missable": false
+  },
+  "Achievement_14": {
+   "zones": [
+    "pandora",
+    "promethea",
+    "athenas",
+    "eden6",
+    "nekrotafeyo"
+   ],
+   "hint_en": "30 slabs, readable near the end of the story. If it won't pop, rescan the slab in Tannis's infirmary.",
+   "hint_fr": "30 tablettes, lisibles vers la fin de l'histoire. Si le succès bloque, rescanne celle de l'infirmerie de Tannis.",
+   "missable": false
+  },
+  "Achievement_15": {
+   "zones": [
+    "pandora_konrads_hold",
+    "promethea_meridian_metroplex",
+    "sanctuary"
+   ],
+   "hint_en": "Slaughter Shaft (Konrad's Hold), Cistern (Meridian Metroplex), Slaughterstar 3000 (side mission from Sanctuary).",
+   "hint_fr": "Slaughter Shaft (Konrad's Hold), Cistern (Meridian Metroplex), Slaughterstar 3000 (mission annexe depuis Sanctuary).",
+   "missable": false
+  },
+  "Achievement_16": {
+   "zones": [
+    "pandora"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_17": {
+   "zones": [
+    "eden6"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_18": {
+   "zones": [
+    "promethea"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_19": {
+   "zones": [
+    "nekrotafeyo"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_20": {
+   "zones": [
+    "pandora",
+    "promethea",
+    "athenas",
+    "eden6",
+    "nekrotafeyo"
+   ],
+   "hint_en": "Do all planets in the same playthrough (not split with New Game+).",
+   "hint_fr": "Fais toutes les planètes dans la même partie (pas en partie+).",
+   "missable": false
+  },
+  "Achievement_21": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_22": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Repeatable Sanctuary kill quests are not required.",
+   "hint_fr": "Les quêtes d'élimination répétables de Sanctuary ne sont pas requises.",
+   "missable": false
+  },
+  "Achievement_23": {
+   "zones": [
+    "pandora_splinterlands",
+    "pandora_devils_razor",
+    "promethea_meridian_outskirts",
+    "eden6_jakobs_estate",
+    "eden6_floodmoor_basin",
+    "nekrotafeyo_desolations_edge"
+   ],
+   "hint_en": "6 Trials: find each one's \"!\" on these maps, then fly there from Sanctuary.",
+   "hint_fr": "6 Épreuves : trouve le « ! » de chacune sur ces cartes, puis vole-y depuis Sanctuary.",
+   "missable": false
+  },
+  "Achievement_24": {
+   "zones": [
+    "pandora_droughts",
+    "pandora_ascension_bluff",
+    "pandora_devils_razor",
+    "pandora_splinterlands",
+    "pandora_konrads_hold",
+    "athenas",
+    "eden6_floodmoor_basin",
+    "eden6_voracious_canopy",
+    "nekrotafeyo_desolations_edge",
+    "nekrotafeyo_pyre_of_stars"
+   ],
+   "hint_en": "10 hunts, one per listed map; Promethea has none.",
+   "hint_fr": "10 chasses, une par carte listée ; aucune sur Promethea.",
+   "missable": false
+  },
+  "Achievement_25": {
+   "zones": [
+    "pandora_devils_razor",
+    "pandora_splinterlands",
+    "pandora_cathedral",
+    "promethea_meridian_metroplex",
+    "promethea_lectra_city",
+    "promethea_skywell27",
+    "eden6_anvil",
+    "eden6_jakobs_estate",
+    "eden6_ambermire",
+    "nekrotafeyo_tazendeer_ruins"
+   ],
+   "hint_en": "10 targets, one per listed map; they only show on the map when you're close.",
+   "hint_fr": "10 cibles, une par carte listée ; elles n'apparaissent sur la carte que de près.",
+   "missable": false
+  },
+  "Achievement_26": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "The barrel explosion must land the killing blow.",
+   "hint_fr": "L'explosion du baril doit porter le coup fatal.",
+   "missable": false
+  },
+  "Achievement_27": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Melee kill using a gun with a bayonet/blade (\"+% Melee Damage\").",
+   "hint_fr": "Tue au corps à corps avec une arme à lame (« +% dégâts de mêlée »).",
+   "missable": false
+  },
+  "Achievement_28": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Easy on groups of low-level skags, e.g. in The Droughts.",
+   "hint_fr": "Facile sur un groupe de skags de bas niveau, par ex. dans The Droughts.",
+   "missable": false
+  },
+  "Achievement_29": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Last gear slot unlocks in the mission \"Cold as the Grave\".",
+   "hint_fr": "Le dernier emplacement se débloque dans la mission « Cold as the Grave ».",
+   "missable": false
+  },
+  "Achievement_30": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Get 100 kills with each manufacturer's guns; the package arrives by mail.",
+   "hint_fr": "Fais 100 éliminations avec les armes de chaque fabricant ; le colis arrive par courrier.",
+   "missable": false
+  },
+  "Achievement_31": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_32": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_33": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_34": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_35": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_36": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_37": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_38": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_39": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_40": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_41": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_42": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Lower your health first, then blow yourself up with your own grenade.",
+   "hint_fr": "Baisse d'abord ta santé, puis fais-toi sauter avec ta propre grenade.",
+   "missable": false
+  },
+  "Achievement_43": {
+   "zones": [
+    "sanctuary"
+   ],
+   "hint_en": "Redeem a SHiFT code, take the key from mail, open the Golden Chest by Sanctuary's fast travel.",
+   "hint_fr": "Utilise un code SHiFT, récupère la clé au courrier et ouvre le coffre doré près du voyage rapide de Sanctuary.",
+   "missable": false
+  },
+  "Achievement_44": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Unlocks after \"Footsteps of Giants\" and the 4th Vault in the main story.",
+   "hint_fr": "Se débloque après « Footsteps of Giants » et la 4e Arche de l'histoire.",
+   "missable": false
+  },
+  "Achievement_45": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_46": {
+   "zones": [
+    "dlc_moxxi"
+   ],
+   "hint_en": "Final (7th) story mission; start the DLC from the poster outside Moxxi's bar on Sanctuary.",
+   "hint_fr": "7e et dernière mission ; lance le DLC via l'affiche devant le bar de Moxxi sur Sanctuary.",
+   "missable": false
+  },
+  "Achievement_47": {
+   "zones": [
+    "dlc_moxxi"
+   ],
+   "hint_en": "\"Pieces of Resistance\" crew challenges spread over the Handsome Jackpot maps.",
+   "hint_fr": "Défis d'équipe « Pieces of Resistance » répartis sur les cartes du Handsome Jackpot.",
+   "missable": false
+  },
+  "Achievement_48": {
+   "zones": [
+    "dlc_moxxi"
+   ],
+   "hint_en": "\"Mayor's Killer Look\" crew challenges (Spendopticon, Impound Deluxe, Compactor, VIP Tower...).",
+   "hint_fr": "Défis d'équipe « Mayor's Killer Look » (Spendopticon, Impound Deluxe, Compactor, VIP Tower...).",
+   "missable": false
+  },
+  "Achievement_49": {
+   "zones": [
+    "dlc_moxxi"
+   ],
+   "hint_en": "\"Torgue's Marketing Mistakes\" crew challenges across the Handsome Jackpot.",
+   "hint_fr": "Défis d'équipe « Torgue's Marketing Mistakes » dans tout le Handsome Jackpot.",
+   "missable": false
+  },
+  "Achievement_50": {
+   "zones": [
+    "dlc_moxxi"
+   ],
+   "hint_en": "Blackjack chests (\"0/21\" lock), e.g. in Impound Deluxe; random, keep paying.",
+   "hint_fr": "Coffres blackjack (verrou « 0/21 »), par ex. dans Impound Deluxe ; c'est aléatoire, insiste.",
+   "missable": false
+  },
+  "Achievement_51": {
+   "zones": [
+    "dlc_moxxi"
+   ],
+   "hint_en": "Talk to the Clapstructor again in The Compactor, near Trashlantis, after \"One Man's Treasure\".",
+   "hint_fr": "Reparle au Clapstructor dans The Compactor, près de Trashlantis, après « One Man's Treasure ».",
+   "missable": false
+  },
+  "Achievement_52": {
+   "zones": [
+    "dlc_moxxi"
+   ],
+   "hint_en": "After side mission \"Sisterly Love\" (Spendopticon), rare spawn at its spot; save-quit to reroll.",
+   "hint_fr": "Après « Sisterly Love » (Spendopticon), apparition rare à cet endroit ; quitte/recharge pour retenter.",
+   "missable": false
+  },
+  "Achievement_56": {
+   "zones": [
+    "dlc_tentacles"
+   ],
+   "hint_en": "Deathtrap joins in \"On the Mountain of Mayhem\"; let him finish enemies. Post-story: Negul Neshai.",
+   "hint_fr": "Deathtrap te rejoint dans « On the Mountain of Mayhem » ; laisse-le achever. Après l'histoire : Negul Neshai.",
+   "missable": false
+  },
+  "Achievement_57": {
+   "zones": [
+    "dlc_tentacles"
+   ],
+   "hint_en": "Crew challenges: Gaige's Gifts, Mancubus' statues, Hammerlock's Occult Hunts, plus all side missions.",
+   "hint_fr": "Défis : Gaige's Gifts, statues de Mancubus, Occult Hunts d'Hammerlock, et toutes les missions annexes.",
+   "missable": false
+  },
+  "Achievement_58": {
+   "zones": [
+    "dlc_tentacles"
+   ],
+   "hint_en": "18 logs, not tracked per region; check names in your ECHO log menu.",
+   "hint_fr": "18 journaux, non suivis par zone ; vérifie les noms dans ton menu ECHO.",
+   "missable": false
+  },
+  "Achievement_59": {
+   "zones": [
+    "dlc_tentacles"
+   ],
+   "hint_en": "Amach (Cursehaven), Fungal Gorger (Cankerwood), Shiverous and Voltborn (Negul Neshai).",
+   "hint_fr": "Amach (Cursehaven), Fungal Gorger (Cankerwood), Shiverous et Voltborn (Negul Neshai).",
+   "missable": false
+  },
+  "Achievement_60": {
+   "zones": [
+    "dlc_tentacles"
+   ],
+   "hint_en": "Talking wall fish, e.g. in the Lodge; fast travel or reload between each joke.",
+   "hint_fr": "Poissons parlants muraux, par ex. au Lodge ; voyage rapide ou recharge entre chaque blague.",
+   "missable": false
+  },
+  "Achievement_53_Fixed": {
+   "zones": [
+    "dlc_tentacles"
+   ],
+   "hint_en": "First mission \"The Party Out of Space\": follow Gaige to the Lodge.",
+   "hint_fr": "Première mission « The Party Out of Space » : suis Gaige jusqu'au Lodge.",
+   "missable": false
+  },
+  "Achievement_54_Fixed": {
+   "zones": [
+    "dlc_tentacles"
+   ],
+   "hint_en": "Finish the DLC story (last mission: \"The Call of Gythian\").",
+   "hint_fr": "Termine l'histoire du DLC (dernière mission : « The Call of Gythian »).",
+   "missable": false
+  },
+  "Achievement_55_Fixed": {
+   "zones": [
+    "dlc_tentacles"
+   ],
+   "hint_en": "Story boss in The Cankerwood during \"The Horror in the Woods\".",
+   "hint_fr": "Boss de l'histoire dans The Cankerwood pendant « The Horror in the Woods ».",
+   "missable": false
+  },
+  "Achievement_61": {
+   "zones": [
+    "dlc_bounty"
+   ],
+   "hint_en": "Story + 11 side missions + 45 crew challenges on Gehenna.",
+   "hint_fr": "Histoire + 11 missions annexes + 45 défis d'équipe sur Gehenna.",
+   "missable": false
+  },
+  "Achievement_62": {
+   "zones": [
+    "dlc_bounty"
+   ],
+   "hint_en": "45 challenges; some areas open only after certain side missions.",
+   "hint_fr": "45 défis ; certaines zones ne s'ouvrent qu'après des missions annexes.",
+   "missable": false
+  },
+  "Achievement_63": {
+   "zones": [
+    "dlc_bounty"
+   ],
+   "hint_en": "Givers in Vestige, Blastplains, Ashfall Peaks, Obsidian Forest and Bloodsun Canyon.",
+   "hint_fr": "Donneurs à Vestige, Blastplains, Ashfall Peaks, Obsidian Forest et Bloodsun Canyon.",
+   "missable": false
+  },
+  "Achievement_64": {
+   "zones": [
+    "dlc_bounty"
+   ],
+   "hint_en": "First story mission of the DLC.",
+   "hint_fr": "Première mission de l'histoire du DLC.",
+   "missable": false
+  },
+  "Achievement_65": {
+   "zones": [
+    "dlc_bounty"
+   ],
+   "hint_en": "Second story mission.",
+   "hint_fr": "Deuxième mission de l'histoire.",
+   "missable": false
+  },
+  "Achievement_66": {
+   "zones": [
+    "dlc_bounty"
+   ],
+   "hint_en": "Third story mission.",
+   "hint_fr": "Troisième mission de l'histoire.",
+   "missable": false
+  },
+  "Achievement_67": {
+   "zones": [
+    "dlc_bounty"
+   ],
+   "hint_en": "Final story mission.",
+   "hint_fr": "Dernière mission de l'histoire.",
+   "missable": false
+  },
+  "Achievement_68": {
+   "zones": [
+    "dlc_bounty"
+   ],
+   "hint_en": "Fourth story mission.",
+   "hint_fr": "Quatrième mission de l'histoire.",
+   "missable": false
+  },
+  "Achievement_69": {
+   "zones": [
+    "dlc_krieg"
+   ],
+   "hint_en": "Start the DLC from the artifact in Tannis's office on Sanctuary.",
+   "hint_fr": "Lance le DLC via l'artefact du bureau de Tannis sur Sanctuary.",
+   "missable": false
+  },
+  "Achievement_70": {
+   "zones": [
+    "dlc_krieg"
+   ],
+   "hint_en": "Story boss in Castle Crimson (\"Siege of Castle Crimson\").",
+   "hint_fr": "Boss de l'histoire à Castle Crimson (« Siege of Castle Crimson »).",
+   "missable": false
+  },
+  "Achievement_71": {
+   "zones": [
+    "dlc_krieg"
+   ],
+   "hint_en": "Story boss in Sapphire's Run (\"What Love Remains\").",
+   "hint_fr": "Boss de l'histoire à Sapphire's Run (« What Love Remains »).",
+   "missable": false
+  },
+  "Achievement_72": {
+   "zones": [
+    "dlc_krieg"
+   ],
+   "hint_en": "Story boss in Benediction of Pain (\"Inhuman Trials\").",
+   "hint_fr": "Boss de l'histoire à Benediction of Pain (« Inhuman Trials »).",
+   "missable": false
+  },
+  "Achievement_73": {
+   "zones": [
+    "dlc_krieg"
+   ],
+   "hint_en": "Final boss in Vaulthalla (\"Locus of Rage\").",
+   "hint_fr": "Boss final à Vaulthalla (« Locus of Rage »).",
+   "missable": false
+  },
+  "Achievement_74": {
+   "zones": [
+    "dlc_krieg"
+   ],
+   "hint_en": "Shoot all 24 hidden switches in Vaulthalla; best done before the boss.",
+   "hint_fr": "Tire sur les 24 interrupteurs cachés de Vaulthalla ; à faire de préférence avant le boss.",
+   "missable": false
+  },
+  "Achievement_75": {
+   "zones": [
+    "dlc_krieg"
+   ],
+   "hint_en": "13 side missions plus the 9 Signal to Noise probes.",
+   "hint_fr": "13 missions annexes plus les 9 sondes Signal to Noise.",
+   "missable": false
+  },
+  "ACHIEVEMENT_76": {
+   "zones": [
+    "dlc_designers_cut"
+   ],
+   "hint_en": "Start from the Arms Race poster on Sanctuary III, then travel to Stormblind Complex.",
+   "hint_fr": "Lance-le via l'affiche Arms Race sur Sanctuary III, puis va au Stormblind Complex.",
+   "missable": false
+  },
+  "ACHIEVEMENT_77": {
+   "zones": [
+    "dlc_designers_cut"
+   ],
+   "hint_en": "Cumulative across Arms Race runs (Stormblind Complex).",
+   "hint_fr": "Cumulatif sur toutes tes parties d'Arms Race (Stormblind Complex).",
+   "missable": false
+  },
+  "ACHIEVEMENT_78": {
+   "zones": [
+    "dlc_designers_cut"
+   ],
+   "hint_en": "Visit Dahl Geodome, Deepstorm Depths and Skywatch Central; check the map's Challenges tab.",
+   "hint_fr": "Visite Dahl Geodome, Deepstorm Depths et Skywatch Central ; vérifie l'onglet Défis de la carte.",
+   "missable": false
+  },
+  "ACHIEVEMENT_79": {
+   "zones": [
+    "dlc_directors_cut"
+   ],
+   "hint_en": "4 \"Mysteriouslier\" missions; the first starts in Ava's room on Sanctuary III.",
+   "hint_fr": "4 missions « Mysteriouslier » ; la première commence dans la chambre d'Ava sur Sanctuary III.",
+   "missable": false
+  },
+  "ACHIEVEMENT_80": {
+   "zones": [
+    "dlc_directors_cut"
+   ],
+   "hint_en": "Raid boss behind the red door in Ascension Bluff (Pandora), in Darkthirst Dominion.",
+   "hint_fr": "Boss de raid derrière la porte rouge d'Ascension Bluff (Pandore), dans Darkthirst Dominion.",
+   "missable": false
+  },
+  "ACHIEVEMENT_81": {
+   "zones": [
+    "dlc_directors_cut"
+   ],
+   "hint_en": "Equip the artifact from Ava's podcast missions to see piles, then melee them.",
+   "hint_fr": "Équipe l'artefact des missions du podcast d'Ava pour voir les tas, puis frappe-les.",
+   "missable": false
+  }
+ },
+ "sources": [
+  "https://www.powerpyx.com/borderlands-3-trophy-guide-roadmap/",
+  "https://www.gamepressure.com/borderlands-3/circles-of-slaughter-and-trials/z7cb02",
+  "https://www.powerpyx.com/borderlands-3-all-circles-of-slaughter-locations/",
+  "https://www.powerpyx.com/borderlands-3-all-hammerlocks-legendary-hunt-locations/",
+  "https://www.powerpyx.com/borderlands-3-all-zeros-targets-of-opportunity-locations/",
+  "https://www.powerpyx.com/?p=59617",
+  "https://www.powerpyx.com/borderlands-3-dlc-1-moxxis-heist-of-the-handsome-jackpot-trophy-guide-roadmap/",
+  "https://www.powerpyx.com/borderlands-3-dlc-2-guns-love-and-tentacles-trophy-guide-roadmap/",
+  "https://www.powerpyx.com/borderlands-3-dlc-2-guns-love-and-tentacles-all-rare-spawn-locations/",
+  "https://www.powerpyx.com/borderlands-3-dlc-3-bounty-of-blood-trophy-guide-roadmap/",
+  "https://powerpyx.com/?p=87213",
+  "https://mentalmars.com/borderlands-3/dlc/directors-cut/",
+  "https://mentalmars.com/game-news/borderlands-3-how-to-start-arms-race/",
+  "https://www.gosunoob.com/borderlands-3/hemovorous-invincible-location-loot-raid-boss/",
+  "https://gameplay.tips/guides/10324-borderlands-3.html",
+  "https://www.gamerguides.com/borderlands-3/steam-achievements/complex-made-simple"
+ ],
+ "uncertain": [
+  "Achievement_15: Slaughterstar 3000 is reached via a side mission/navigation from Sanctuary; one source places it at Nekrotafeyo (Desolation's Edge), so filed under Sanctuary III.",
+  "Achievement_20: assumed to cover all planets incl. Athenas; no source lists exactly which maps count.",
+  "Achievement_14: frequently reported as bugged (counter >30, trophy not popping).",
+  "Achievement_56: PowerPyx flags it as potentially missable, but a reader confirms it can be finished post-story in Negul Neshai; set missable=false.",
+  "Achievement_47/Achievement_48/Achievement_49: exact per-map statue/outfit/hot sauce locations not verified; hints stay generic.",
+  "Achievement_58: ECHO log map locations not verified (no per-map list consulted).",
+  "ACHIEVEMENT_79: planets of the 3 later mysteries not confirmed (missions span Pandora, Promethea, Eden-6, Nekrotafeyo).",
+  "ACHIEVEMENT_81: pile spawn maps not confirmed; the required artifact comes from Ava's podcast quest (source: Steam/gameplay.tips search snippet)."
+ ]
+}

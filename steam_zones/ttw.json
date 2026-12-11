@@ -1,0 +1,484 @@
+{
+ "zones": [
+  {
+   "key": "story",
+   "en": "Main story",
+   "fr": "Histoire principale",
+   "kind": "story"
+  },
+  {
+   "key": "brighthoof",
+   "en": "Brighthoof",
+   "fr": "Sabot-Ardent",
+   "kind": "map"
+  },
+  {
+   "key": "overworld",
+   "en": "Overworld",
+   "fr": "Overworld",
+   "kind": "map"
+  },
+  {
+   "key": "mount_craw",
+   "en": "Mount Craw",
+   "fr": "Mount Craw",
+   "kind": "map"
+  },
+  {
+   "key": "crackmast_cove",
+   "en": "Crackmast Cove",
+   "fr": "Crackmast Cove",
+   "kind": "map"
+  },
+  {
+   "key": "tangledrift",
+   "en": "Tangledrift",
+   "fr": "Tangledrift",
+   "kind": "map"
+  },
+  {
+   "key": "sunfang_oasis",
+   "en": "Sunfang Oasis",
+   "fr": "Sunfang Oasis",
+   "kind": "map"
+  },
+  {
+   "key": "chaos_chamber",
+   "en": "Chaos Chamber",
+   "fr": "Chaos Chamber",
+   "kind": "map"
+  },
+  {
+   "key": "coiled_captors",
+   "en": "Coiled Captors",
+   "fr": "Coiled Captors",
+   "kind": "dlc"
+  },
+  {
+   "key": "gluttons_gamble",
+   "en": "Glutton's Gamble",
+   "fr": "Glutton's Gamble",
+   "kind": "dlc"
+  },
+  {
+   "key": "molten_mirrors",
+   "en": "Molten Mirrors",
+   "fr": "Molten Mirrors",
+   "kind": "dlc"
+  },
+  {
+   "key": "shattering_spectreglass",
+   "en": "Shattering Spectreglass",
+   "fr": "Shattering Spectreglass",
+   "kind": "dlc"
+  },
+  {
+   "key": "anywhere",
+   "en": "Anywhere",
+   "fr": "Partout",
+   "kind": "any"
+  }
+ ],
+ "places": {
+  "Achievement_1": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_2": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_3": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_4": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Max level; side quests and Chaos Chamber runs help.",
+   "hint_fr": "Niveau max ; les quêtes annexes et la Chaos Chamber aident.",
+   "missable": false
+  },
+  "Achievement_5": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main quest 1, unlocks automatically.",
+   "hint_fr": "Quête principale 1, se débloque automatiquement.",
+   "missable": false
+  },
+  "Achievement_6": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main quest 2, unlocks automatically.",
+   "hint_fr": "Quête principale 2, se débloque automatiquement.",
+   "missable": false
+  },
+  "Achievement_7": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main quest 3, unlocks automatically.",
+   "hint_fr": "Quête principale 3, se débloque automatiquement.",
+   "missable": false
+  },
+  "Achievement_8": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main quest 4, unlocks automatically.",
+   "hint_fr": "Quête principale 4, se débloque automatiquement.",
+   "missable": false
+  },
+  "Achievement_9": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main quest 5, unlocks automatically.",
+   "hint_fr": "Quête principale 5, se débloque automatiquement.",
+   "missable": false
+  },
+  "Achievement_10": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main quest 6, unlocks automatically.",
+   "hint_fr": "Quête principale 6, se débloque automatiquement.",
+   "missable": false
+  },
+  "Achievement_11": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main quest 7, unlocks automatically.",
+   "hint_fr": "Quête principale 7, se débloque automatiquement.",
+   "missable": false
+  },
+  "Achievement_12": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main quest 8, unlocks automatically.",
+   "hint_fr": "Quête principale 8, se débloque automatiquement.",
+   "missable": false
+  },
+  "Achievement_13": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main quest 9, unlocks automatically.",
+   "hint_fr": "Quête principale 9, se débloque automatiquement.",
+   "missable": false
+  },
+  "Achievement_14": {
+   "zones": [
+    "story"
+   ],
+   "hint_en": "Main quest 10: final story mission.",
+   "hint_fr": "Quête principale 10 : la dernière mission de l'histoire.",
+   "missable": false
+  },
+  "Achievement_15": {
+   "zones": [
+    "mount_craw",
+    "overworld"
+   ],
+   "hint_en": "Unlock Mount Craw via side quest Working Blueprint (Overworld); both quests are in Mount Craw.",
+   "hint_fr": "Débloque Mount Craw via la quête Working Blueprint (Overworld) ; les deux quêtes sont dans Mount Craw.",
+   "missable": false
+  },
+  "Achievement_16": {
+   "zones": [
+    "overworld",
+    "tangledrift"
+   ],
+   "hint_en": "Plant the Magic Bean in the Nocean (Overworld, after Ballad of Bones); quest is in Tangledrift.",
+   "hint_fr": "Plante le haricot magique dans le Nocean (Overworld, après Ballad of Bones) ; la quête se passe à Tangledrift.",
+   "missable": false
+  },
+  "Achievement_17": {
+   "zones": [
+    "overworld",
+    "crackmast_cove"
+   ],
+   "hint_en": "Quest board in Unfathomable Fathoms (Overworld) after Ballad of Bones; played in Crackmast Cove.",
+   "hint_fr": "Tableau de quêtes à Unfathomable Fathoms (Overworld) après Ballad of Bones ; se joue à Crackmast Cove.",
+   "missable": false
+  },
+  "Achievement_18": {
+   "zones": [
+    "overworld",
+    "sunfang_oasis"
+   ],
+   "hint_en": "After The Son of a Witch; played in Sunfang Oasis, ends with the Salissa fight.",
+   "hint_fr": "Après The Son of a Witch ; se joue à Sunfang Oasis et finit par le combat contre Salissa.",
+   "missable": false
+  },
+  "Achievement_19": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Brighthoof quest boards and the Overworld give plenty.",
+   "hint_fr": "Les tableaux de quêtes de Sabot-Ardent et l'Overworld en donnent plein.",
+   "missable": false
+  },
+  "Achievement_20": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "48 side quests: 19 in the Overworld, the rest across Underworld maps. Check the map's Progress tab.",
+   "hint_fr": "48 quêtes annexes : 19 dans l'Overworld, le reste dans les autres cartes. Vérifie l'onglet Progression de la carte.",
+   "missable": false
+  },
+  "Achievement_21": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Must be another player (co-op or split-screen), not a companion.",
+   "hint_fr": "Il faut un autre joueur (coop ou écran partagé), pas un compagnon.",
+   "missable": false
+  },
+  "Achievement_22": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Kill a badass or boss while downed to get back up.",
+   "hint_fr": "Tue un badass ou un boss pendant que tu es à terre pour te relever.",
+   "missable": false
+  },
+  "Achievement_23": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Luck-based; legendary drop with an enchantment. Higher Chaos levels help.",
+   "hint_fr": "Question de chance ; légendaire avec enchantement. Les niveaux de chaos élevés aident.",
+   "missable": false
+  },
+  "Achievement_24": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Gold must be held at once.",
+   "hint_fr": "Il faut avoir la somme en même temps.",
+   "missable": false
+  },
+  "Achievement_25": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Gold must be held at once.",
+   "hint_fr": "Il faut avoir la somme en même temps.",
+   "missable": false
+  },
+  "Achievement_26": {
+   "zones": [
+    "brighthoof"
+   ],
+   "hint_en": "Inventory upgrades at the Brighthoof forge; Lost Loot is the cheapest line.",
+   "hint_fr": "Améliorations d'inventaire à la forge de Sabot-Ardent ; Lost Loot est la ligne la moins chère.",
+   "missable": false
+  },
+  "Achievement_27": {
+   "zones": [
+    "brighthoof"
+   ],
+   "hint_en": "Every upgrade at the Brighthoof forge (about 306M gold total).",
+   "hint_fr": "Toutes les améliorations à la forge de Sabot-Ardent (env. 306 M d'or au total).",
+   "missable": false
+  },
+  "Achievement_28": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Needs a second player (co-op or split-screen).",
+   "hint_fr": "Il faut un second joueur (coop ou écran partagé).",
+   "missable": false
+  },
+  "Achievement_29": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Pick up a purple cosmetic drop, then redeem it from your inventory.",
+   "hint_fr": "Ramasse un cosmétique violet, puis récupère-le depuis ton inventaire.",
+   "missable": false
+  },
+  "Achievement_30": {
+   "zones": [
+    "chaos_chamber"
+   ],
+   "hint_en": "Loot Luck rises with your Chaos level; raise it via Chaos Trials.",
+   "hint_fr": "La chance au butin monte avec ton niveau de chaos ; augmente-le via les Chaos Trials.",
+   "missable": false
+  },
+  "Achievement_31": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "Easy one in the Overworld, on the path opposite the Queen's Gate entrance.",
+   "hint_fr": "Un facile dans l'Overworld, sur le chemin en face de l'entrée de Queen's Gate.",
+   "missable": false
+  },
+  "Achievement_32": {
+   "zones": [
+    "brighthoof",
+    "chaos_chamber"
+   ],
+   "hint_en": "Enchantment Reroller (post-story): Brighthoof forge or the Chaos Chamber.",
+   "hint_fr": "Relanceur d'enchantement (après l'histoire) : forge de Sabot-Ardent ou Chaos Chamber.",
+   "missable": false
+  },
+  "Achievement_33": {
+   "zones": [
+    "overworld"
+   ],
+   "hint_en": "7 Dungeon Doors in total.",
+   "hint_fr": "7 portes de donjon au total.",
+   "missable": false
+  },
+  "Achievement_34": {
+   "zones": [
+    "overworld"
+   ],
+   "hint_en": "Melee an enemy in the tall grass as it spawns.",
+   "hint_fr": "Frappe au corps à corps un ennemi dans les hautes herbes quand il apparaît.",
+   "missable": false
+  },
+  "Achievement_35": {
+   "zones": [
+    "overworld"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_36": {
+   "zones": [
+    "chaos_chamber"
+   ],
+   "hint_en": "Unlocks after the story.",
+   "hint_fr": "Se débloque après l'histoire.",
+   "missable": false
+  },
+  "Achievement_37": {
+   "zones": [
+    "chaos_chamber"
+   ],
+   "hint_en": "Win Chaos Trials (Dragon Lord) to raise the Chaos level.",
+   "hint_fr": "Gagne des Chaos Trials (Dragon Lord) pour monter le niveau de chaos.",
+   "missable": false
+  },
+  "Achievement_38": {
+   "zones": [
+    "chaos_chamber"
+   ],
+   "hint_en": "Only Chaos Trials (via the Dragon Lord) raise it; 20 wins.",
+   "hint_fr": "Seuls les Chaos Trials (via le Dragon Lord) comptent ; 20 victoires.",
+   "missable": false
+  },
+  "Achievement_39": {
+   "zones": [
+    "anywhere"
+   ],
+   "hint_en": "",
+   "hint_fr": "",
+   "missable": false
+  },
+  "Achievement_40": {
+   "zones": [
+    "coiled_captors"
+   ],
+   "hint_en": "Mirror of Mystery in Dreamveil Overlook (Overworld, near Brighthoof).",
+   "hint_fr": "Miroir des mystères à Dreamveil Overlook (Overworld, près de Sabot-Ardent).",
+   "missable": false
+  },
+  "Achievement_41": {
+   "zones": [
+    "coiled_captors"
+   ],
+   "hint_en": "Beat the boss forms in order; the 4th (final) form is the highest.",
+   "hint_fr": "Bats les formes du boss dans l'ordre ; la 4e (finale) est la plus dure.",
+   "missable": false
+  },
+  "Achievement_42": {
+   "zones": [
+    "gluttons_gamble"
+   ],
+   "hint_en": "Mirror of Mystery in Dreamveil Overlook (Overworld, near Brighthoof).",
+   "hint_fr": "Miroir des mystères à Dreamveil Overlook (Overworld, près de Sabot-Ardent).",
+   "missable": false
+  },
+  "Achievement_43": {
+   "zones": [
+    "gluttons_gamble"
+   ],
+   "hint_en": "Beat the boss forms in order; the 4th (final) form is the highest.",
+   "hint_fr": "Bats les formes du boss dans l'ordre ; la 4e (finale) est la plus dure.",
+   "missable": false
+  },
+  "Achievement_44": {
+   "zones": [
+    "molten_mirrors"
+   ],
+   "hint_en": "Mirror of Mystery in Dreamveil Overlook (Overworld, near Brighthoof).",
+   "hint_fr": "Miroir des mystères à Dreamveil Overlook (Overworld, près de Sabot-Ardent).",
+   "missable": false
+  },
+  "Achievement_45": {
+   "zones": [
+    "molten_mirrors"
+   ],
+   "hint_en": "Beat the boss forms in order; the 4th (final) form is the highest.",
+   "hint_fr": "Bats les formes du boss dans l'ordre ; la 4e (finale) est la plus dure.",
+   "missable": false
+  },
+  "Achievement_46": {
+   "zones": [
+    "shattering_spectreglass"
+   ],
+   "hint_en": "Mirror of Mystery in Dreamveil Overlook (Overworld, near Brighthoof).",
+   "hint_fr": "Miroir des mystères à Dreamveil Overlook (Overworld, près de Sabot-Ardent).",
+   "missable": false
+  },
+  "Achievement_47": {
+   "zones": [
+    "shattering_spectreglass"
+   ],
+   "hint_en": "Beat the boss forms in order; the 4th (final) form is the highest.",
+   "hint_fr": "Bats les formes du boss dans l'ordre ; la 4e (finale) est la plus dure.",
+   "missable": false
+  }
+ },
+ "sources": [
+  "https://www.powerpyx.com/tiny-tinas-wonderlands-trophy-guide-roadmap/",
+  "https://www.powerpyx.com/tiny-tinas-wonderlands-all-side-quests-walkthrough/",
+  "https://www.powerpyx.com/tiny-tinas-wonderlands-walk-the-stalk-walkthrough/",
+  "https://www.powerpyx.com/tiny-tinas-wonderlands-the-trial-of-crooked-eye-phil-walkthrough/",
+  "https://www.powerpyx.com/tiny-tinas-wonderlands-goblins-tired-of-forced-oppression-walkthrough/",
+  "https://www.powerpyx.com/tiny-tinas-wonderlands-the-ditcher-walkthrough/",
+  "https://nightlygamingbinge.com/tiny-tinas-wonderlands-the-ditcher/",
+  "https://www.thegamer.com/tiny-tinas-wonderlands-coiled-captors-dlc-dungeon-guide/",
+  "https://playwonderlands.2k.com/news/tiny-tinas-wonderlands-shattering-spectreglass/",
+  "https://www.cheatcc.com/articles/wonderlands-dlc-a-detailed-look-at-the-magical-new-content/"
+ ],
+ "uncertain": [
+  "Achievement_41/43/45/47: 'highest difficulty' read as the 4th (final) boss form; sources describe 4 forms beaten in order but none ties the achievement wording to it explicitly.",
+  "Achievement_42/44/46: quest-to-DLC mapping (Pesto Chango=Glutton's Gamble, Puns and Crimeishment=Molten Mirrors, Outer Daemons=Shattering Spectreglass) comes from a single DLC content list plus search snippets.",
+  "Achievement_18: sources disagree on the quest giver (Mysterious Voice in the Overworld vs Izzzy in Brighthoof); the quest itself is in Sunfang Oasis.",
+  "Achievement_30: placed in Chaos Chamber because Loot Luck comes from Chaos level (raised via Chaos Trials); it is a stat total, not a location.",
+  "Achievement_39: PlayStation platinum excludes DLC trophies; unclear whether the Steam version requires the 8 DLC achievements."
+ ]
+}

@@ -1,0 +1,1649 @@
+#!/usr/bin/env python3
+"""
+Live surfaces for the Borderlands 2 "Challenge Accepted" tracker.
+
+One 2-second save watcher feeds three ways to watch progress *while playing*:
+
+  --overlay        always-on-top borderless HUD (tkinter, stdlib only)
+  --serve PORT     local web dashboard - phone, tablet or second monitor
+  --hud            redraws in place in this console window
+
+Examples:
+  bl2_live.py --overlay                  # HUD pinned over the game
+  bl2_live.py --overlay --serve 8788     # HUD + web dashboard at the same time
+  bl2_live.py --serve 8788 --lan         # dashboard reachable from your phone
+  bl2_live.py --hud                      # plain console view
+
+Reading only: nothing here ever writes to the save file.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import threading
+import time
+from typing import Any, Dict, List, Optional, Tuple
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import bl2_ca  # noqa: E402  (same folder, reuses analyze/delta/snapshot)
+import i18n  # noqa: E402
+import steam_achievements  # noqa: E402
+
+PAGE_HEAD = """<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<noscript><meta http-equiv="refresh" content="{refresh}"></noscript>
+<meta name="theme-color" content="#0b0d10">
+<title>{title}</title>
+<style>
+ :root{{--bg:#0b0d10;--panel:#14181d;--panel2:#1a1f26;--line:#262c35;--fg:#e6e9ee;--dim:#8b94a1;
+   --accent:#f5b82e;--accent2:#ff7a1a;--ok:#4ade80;--warn:#f5b82e;--bad:#f87171;--info:#60a5fa;
+   --r:14px;--gap:14px}}
+ *{{box-sizing:border-box}}
+ html{{font-size:15px}}
+ body{{margin:0;min-height:100vh;color:var(--fg);
+   background:radial-gradient(1200px 600px at 10% -10%,#2a1f0a 0%,transparent 60%),
+              radial-gradient(900px 500px at 110% 0%,#0d1f33 0%,transparent 55%),var(--bg);
+   font:1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Ubuntu,sans-serif;
+   -webkit-font-smoothing:antialiased}}
+ .wrap{{max-width:1500px;margin:0 auto;padding:22px 16px 40px}}
+ .num{{font-variant-numeric:tabular-nums}}
+ header.top{{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}}
+ .ring{{--p:0;width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;
+   background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}}
+ .ring b{{width:76px;height:76px;border-radius:50%;background:var(--bg);display:grid;place-items:center;
+   font-size:1.25rem;font-weight:700}}
+ .ttl{{flex:1;min-width:220px}}
+ h1{{margin:0;font-size:1.6rem;letter-spacing:.01em;font-weight:800;
+   background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;
+   background-clip:text;color:transparent}}
+ .who{{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}}
+ .chip{{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+   background:var(--panel2);border:1px solid var(--line);color:var(--dim);font-size:.82rem;white-space:nowrap}}
+ .chip strong{{color:var(--fg);font-weight:600}}
+ .live{{color:var(--ok)}} .live::before{{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;
+   box-shadow:0 0 0 0 currentColor;animation:pulse 2s infinite}}
+ .live.off{{color:var(--bad)}} .live.off::before{{animation:none}}
+ @keyframes pulse{{0%{{box-shadow:0 0 0 0 rgba(74,222,128,.6)}}70%{{box-shadow:0 0 0 8px rgba(74,222,128,0)}}100%{{box-shadow:0 0 0 0 rgba(74,222,128,0)}}}}
+ .stats{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--gap);margin-bottom:var(--gap)}}
+ .stat{{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}}
+ .stat .v{{font-size:1.9rem;font-weight:800;line-height:1.1}}
+ .stat .k{{color:var(--dim);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}}
+ .stat.ok .v{{color:var(--ok)}} .stat.warn .v{{color:var(--warn)}} .stat.info .v{{color:var(--info)}}
+ .big{{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:4px 0 6px}}
+ .big>i,.bar>i{{display:block;height:100%;border-radius:inherit;
+   background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .6s ease}}
+ .sub{{color:var(--dim);font-size:.85rem;margin-bottom:22px}}
+ section{{margin-top:26px}}
+ h2{{font-size:.85rem;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin:0 0 10px;
+   display:flex;align-items:center;gap:8px}}
+ h2 .count{{background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:999px;
+   padding:0 8px;font-size:.78rem;letter-spacing:0}}
+ .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--gap)}}
+ .card{{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;
+   display:flex;flex-direction:column;gap:6px;min-width:0}}
+ .card .row{{display:flex;justify-content:space-between;align-items:baseline;gap:10px}}
+ .card .name{{font-weight:650;overflow:hidden;text-overflow:ellipsis}}
+ .card .val{{color:var(--dim);font-size:.85rem;white-space:nowrap}}
+ .card .val strong{{color:var(--fg)}}
+ .card .obj{{color:var(--dim);font-size:.85rem}}
+ .card .cat{{align-self:flex-start;font-size:.72rem;padding:1px 8px;border-radius:999px;
+   background:rgba(96,165,250,.12);color:var(--info);border:1px solid rgba(96,165,250,.25)}}
+ .bar{{height:6px;background:var(--line);border-radius:999px;overflow:hidden}}
+ .card.near{{border-color:rgba(245,184,46,.45)}}
+ .card.lock{{border-color:rgba(245,184,46,.5);background:linear-gradient(180deg,rgba(245,184,46,.07),var(--panel))}}
+ .card.lock .why{{font-size:.85rem;color:var(--warn)}}
+ .step{{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;
+   display:flex;flex-direction:column;gap:5px}}
+ .step .lbl{{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);
+   display:flex;align-items:center;gap:7px}}
+ .step .n{{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;
+   font-weight:700;background:var(--line);color:var(--fg)}}
+ .step .ssub{{font-size:.85rem;color:var(--dim)}} .step .ssub strong{{color:var(--fg)}}
+ .step .st{{font-size:.8rem;color:var(--dim)}}
+ .step.blk{{border-color:rgba(245,184,46,.45)}} .step.blk .n{{background:var(--warn);color:#1a1200}}
+ .step.blk .bar>i{{background:var(--warn)}} .step.blk .st{{color:var(--warn)}}
+ .step.done .n{{background:var(--ok);color:#04210f}} .step.done .bar>i{{background:var(--ok)}}
+ .step.done .st{{color:var(--ok)}}
+ .card.area{{opacity:.75;border-style:dashed}}
+ .badge{{font-size:.8em;margin-right:2px}}
+ .alert{{border-radius:var(--r);padding:10px 14px;font-size:.9rem}}
+ .alert.bad{{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);color:var(--bad)}}
+ .alert.ok{{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);color:var(--ok);font-weight:600}}
+ .last{{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ok);
+   border-radius:var(--r);padding:10px 14px;font-size:.9rem}}
+ .last .k{{color:var(--dim);margin-right:8px}}
+ .stale{{color:var(--bad)}}
+ .note{{color:var(--dim);font-size:.75rem;margin-top:30px;text-align:center}}
+ /* tabs: the active one lives on .wrap (outside the live-patched #t), so refreshes keep it */
+ .tabs{{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}}
+ .tab{{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;margin-bottom:-1px;color:var(--dim);
+   text-decoration:none;font-weight:600;border:1px solid transparent;border-radius:10px 10px 0 0}}
+ .tab:hover{{color:var(--fg)}}
+ .tab .count{{background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:999px;
+   padding:0 8px;font-size:.78rem;font-weight:500}}
+ .wrap[data-tab=challenges] .tab[data-t=challenges],.wrap[data-tab=steam] .tab[data-t=steam]{{
+   color:var(--fg);background:var(--panel);border-color:var(--line);border-bottom-color:var(--panel)}}
+ .wrap[data-tab=challenges] .tab[data-t=challenges]{{box-shadow:inset 0 2px 0 var(--accent)}}
+ .wrap{{--g1:var(--info);--g2:#93c5fd;--gbg:#0d1f33}}
+ .wrap[data-tab=steam] .tab[data-t=steam]{{box-shadow:inset 0 2px 0 var(--g1)}}
+ .wrap[data-tab=challenges] .p-steam,.wrap[data-tab=steam] .p-challenges{{display:none}}
+ .p-steam .ring{{background:conic-gradient(var(--g1) calc(var(--p)*1%),var(--line) 0)}}
+ .p-steam h1{{background-image:linear-gradient(90deg,var(--g2),var(--g1))}}
+ .p-steam .big>i{{background:linear-gradient(90deg,var(--g1),var(--g2))}}
+ .p-steam .stat.info .v{{color:var(--g1)}} .p-steam .stat.warn .v{{color:var(--g2)}}
+ .p-steam .tag.zone{{color:var(--g2);border-color:color-mix(in srgb,var(--g2) 35%,transparent);
+   background:color-mix(in srgb,var(--g2) 8%,transparent)}}
+ .p-steam .ach .where{{color:var(--g2)}}
+ .hero{{position:relative;overflow:hidden;min-height:150px;padding:18px 22px;border-radius:var(--r);
+   border:1px solid var(--line);background:var(--panel) center 30%/cover no-repeat;transition:background-image .3s}}
+ .hero::before{{content:"";position:absolute;inset:0;pointer-events:none;
+   background:linear-gradient(90deg,rgba(11,13,16,.94) 0%,rgba(11,13,16,.78) 45%,rgba(11,13,16,.2) 100%)}}
+ .hero>*{{position:relative}}
+ .hero .logo{{height:96px;max-width:min(380px,60vw);object-fit:contain;object-position:left center;flex:none;
+   filter:drop-shadow(0 4px 14px rgba(0,0,0,.7))}}
+ .hero h1{{font-size:1.15rem}}
+ .hero .ring b{{background:rgba(11,13,16,.92)}}
+ .ach{{flex-direction:row;align-items:flex-start;gap:12px}}
+ .ach .ico{{width:56px;height:56px;border-radius:8px;flex:none;background:var(--line);object-fit:cover}}
+ .ach .body{{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}}
+ .ach .name{{white-space:normal}}
+ .ach .tags{{display:flex;gap:6px;flex-wrap:wrap}}
+ .ach .body>.tag{{align-self:flex-start}}
+ .tag{{font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--panel2);
+   border:1px solid var(--line);color:var(--dim);white-space:nowrap}}
+ .tag.rare{{color:var(--accent);border-color:rgba(245,184,46,.4);background:rgba(245,184,46,.08)}}
+ .tag.hid{{color:#c4b5fd;border-color:rgba(196,181,253,.35);background:rgba(196,181,253,.08)}}
+ .tag.when{{color:var(--ok);border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.07)}}
+ .tag.link{{color:var(--accent);border-color:rgba(245,184,46,.4)}}
+ .ach.locked .ico{{filter:grayscale(1);opacity:.75}}
+ .ach.got{{border-color:rgba(74,222,128,.22)}}
+ .ach.secret{{border-color:rgba(196,181,253,.35);cursor:pointer;outline:none}}
+ .ach.secret .spoil{{filter:blur(6px);transition:filter .2s ease;user-select:none}}
+ .ach.secret .ico{{filter:grayscale(1) blur(4px);transition:filter .2s ease}}
+ .ach.secret:hover .spoil,.ach.secret:focus .spoil,.ach.secret:focus-within .spoil{{filter:none;user-select:auto}}
+ .ach.secret:hover .ico,.ach.secret:focus .ico{{filter:grayscale(1)}}
+ .seg{{display:inline-flex;align-items:center;gap:4px;margin:4px 0 0;padding:3px;border-radius:999px;
+   background:var(--panel);border:1px solid var(--line);font-size:.85rem}}
+ .seg .k{{color:var(--dim);padding:0 8px 0 10px}}
+ .seg a{{color:var(--dim);text-decoration:none;padding:4px 12px;border-radius:999px}}
+ .seg a:hover{{color:var(--fg)}}
+ .wrap[data-sort=rarity] .seg a[data-s=rarity],.wrap[data-sort=zone] .seg a[data-s=zone]{{
+   background:var(--g1);color:#0b0d10;font-weight:600}}
+ .wrap[data-sort=rarity] .v-zone,.wrap[data-sort=zone] .v-rarity{{display:none}}
+ .ach .where{{font-size:.85rem;color:var(--accent)}}
+ .tag.zone{{color:var(--info);border-color:rgba(96,165,250,.3);background:rgba(96,165,250,.08)}}
+ .tag.miss{{color:var(--bad);border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08);font-weight:600}}
+ .tag.dlc{{color:#c4b5fd;border-color:rgba(196,181,253,.35)}}
+ .zones{{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:var(--gap);
+   align-items:start;margin-top:18px}}
+ .zones section{{margin:0;background:rgba(255,255,255,.015);border:1px solid var(--line);border-radius:var(--r);
+   padding:12px}}
+ .zones section h2{{flex-wrap:wrap}}
+ .zones .grid{{grid-template-columns:1fr}}
+ @media (max-width:520px){{ .zones{{grid-template-columns:1fr}} }}
+ .games{{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}}
+ .gpill{{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;text-decoration:none;
+   color:var(--dim);background:var(--panel);border:1px solid var(--line);font-size:.88rem;font-weight:600}}
+ .gpill:hover{{color:var(--fg)}}
+ .gpill .num{{font-weight:500;font-size:.78rem;color:var(--dim)}}
+ .gpill::before{{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot,var(--dim))}}
+ .gpill.on{{color:#0b0d10;background:var(--g1);border-color:var(--g1)}} .gpill.on .num{{color:#0b0d10}}
+ .gpill.on::before{{background:#0b0d10}}
+ .ghide{{margin-left:2px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;
+   line-height:1;opacity:0;transition:opacity .15s}}
+ .gpill:hover .ghide,.gpill:focus-visible .ghide{{opacity:.65}} .ghide:hover{{opacity:1!important;background:rgba(0,0,0,.25)}}
+ @media (hover:none){{ .ghide{{opacity:.5}} }}
+ .gmiss{{opacity:.55;border-style:dashed}} .gmiss:hover,.gmiss.on{{opacity:1}}
+ .gmiss::before{{background:var(--dim)}}
+ .alert.info{{background:color-mix(in srgb,var(--g1) 9%,transparent);border:1px solid
+   color-mix(in srgb,var(--g1) 40%,transparent);color:var(--fg)}}
+ .alert.info p{{margin:6px 0 0}} .alert .dim{{color:var(--dim);font-size:.82rem}}
+ .gunhide{{display:none;border-style:dashed;font-weight:500}} .gunhide::before{{display:none}}
+ .gpill.full{{border-color:rgba(74,222,128,.45)}}
+ .zdone{{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:.85rem}}
+ .hint{{text-transform:none;letter-spacing:0;font-size:.8rem;color:var(--dim);font-weight:400}}
+ @media (max-width:520px){{ .grid{{grid-template-columns:1fr}} .ring{{width:76px;height:76px}}
+   .ring b{{width:60px;height:60px;font-size:1rem}} h1{{font-size:1.3rem}} .stat .v{{font-size:1.5rem}} }}
+ @media (min-width:1700px){{ html{{font-size:18px}} .wrap{{max-width:2000px}} }}
+ @media (min-width:2400px){{ html{{font-size:22px}} .wrap{{max-width:2800px}} }}
+ @media (prefers-reduced-motion:reduce){{ *{{animation:none!important;transition:none!important}} }}
+{theme_css}
+</style></head><body><div class="wrap" id="w" data-tab="{tab}" data-sort="{sort}" data-game="{game}">
+<div id="t">{body}</div>
+<p class="sub" id="s" hidden>{sub}</p>
+<p class="note"><span class="chip live" id="live">{live}</span> &nbsp;<span id="n">{note}</span></p>
+</div>
+<script>
+/* Progressive enhancement only: if this fails, the server-rendered content
+   plus the meta refresh above keep the page live anyway. */
+(function () {{
+  // The meta refresh sits in <noscript>, so with JS on the page never reloads:
+  // it is patched in place, touching only the nodes whose content changed.
+  function morph(from, to) {{
+    if (from.nodeType !== to.nodeType || from.nodeName !== to.nodeName) {{
+      from.replaceWith(to.cloneNode(true)); return;
+    }}
+    if (from.nodeType === 3) {{ if (from.data !== to.data) from.data = to.data; return; }}
+    if (from.nodeType !== 1) return;
+    for (const a of Array.from(from.attributes))
+      if (!to.hasAttribute(a.name)) from.removeAttribute(a.name);
+    for (const a of Array.from(to.attributes))
+      if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
+    const fk = Array.from(from.childNodes), tk = Array.from(to.childNodes);
+    for (let i = 0; i < tk.length; i++) {{
+      if (i < fk.length) morph(fk[i], tk[i]); else from.appendChild(tk[i].cloneNode(true));
+    }}
+    for (let i = tk.length; i < fk.length; i++) fk[i].remove();
+  }}
+  var wrap = document.getElementById('w');
+  var q = new URLSearchParams(location.search);
+  if (location.hash === '#steam' || location.hash === '#challenges') wrap.dataset.tab = location.hash.slice(1);
+  try {{   // nothing in the address: reuse the last choices made on this device
+    if (!q.has('sort') && localStorage.getItem('bl2.sort')) wrap.dataset.sort = localStorage.getItem('bl2.sort');
+    if (!q.has('game') && localStorage.getItem('bl2.game')) wrap.dataset.game = localStorage.getItem('bl2.game');
+  }} catch (e) {{}}
+  var hideCss = document.createElement('style'); document.head.appendChild(hideCss);
+  function hiddenGames() {{
+    try {{ return JSON.parse(localStorage.getItem('bl2.hidden') || '[]'); }} catch (e) {{ return []; }}
+  }}
+  function selectGame(g) {{
+    wrap.dataset.game = g;
+    try {{ localStorage.setItem('bl2.game', g); }} catch (e) {{}}
+    document.querySelectorAll('a.gpill[data-g]').forEach(function (x) {{ x.classList.toggle('on', x.dataset.g === g); }});
+    history.replaceState(null, '', '?tab=' + wrap.dataset.tab + '&sort=' + wrap.dataset.sort + '&game=' + g);
+    poll();
+  }}
+  function applyHidden() {{
+    var h = hiddenGames().filter(function (g) {{ return /^[a-z0-9]+$/.test(g); }});
+    hideCss.textContent = h.length ? h.map(function (g) {{ return 'a.gpill[data-g=' + g + ']'; }}).join(',')
+      + '{{display:none}} .gunhide{{display:inline-flex}}' : '';
+    if (h.indexOf(wrap.dataset.game) >= 0) {{           // the game on screen was just hidden: show another
+      var next = Array.from(document.querySelectorAll('a.gpill[data-g]'))
+        .map(function (x) {{ return x.dataset.g; }}).filter(function (g) {{ return h.indexOf(g) < 0; }});
+      if (next.length) selectGame(next.indexOf('bl2') >= 0 ? 'bl2' : next[0]);
+    }}
+  }}
+  document.addEventListener('click', function (ev) {{
+    var hide = ev.target.closest && ev.target.closest('[data-hide],[data-unhide]');
+    if (hide) {{
+      ev.preventDefault(); ev.stopPropagation();
+      var h = hiddenGames();
+      if (hide.dataset.hide && h.indexOf(hide.dataset.hide) < 0) h.push(hide.dataset.hide);
+      if (hide.hasAttribute('data-unhide')) h = [];
+      try {{ localStorage.setItem('bl2.hidden', JSON.stringify(h)); }} catch (e) {{}}
+      applyHidden(); return;
+    }}
+    var a = ev.target.closest && ev.target.closest('a[data-t],a[data-s],a[data-g]');
+    if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+    ev.preventDefault();
+    if (a.dataset.t) wrap.dataset.tab = a.dataset.t;
+    if (a.dataset.s) {{
+      wrap.dataset.sort = a.dataset.s;
+      try {{ localStorage.setItem('bl2.sort', a.dataset.s); }} catch (e) {{}}
+    }}
+    if (a.dataset.g) {{ selectGame(a.dataset.g); return; }}
+    history.replaceState(null, '', '?tab=' + wrap.dataset.tab + '&sort=' + wrap.dataset.sort
+                         + '&game=' + wrap.dataset.game);
+  }});
+  var lastHtml = null;
+  var live = document.getElementById('live'), fails = 0;
+  var rtf = window.Intl && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat(document.documentElement.lang, {{numeric:'auto'}}) : null;
+  function ago() {{
+    if (!rtf) return;
+    document.querySelectorAll('[data-ts]').forEach(function (el) {{
+      var ts = +el.dataset.ts; if (!ts) return;
+      var d = Math.round(ts - Date.now() / 1000), a = Math.abs(d);
+      el.textContent = a < 60 ? rtf.format(d, 'second') : a < 3600 ? rtf.format(Math.trunc(d / 60), 'minute')
+        : a < 86400 ? rtf.format(Math.trunc(d / 3600), 'hour') : rtf.format(Math.trunc(d / 86400), 'day');
+    }});
+  }}
+  ago(); setInterval(ago, 5000);
+  async function poll() {{
+    try {{
+      const want = wrap.dataset.game;
+      const j = await (await fetch('/state.json?game=' + encodeURIComponent(want), {{cache:'no-store'}})).json();
+      if (!j || !j.html) throw new Error('empty');
+      if (j.game && j.game !== wrap.dataset.game) return;   // answer to an older game switch
+      if (j.html !== lastHtml) {{
+        lastHtml = j.html;
+        const next = document.createElement('div'); next.innerHTML = j.html;
+        const t = document.getElementById('t');
+        const saved = Array.from(t.querySelectorAll('[data-ts]'), el => el.textContent);
+        morph(t, Object.assign(next, {{id: 't'}}));
+        t.querySelectorAll('[data-ts]').forEach((el, i) => {{ if (saved[i]) el.textContent = saved[i]; }});
+        ago();
+      }}
+      document.getElementById('s').textContent = j.sub;
+      if (j.title) document.title = j.title;
+      document.getElementById('n').textContent = new Date().toLocaleTimeString();
+      fails = 0; live.classList.remove('off'); live.textContent = {live_js};
+    }} catch (e) {{
+      if (++fails >= 3) {{ live.classList.add('off'); live.textContent = {off_js}; }}
+    }}
+  }}
+  applyHidden(); poll(); setInterval(poll, 1500);
+}})();
+</script>{easter}</body></html>
+"""
+
+
+TABS = ('challenges', 'steam')
+SORTS = ('rarity', 'zone')
+
+
+def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: str = 'rarity',
+                game: Optional[str] = None) -> str:
+    """Server-side render, so the dashboard never depends on JavaScript."""
+    payload = live.payload(game)
+    return PAGE_HEAD.format(refresh=refresh,
+                            game=_esc(payload['game'] or ''),
+                            theme_css=theme_css(),
+                            easter=easter_egg(),
+                            tab=tab if tab in TABS else TABS[0],
+                            sort=sort if sort in SORTS else SORTS[0],
+                            lang=i18n.LANG,
+                            title=_esc(payload['title']),
+                            sub=_esc(payload['sub']),
+                            live=_esc(i18n.t('ui_live')),
+                            live_js=json.dumps(i18n.t('ui_live')),
+                            off_js=json.dumps(i18n.t('ui_offline')),
+                            note=_esc(i18n.t('refreshes', n=refresh)),
+                            body=payload['html'])
+
+
+# Easter egg: a little yellow one-wheeled robot rolls across the page every 3 minutes of viewing.
+# Also: type "cl4p" anywhere, open the page with ?cl4p, or call cl4p() in the console.
+CL4P_LINES = {
+    'fr': {
+        'any': ["Salut, minion ! Inspection surprise de tes succès. Bip boup.",
+                "Trois minutes sans moi ? Tu as dû t'ennuyer à mourir.",
+                "Je ne fais que passer ! Pas d'escaliers dans ce navigateur, hein ?",
+                "Robot le plus charismatique de Pandore, à ton service.",
+                "Ce dashboard est magnifique. Presque autant que moi.",
+                "Un high five ? ... Non ? Bon. Je repasse dans trois minutes."],
+        'steam': ["Plus que {left} succès dans {game} ! Facile. Pour moi, en tout cas.",
+                  "{game} ? Excellent choix. Il manque juste {left} succès... et moi en héros."],
+        'challenges': ["Plus que {left} défis pour Défi accepté ! Je crois en toi, minion !",
+                       "{left} défis restants ? J'en ferais dix fois plus... si j'avais des jambes."],
+        'poke': ["Hé ! On ne touche pas l'œil !", "Aïe ! Je suis un modèle de collection, moi !",
+                 "Ha ha, ça chatouille !"],
+    },
+    'en': {
+        'any': ["Hey, minion! Surprise achievement inspection. Beep boop.",
+                "Three whole minutes without me? You must have been so bored.",
+                "Just rolling by! No stairs in this browser, right?",
+                "Most charming robot on Pandora, at your service.",
+                "This dashboard looks great. Almost as great as me.",
+                "High five? ... No? Fine. Back in three minutes."],
+        'steam': ["Only {left} achievements left in {game}! Easy. For me, anyway.",
+                  "{game}? Great pick. Just {left} achievements to go... and me as the hero."],
+        'challenges': ["Only {left} challenges left for Challenge Accepted! I believe in you, minion!",
+                       "{left} challenges to go? I'd do ten times that... if I had legs."],
+        'poke': ["Hey! Hands off the eye!", "Ouch! I'm a collector's edition, you know!",
+                 "Ha ha, that tickles!"],
+    },
+}
+
+EASTER_EGG = r"""
+<style>
+ #cl4p{position:fixed;left:0;bottom:4px;height:165px;z-index:9999;pointer-events:none;display:none;
+   transform:translateX(-220px);will-change:transform}
+ #cl4p.on{display:block}
+ #cl4p .fig{display:block;height:165px;width:auto;pointer-events:auto;cursor:pointer;overflow:visible;
+   filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+ #cl4p svg.fig{width:120px}
+ #cl4p.vid{height:240px;bottom:0} #cl4p.vid .fig{height:240px;filter:brightness(1.15) drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+ #cl4p.vid .bub{bottom:228px;left:50%}
+ #cl4p.rtl .fig{transform:scaleX(-1)}
+ #cl4p .bob{animation:cl4p-bob .22s ease-in-out infinite alternate;animation-play-state:paused}
+ #cl4p.roll .bob{animation-play-state:running}
+ #cl4p .body{transform-origin:60px 142px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+ #cl4p.roll .body{transform:rotate(8deg)}
+ #cl4p.brake .body{transform:rotate(-11deg)}
+ #cl4p .wheel{transform-origin:60px 142px;animation:cl4p-spin .45s linear infinite;animation-play-state:paused}
+ #cl4p.roll .wheel{animation-play-state:running}
+ #cl4p.brake .wheel{animation-duration:1.4s;animation-play-state:running}
+ #cl4p .arm-l{transform-origin:28px 62px} #cl4p .arm-r{transform-origin:92px 62px}
+ #cl4p.roll .arm-l{animation:cl4p-flail .3s ease-in-out infinite alternate}
+ #cl4p.roll .arm-r{animation:cl4p-flail .3s ease-in-out -.15s infinite alternate}
+ #cl4p.talk .arm-r{animation:cl4p-wave .38s ease-in-out infinite alternate}
+ #cl4p.talk .arm-l{transform:rotate(28deg)}
+ #cl4p .pupil{transition:transform .25s}
+ #cl4p.roll .pupil{transform:translate(3px,0)}
+ #cl4p.talk .pupil{animation:cl4p-look 2.6s ease-in-out infinite}
+ #cl4p .lid{transform-origin:60px 32px;transform:scaleY(0);animation:cl4p-blink 3.7s infinite}
+ #cl4p .m{fill:#4a4a4a}
+ #cl4p.talk .m{animation:cl4p-mouth .16s steps(2) infinite alternate}
+ #cl4p.talk .m:nth-child(2){animation-delay:-.05s} #cl4p.talk .m:nth-child(3){animation-delay:-.1s}
+ #cl4p .puff{opacity:0}
+ #cl4p.roll .puff{animation:cl4p-puff .55s ease-out infinite}
+ #cl4p.roll .puff:nth-child(2){animation-delay:.18s} #cl4p.roll .puff:nth-child(3){animation-delay:.36s}
+ #cl4p .bub{position:absolute;bottom:172px;left:60px;transform:translateX(-50%) scale(.85);width:max-content;
+   max-width:min(340px,80vw);background:#fff;color:#111;font:600 .95rem/1.35 system-ui,sans-serif;
+   padding:10px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;
+   transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+ #cl4p .bub::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;
+   border-bottom:0;border-top-color:#fff}
+ #cl4p.talk .bub,#cl4p.poke .bub{opacity:1;transform:translateX(-50%) scale(1)}
+ #cl4p.hop .fig{animation:cl4p-hop .4s cubic-bezier(.3,1.5,.5,1)}
+ #cl4p.rtl.hop .fig{animation-name:cl4p-hop-rtl}
+ @keyframes cl4p-bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+ @keyframes cl4p-spin{to{transform:rotate(360deg)}}
+ @keyframes cl4p-flail{from{transform:rotate(-38deg)}to{transform:rotate(22deg)}}
+ @keyframes cl4p-wave{from{transform:rotate(-70deg)}to{transform:rotate(-20deg)}}
+ @keyframes cl4p-look{0%,30%{transform:translate(0,1px)}40%,60%{transform:translate(-3px,0)}
+   70%,100%{transform:translate(2px,1px)}}
+ @keyframes cl4p-blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+ @keyframes cl4p-mouth{from{fill:#4a4a4a}to{fill:#ffd34d}}
+ @keyframes cl4p-puff{0%{opacity:.75;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-14px,-6px) scale(1.6)}}
+ @keyframes cl4p-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px) rotate(-6deg)}}
+ @keyframes cl4p-hop-rtl{0%,100%{transform:scaleX(-1) translateY(0)}40%{transform:scaleX(-1) translateY(-26px) rotate(-6deg)}}
+</style>
+<div id="cl4p" aria-hidden="true"><div class="bub"></div>__FIGURE__</div>
+<script>
+(function () {
+  var LINES = __LINES__, PATH = __PATH__, PERIOD = 180;   // PERIOD = seconds of viewing between two visits
+  var el = document.getElementById('cl4p'); if (!el) return;
+  var bub = el.querySelector('.bub'), fig = el.querySelector('.fig'), busy = false, seen = 0, timers = [];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fill(t) {
+    var w = document.getElementById('w'), pill = document.querySelector('a.gpill.on');
+    var steam = w && w.dataset.tab === 'steam' && pill;
+    var cnt = steam ? pill.querySelector('.num') : document.querySelector('a.tab[data-t=challenges] .count');
+    var left = '?', m = cnt && cnt.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+    if (m) left = (+m[2]) - (+m[1]);
+    return t.split('{game}').join(pill ? pill.title : 'Borderlands').split('{left}').join(left);
+  }
+  function pick(kind) { var p = LINES[kind] || LINES.any; return fill(p[Math.floor(Math.random() * p.length)]); }
+  function later(f, ms) { timers.push(setTimeout(f, ms)); }
+  function state(s) { el.className = base() + (el.classList.contains('rtl') ? 'rtl ' : '') + s; }
+  function move(x, ms, ease) { el.style.transition = 'transform ' + ms + 'ms ' + ease; el.style.transform = 'translateX(' + x + ')'; }
+  var VID = fig.tagName === 'VIDEO', raf = 0;
+  function done() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+                    if (VID) fig.pause();
+                    el.className = ''; el.style.transition = 'none'; el.style.transform = ''; busy = false; }
+  function base() { return 'on ' + (VID ? 'vid ' : ''); }
+  // A clip with its own path (assets/cl4p.json): the robot crosses the screen exactly as in the
+  // clip, the clip's x position (0..1 of its width) mapped onto the window.
+  function follow(rtl) {
+    var xs = PATH.x, n = xs.length;
+    fig.loop = false; fig.currentTime = 0;
+    el.className = base() + (rtl ? 'rtl' : '');
+    var p = fig.play(); if (p && p.catch) p.catch(done);
+    function step() {
+      var f = Math.min(fig.currentTime * PATH.fps, n - 1), i = Math.floor(f), t = f - i;
+      var x = xs[i] + ((xs[Math.min(i + 1, n - 1)] - xs[i]) * t);
+      if (rtl) x = 1 - x;
+      var w = fig.offsetWidth || 254;
+      el.style.transform = 'translateX(' + (x * innerWidth - w / 2) + 'px)';
+      el.classList.toggle('talk', x > .1 && x < .88);
+      if (fig.ended || f >= n - 1) { done(); return; }
+      raf = requestAnimationFrame(step);
+    }
+    el.style.transition = 'none'; step();
+  }
+  function pass() {
+    if (busy) return; busy = true;
+    var w = document.getElementById('w');
+    bub.textContent = pick(Math.random() < .5 ? 'any' : (w && w.dataset.tab === 'steam' ? 'steam' : 'challenges'));
+    if (reduce) {                                    // no rolling: pop in at the corner, talk, leave
+      if (VID) { fig.loop = true; fig.play(); }
+      el.className = base() + 'talk'; el.style.transition = 'none'; el.style.transform = 'translateX(calc(100vw - 170px))';
+      later(done, 7000); return;
+    }
+    if (VID && PATH) { follow(Math.random() < .3); return; }
+    var rtl = Math.random() < .3, start = rtl ? 'calc(100vw + 40px)' : '-220px',
+        stop = 'calc(50vw - 60px)', end = rtl ? '-220px' : 'calc(100vw + 40px)';
+    el.style.transition = 'none'; el.style.transform = 'translateX(' + start + ')';
+    el.className = base() + (rtl ? 'rtl ' : '') + 'roll';
+    if (VID) { fig.loop = true; fig.play(); }
+    void el.offsetWidth;
+    move(stop, 4200, 'cubic-bezier(.15,.6,.35,1)');  // rushes in, slows down...
+    later(function () { state('brake'); }, 3700);   // ...leans back to brake...
+    later(function () { state('talk'); }, 4400);    // ...and has something to say
+    later(function () { state('roll'); move(end, 3000, 'cubic-bezier(.55,0,.85,.45)'); }, 9600);
+    later(done, 12800);
+  }
+  fig.addEventListener('click', function () {
+    bub.textContent = pick('poke'); el.classList.add('poke', 'hop');
+    setTimeout(function () { el.classList.remove('hop'); }, 450);
+    setTimeout(function () { el.classList.remove('poke'); }, 2200);
+  });
+  setInterval(function () {                          // only time spent looking at the page counts
+    if (document.hidden || busy) return;
+    if (++seen >= PERIOD) { seen = 0; pass(); }
+  }, 1000);
+  var typed = '';
+  document.addEventListener('keydown', function (e) {
+    typed = (typed + (e.key || '')).slice(-4).toLowerCase();
+    if (typed === 'cl4p') pass();
+  });
+  if (/[?&]cl4p\b/.test(location.search)) setTimeout(pass, 1200);
+  window.cl4p = pass;
+})();
+</script>
+"""
+
+# The robot, drawn for this tracker: boxy yellow body, big blue eye, claw arms, one wheel.
+CL4P_SVG = r"""<svg class="fig" viewBox="0 0 120 165" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <radialGradient id="cl4p-iris" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#b8efff"/>
+   <stop offset=".45" stop-color="#2bb4f5"/><stop offset="1" stop-color="#0a4c78"/></radialGradient>
+  <linearGradient id="cl4p-yel" x1="0" x2="1"><stop offset="0" stop-color="#ffd23a"/>
+   <stop offset=".75" stop-color="#f2bb1f"/><stop offset="1" stop-color="#cf9a0a"/></linearGradient>
+  <pattern id="cl4p-hz" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+   <rect width="9" height="9" fill="#f2bb1f"/><rect width="4.5" height="9" fill="#1d1d1d"/></pattern>
+ </defs>
+ <ellipse cx="60" cy="161" rx="30" ry="4" fill="rgba(0,0,0,.35)"/>
+ <g class="puffs"><circle class="puff" cx="34" cy="154" r="5" fill="#cbbd96"/>
+  <circle class="puff" cx="26" cy="151" r="4" fill="#cbbd96"/><circle class="puff" cx="18" cy="155" r="3" fill="#cbbd96"/></g>
+ <g class="bob">
+  <g class="wheel"><circle cx="60" cy="142" r="18" fill="#1c1c1c" stroke="#3a3a3a" stroke-width="3"/>
+   <circle cx="60" cy="142" r="18" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="4 5"/>
+   <circle cx="60" cy="142" r="10" fill="#444"/>
+   <path d="M60 132v20M50 142h20M53 135l14 14M67 135l-14 14" stroke="#7a7a7a" stroke-width="2"/>
+   <circle cx="60" cy="142" r="3.6" fill="#c2c2c2"/></g>
+  <g class="body">
+   <path d="M50 114L56 136M70 114L64 136" stroke="#5a5a5a" stroke-width="5.5" stroke-linecap="round"/>
+   <g class="arm-l"><path d="M28 62L16 76L7 67" fill="none" stroke="#6a6a6a" stroke-width="4.5"
+     stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7 67l-5-5M7 67l-7 0M7 67l-3 6" stroke="#4f4f4f" stroke-width="2.6" stroke-linecap="round"/></g>
+   <g class="arm-r"><path d="M92 62L104 76L113 67" fill="none" stroke="#6a6a6a" stroke-width="4.5"
+     stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M113 67l5-5M113 67l7 0M113 67l3 6" stroke="#4f4f4f" stroke-width="2.6" stroke-linecap="round"/></g>
+   <path d="M34 18Q30 18 30 23L27 108Q27 116 35 116L85 116Q93 116 93 108L90 23Q90 18 86 18Z"
+     fill="url(#cl4p-yel)" stroke="#7a5a06" stroke-width="2.5" stroke-linejoin="round"/>
+   <path d="M36 21H84V24H36Z" fill="#ffe98f" opacity=".85"/>
+   <path d="M28.6 103H91.4L91.7 108Q91.7 114 85 114H35Q28.3 114 28.3 108Z" fill="url(#cl4p-hz)"/>
+   <circle cx="35" cy="27" r="1.7" fill="#8a6608"/><circle cx="85" cy="27" r="1.7" fill="#8a6608"/>
+   <circle cx="33" cy="97" r="1.7" fill="#8a6608"/><circle cx="87" cy="97" r="1.7" fill="#8a6608"/>
+   <path d="M86 58l3 6M33 66l3 4M80 90l5-2" stroke="#fff4c2" stroke-width=".9" opacity=".7"/>
+   <circle cx="28" cy="62" r="4.2" fill="#555" stroke="#333"/><circle cx="92" cy="62" r="4.2" fill="#555" stroke="#333"/>
+   <rect x="37" y="28" width="46" height="42" rx="9" fill="#2b2b2b" stroke="#121212" stroke-width="2"/>
+   <circle cx="60" cy="49" r="17" fill="#0e0e0e"/>
+   <circle cx="60" cy="49" r="14" fill="none" stroke="#4b4b4b" stroke-width="2"/>
+   <g class="pupil"><circle cx="60" cy="49" r="10" fill="url(#cl4p-iris)"/>
+    <circle cx="60" cy="49" r="4.2" fill="#04263d"/><circle cx="56.5" cy="45.5" r="2.2" fill="#fff"/>
+    <circle cx="63.5" cy="52.5" r="1" fill="#fff" opacity=".7"/></g>
+   <rect class="lid" x="42" y="31" width="36" height="36" rx="5" fill="#2b2b2b"/>
+   <rect x="39" y="76" width="42" height="24" rx="4" fill="#353535" stroke="#1a1a1a" stroke-width="1.5"/>
+   <g><rect class="m" x="44" y="80" width="32" height="3.2" rx="1.6"/>
+    <rect class="m" x="44" y="86" width="32" height="3.2" rx="1.6"/>
+    <rect class="m" x="44" y="92" width="32" height="3.2" rx="1.6"/></g>
+  </g>
+ </g>
+</svg>"""
+
+SPRITE_EXT = {'.webp': 'image/webp', '.gif': 'image/gif', '.png': 'image/png', '.apng': 'image/apng',
+              '.webm': 'video/webm'}
+
+
+def cl4p_sprite() -> Optional[str]:
+    """Your own animation for the robot, if you dropped one in assets/ (cl4p.webp/.gif/.png/.apng/.webm)."""
+    for ext in SPRITE_EXT:
+        path = os.path.join(HERE, 'assets', 'cl4p' + ext)
+        if os.path.isfile(path):
+            return path
+    return None
+
+
+def easter_egg() -> str:
+    lines = CL4P_LINES.get(i18n.LANG) or CL4P_LINES['en']
+    sprite = cl4p_sprite()
+    if sprite and sprite.endswith('.webm'):
+        figure = '<video class="fig" src="/cl4p-sprite" muted playsinline preload="auto"></video>'
+    elif sprite:
+        figure = '<img class="fig" src="/cl4p-sprite" alt="">'
+    else:
+        figure = CL4P_SVG
+    path = None
+    if sprite and sprite.endswith('.webm'):
+        try:
+            with open(os.path.join(HERE, 'assets', 'cl4p.json'), encoding='utf-8') as fh:
+                path = json.load(fh)
+            if not (isinstance(path.get('x'), list) and path['x'] and float(path.get('fps', 0)) > 0):
+                path = None
+        except (OSError, ValueError, AttributeError):
+            path = None
+    return (EASTER_EGG.replace('__FIGURE__', figure).replace('__PATH__', json.dumps(path))
+            .replace('__LINES__', json.dumps(lines, ensure_ascii=False)))
+
+
+def theme_css() -> str:
+    """Per-game colours: the Steam tab takes the palette of the game picked in it."""
+    rules = []
+    for key, t in steam_achievements.THEMES.items():
+        rules.append(f' .wrap[data-game={key}]{{--g1:{t["c1"]};--g2:{t["c2"]};--gbg:{t["bg"]}}}'
+                     f' .gpill[data-g={key}]{{--dot:{t["c1"]}}}'
+                     f' body:has(.wrap[data-tab=steam][data-game={key}]){{background:'
+                     f'radial-gradient(1200px 600px at 10% -10%,{t["bg"]} 0%,transparent 60%),'
+                     f'radial-gradient(900px 500px at 110% 0%,color-mix(in srgb,{t["c1"]} 18%,#0b0d10) 0%,'
+                     f'transparent 55%),var(--bg)}}')
+    return '\n'.join(rules)
+
+
+def hero(appid: int, alt: str, inner: str) -> str:
+    """Header banner: the game's Steam library art behind its logo."""
+    return (f'<header class="top hero" style="background-image:url(/art/{appid}/hero)">'
+            f'<img class="logo" src="/art/{appid}/logo" alt="{_esc(alt)}" '
+            f'onerror="this.style.display=\'none\'">{inner}</header>')
+
+
+def _ago(ts: float) -> str:
+    """'il y a 2 min' / '2 min ago' - the JS on the page keeps it ticking."""
+    if not ts:
+        return '?'
+    sec = max(0, int(time.time() - ts))
+    for size, unit in ((86400, 'd'), (3600, 'h'), (60, 'min')):
+        if sec >= size:
+            return i18n.t('ui_ago', n=f"{sec // size} {i18n.t('ui_unit_' + unit)}")
+    return i18n.t('ui_just_now') if sec < 10 else i18n.t('ui_ago', n=f'{sec} s')
+
+
+def _esc(text: str) -> str:
+    return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+class Live:
+    """Polls the save file and holds the latest rendered state."""
+
+    def __init__(self, save: str, interval: float = 2.0) -> None:
+        self.save = save
+        self.interval = interval
+        self.lock = threading.Lock()
+        self.state: Optional[Dict[str, Any]] = None
+        self.delta_lines: List[str] = []
+        self.error: Optional[str] = None
+        self.changed_at: Optional[str] = None
+        self.stopped = False
+        self.steam_watchers: Dict[str, steam_achievements.Watcher] = {}
+        self._games: Tuple[float, List[Dict[str, Any]]] = (0.0, [])
+
+    # -- watcher ----------------------------------------------------------
+    def poll_forever(self) -> None:
+        last_mtime = None
+        while not self.stopped:
+            try:
+                mtime = os.path.getmtime(self.save)
+            except OSError:
+                mtime = None
+            if mtime is not None and mtime != last_mtime:
+                last_mtime = mtime
+                try:
+                    state = bl2_ca.analyze(self.save)
+                    previous = bl2_ca.load_snapshot(self.save)
+                    lines = bl2_ca.delta_report(state, previous)
+                    with self.lock:
+                        self.state = state
+                        self.error = None
+                        if lines:
+                            self.delta_lines = lines
+                            self.changed_at = time.strftime('%H:%M:%S')
+                    bl2_ca.save_snapshot(self.save, state)
+                except Exception as exc:  # noqa: BLE001 - game may be mid-write
+                    with self.lock:
+                        self.error = str(exc)
+            time.sleep(self.interval)
+
+    def stop_now(self) -> None:
+        self.stopped = True
+
+    # -- rendering --------------------------------------------------------
+    def text(self, max_items: int = 14, budget: int = 108) -> List[str]:
+        with self.lock:
+            state, delta, error = self.state, list(self.delta_lines), self.error
+        if state is None:
+            return [i18n.t('title'), '', error or i18n.t('waiting')]
+
+        meta = state['meta']
+        total = state['required_count']
+        done, missing = state['done'], state['missing']
+        needs = state.get('needs_unlock') or []      # invisible until their blocker is tiered up
+        hidden = state.get('area_hidden') or []      # invisible until a map is visited
+        nw = min(34, max((len(bl2_ca._dn(c)) for c in needs), default=10))
+        name_of, cat_of = bl2_ca._dn, bl2_ca._dcat
+        out = [f"{i18n.t('title')}   " + i18n.t('character_level', character=meta['character'],
+                                                level=meta['level']),
+               f"{len(done)}/{total} {bl2_ca.bar(len(done), total, 20)}  " + i18n.t('left', n=len(missing))
+               + ('  |  ' + i18n.t('hidden_n', n=len(hidden)) if hidden else '')
+               + ('  |  ' + i18n.t('unlock_label') + ' ' + str(len(needs)) if needs else '')]
+        if state.get('overflow'):
+            out.append(i18n.t('wrapped', n=len(state['overflow'])))
+        if needs:
+            out.append('-' * 56)
+            out.append(i18n.t('unlock_title', n=len(needs)))
+            for c in sorted(needs, key=name_of):
+                out.append(f"* {name_of(c):<{nw}}  {c['unlock_text']}")
+                if c['value'] is not None and c['value'] >= c['target']:
+                    out.append('    -> ' + i18n.t('unlock_ready', value=c['value'], target=c['target'],
+                                                  pct=100.0 * c['value'] / c['target']))
+                else:
+                    out.append('    -> ' + i18n.t('unlock_then', value=c['value'], target=c['target']))
+        if delta:
+            stamp = f" {self.changed_at}" if self.changed_at else ''
+            out.append('-' * 56)
+            out.append(f"{i18n.t('last')}{stamp}: {delta[0].strip()[:48]}")
+        out.append('-' * 56)
+        if not missing:
+            out.append(i18n.t('all_done') if not hidden else i18n.t('all_visible_done'))
+        obj_w = max(0, min(78, budget - 84))
+        width = min(32, max((len(name_of(c)) for c in missing), default=10))
+        for c in missing[:max_items]:
+            pct = 100.0 * c['value'] / c['target']
+            mark = '*' if c.get('blocked') else ' '
+            obj = ('  ' + bl2_ca._clip(bl2_ca._dobj(c), obj_w)) if obj_w >= 16 else ''
+            out.append(f"{mark}{c['value']:>5}/{c['target']:<5}{pct:>6.1f}%  "
+                       f"{name_of(c):<{width}} [{cat_of(c)}]{obj}")
+        if len(missing) > max_items:
+            out.append('  ' + i18n.t('more', n=len(missing) - max_items))
+        rest = state.get('area_hidden') or []
+        if rest:
+            out.append('-' * 56)
+            for c in rest[:3]:
+                out.append(f"? {name_of(c)[:26]:<27} {c['unlock_text'][:40]}")
+        return out
+
+    # -- Steam games -------------------------------------------------------
+    def steam_games(self) -> List[Dict[str, Any]]:
+        """Borderlands games present in the local Steam cache (re-checked every minute)."""
+        checked, games = self._games
+        if time.time() - checked > 60:
+            games = steam_achievements.available_games()
+            self._games = (time.time(), games)
+        return games
+
+    def steam_watcher(self, key: str) -> steam_achievements.Watcher:
+        watcher = self.steam_watchers.get(key)
+        if watcher is None:
+            game = steam_achievements.GAME_BY_KEY[key]
+            watcher = steam_achievements.Watcher(self.save, appid=game['appid'], zones_name=game['zones'])
+            self.steam_watchers[key] = watcher
+        watcher.lang = i18n.LANG
+        return watcher
+
+    def pick_game(self, game: Optional[str]) -> Optional[str]:
+        keys = [g['key'] for g in self.steam_games()]
+        if game in steam_achievements.GAME_BY_KEY:   # a missing game is shown too, with how to get it
+            return game
+        if steam_achievements.DEFAULT_GAME in keys:
+            return steam_achievements.DEFAULT_GAME
+        return keys[0] if keys else None
+
+    def html(self, game: Optional[str] = None) -> str:
+        """Dashboard body: the tab bar, then one panel per tab (CSS shows the active one)."""
+        with self.lock:
+            state = self.state
+        e = _esc
+        game = self.pick_game(game)
+        watcher = self.steam_watcher(game) if game else None
+        found = game in {g['key'] for g in self.steam_games()}
+        steam = watcher.get() if watcher and found else None
+        ch_count = (f'{len(state["done"])}/{state["required_count"]}' if state else '…')
+        st_count = f'{steam["unlocked"]}/{steam["total"]}' if steam else ('…' if found else '—')
+        return ('<nav class="tabs">'
+                f'<a class="tab" data-t="challenges" href="?tab=challenges">{e(i18n.t("tab_challenges"))}'
+                f'<span class="count num">{ch_count}</span></a>'
+                f'<a class="tab" data-t="steam" href="?tab=steam">{e(i18n.t("tab_steam"))}'
+                f'<span class="count num">{st_count}</span></a></nav>'
+                f'<div class="p-challenges">{self.challenges_html()}</div>'
+                f'<div class="p-steam">{self.games_bar(game)}{self.steam_html(steam, state, game, watcher)}</div>')
+
+    def games_bar(self, current: Optional[str]) -> str:
+        """One pill per Borderlands game: its unlocked/total count, or greyed out when this PC's
+        Steam cache does not have it yet."""
+        found = {g['key'] for g in self.steam_games()}
+        out = ['<nav class="games">']
+        for g in steam_achievements.GAMES:
+            on = ' on' if g['key'] == current else ''
+            if g['key'] not in found:
+                out.append(f'<a class="gpill gmiss{on}" data-g="{g["key"]}" '
+                           f'title="{_esc(g["title"])} - {_esc(i18n.t("st_missing_tip"))}" '
+                           f'href="?tab=steam&amp;game={g["key"]}">{_esc(g["short"])}'
+                           '<span class="num">—</span>'
+                           f'<span class="ghide" data-hide="{g["key"]}" role="button" '
+                           f'title="{_esc(i18n.t("st_hide"))}">×</span></a>')
+                continue
+            data = self.steam_watcher(g['key']).get()
+            count = f'{data["unlocked"]}/{data["total"]}' if data else '?'
+            full = ' full' if data and data['total'] and data['unlocked'] == data['total'] else ''
+            out.append(f'<a class="gpill{on}{full}" data-g="{g["key"]}" title="{_esc(g["title"])}" '
+                       f'href="?tab=steam&amp;game={g["key"]}">{_esc(g["short"])}'
+                       f'<span class="num">{count}</span>'
+                       f'<span class="ghide" data-hide="{g["key"]}" role="button" '
+                       f'title="{_esc(i18n.t("st_hide"))}">×</span></a>')
+        out.append(f'<a class="gpill gunhide" data-unhide href="#">{_esc(i18n.t("st_unhide"))}</a></nav>')
+        return ''.join(out)
+
+    def steam_html(self, steam: Optional[Dict[str, Any]], state: Optional[Dict[str, Any]],
+                   game: Optional[str] = None,
+                   watcher: Optional[steam_achievements.Watcher] = None) -> str:
+        """Steam tab for one game: header, stat tiles, then achievement cards (by rarity or by zone)."""
+        e = _esc
+        error = watcher.error if watcher else None
+        info = steam_achievements.GAME_BY_KEY.get(game or '', {})
+        if info and game not in {g['key'] for g in self.steam_games()}:
+            title = info['title']
+            return (hero(info['appid'], title,
+                         f'<div class="ttl"><h1>{e(i18n.t("st_title"))}</h1><div class="who">'
+                         f'<span class="chip"><strong>{e(title)}</strong></span></div></div>')
+                    + f'<section><div class="alert info"><strong>{e(i18n.t("st_missing_title", title=title))}'
+                    f'</strong><p>{e(i18n.t("st_missing_body"))}</p>'
+                    f'<p class="dim">{e(i18n.t("st_missing_file", appid=info["appid"]))}</p></div></section>')
+        if steam is None:
+            return (f'<header class="top"><div class="ttl"><h1>{e(i18n.t("st_title"))}</h1></div></header>'
+                    f'<div class="alert bad">{e(i18n.t("st_unavailable", e=error or "?"))}</div>')
+        zone_of = {z['key']: z for z in steam['zones']}
+        items = steam['items']
+        got = [a for a in items if a['unlocked']]
+        todo = [a for a in items if not a['unlocked'] and not a['hidden']]
+        secret = [a for a in items if not a['unlocked'] and a['hidden']]
+        total = steam['total']
+        pct = 100.0 * len(got) / total if total else 0.0
+        fr = i18n.LANG == 'fr'
+
+        def pct_text(p: float) -> str:
+            text = f'{p:.1f}'
+            return (text.replace('.', ',') + '\u00a0%') if fr else text + '%'
+
+        def date_text(ts: int) -> str:
+            return time.strftime('%d/%m/%Y' if fr else '%Y-%m-%d', time.localtime(ts)) if ts else '?'
+
+        lang = i18n.LANG
+
+        def ach_card(a: Dict[str, Any], show_zone: bool = True) -> str:
+            cls = 'got' if a['unlocked'] else ('secret' if a['hidden'] else 'locked')
+            spoil = ' spoil' if cls == 'secret' else ''
+            tags = []
+            if a['missable'] and not a['unlocked']:
+                tags.append(f'<span class="tag miss">⚠ {e(i18n.t("st_missable"))}</span>')
+            if show_zone:
+                for z in a['zones']:
+                    zone = zone_of.get(z) or {'key': z, 'kind': 'any'}
+                    if zone.get('kind') in ('map', 'dlc'):
+                        kind = ' dlc' if zone.get('kind') == 'dlc' else ''
+                        tags.append(f'<span class="tag zone{kind}{spoil}">📍 '
+                                    f'{e(steam_achievements.zone_label(zone, lang))}</span>')
+            if a['unlocked']:
+                full = time.strftime('%Y-%m-%d %H:%M', time.localtime(a['unlocked_at'])) if a['unlocked_at'] else ''
+                tags.append(f'<span class="tag when" title="{e(full)}">'
+                            f'{e(i18n.t("st_on", d=date_text(a["unlocked_at"])))}</span>')
+            if a['percent'] is not None:
+                rare = ' rare' if a['percent'] < 10 else ''
+                tags.append(f'<span class="tag{rare} num">{e(i18n.t("st_players", p=pct_text(a["percent"])))}</span>')
+            if a['hidden'] and cls != 'secret':
+                tags.append(f'<span class="tag hid">{e(i18n.t("st_hidden_badge"))}</span>')
+            if game == 'bl2' and a['name_en'] == 'Challenge Accepted' and not a['unlocked'] and state:
+                tags.append(f'<a class="tag link" data-t="challenges" href="?tab=challenges">'
+                            f'{e(i18n.t("st_ca_link", done=len(state["done"]), total=state["required_count"]))}'
+                            '</a>')
+            img = (f'<img class="ico" src="{e(a["icon"])}" alt="" loading="lazy" '
+                   'referrerpolicy="no-referrer">' if a['icon'] else '<span class="ico"></span>')
+            focus = ' tabindex="0"' if cls == 'secret' else ''
+            label = (f'<span class="tag hid">{e(i18n.t("st_secret"))}</span>' if cls == 'secret' else '')
+            return (f'<div class="card ach {cls}"{focus}>{img}<div class="body">{label}'
+                    f'<span class="name{spoil}">{e(a["name"])}</span>'
+                    f'<div class="obj{spoil}">{e(a["desc"])}</div>'
+                    + (f'<div class="where{spoil}">➜ {e(a["where"])}</div>'
+                       if a['where'] and not a['unlocked'] else '')
+                    + f'<div class="tags">{"".join(tags)}</div></div></div>')
+
+        synced = int(steam.get('updated') or 0)
+        last = max(got, key=lambda a: a['unlocked_at'], default=None)
+        out = [hero(steam['appid'], info.get('title') or steam['game'],
+                    f'<div class="ttl"><h1>{e(i18n.t("st_title"))}</h1><div class="who">'
+                    f'<span class="chip"><strong>{e(info.get("title") or steam["game"])}</strong></span>'
+                    f'<span class="chip">{e(i18n.t("st_synced"))} '
+                    f'<strong class="num" data-ts="{synced}">{e(_ago(synced))}</strong></span>'
+                    f'</div></div><div class="ring" style="--p:{pct:.1f}"><b class="num">{pct:.0f}%</b></div>'),
+               '<div class="stats">'
+               f'<div class="stat info"><div class="v num">{len(got)}<small style="font-size:.5em;'
+               f'color:var(--dim)"> / {total}</small></div><div class="k">{e(i18n.t("st_unlocked"))}</div></div>'
+               f'<div class="stat"><div class="v num">{len(todo) + len(secret)}</div>'
+               f'<div class="k">{e(i18n.t("st_left"))}</div></div>']
+        if secret:
+            out.append(f'<div class="stat warn"><div class="v num">{len(secret)}</div>'
+                       f'<div class="k">{e(i18n.t("st_hidden_left"))}</div></div>')
+        out.append(f'</div><div class="big"><i style="width:{pct:.1f}%"></i></div>')
+        if error:
+            out.append(f'<div class="alert bad">{e(i18n.t("st_unavailable", e=error))}</div>')
+        if last and last['unlocked_at']:
+            out.append(f'<section><div class="last"><span class="k">{e(i18n.t("st_last"))} · '
+                       f'{e(date_text(last["unlocked_at"]))}</span>{e(last["name"])}</div></section>')
+        if not todo and not secret:
+            out.append(f'<section><div class="alert ok">{e(i18n.t("st_all", n=total))}</div></section>')
+
+        def rarity_key(a: Dict[str, Any]) -> Tuple[float, int]:
+            return (-(a['percent'] if a['percent'] is not None else -1.0), a['order'])
+
+        out.append('<div class="seg">'
+                   f'<span class="k">{e(i18n.t("st_sort"))}</span>'
+                   f'<a data-s="rarity" href="?tab=steam&amp;sort=rarity&amp;game={e(game or "")}">'
+                   f'{e(i18n.t("st_by_rarity"))}</a>'
+                   f'<a data-s="zone" href="?tab=steam&amp;sort=zone&amp;game={e(game or "")}">'
+                   f'{e(i18n.t("st_by_zone"))}</a></div>')
+
+        # -- by zone: everything still to do in a map / DLC, in game order --
+        out.append('<div class="v-zone"><div class="zones">')
+        finished = []
+        for zone in steam['zones']:
+            key, kind = zone['key'], zone.get('kind') or 'any'
+            members = [a for a in items if key in a['zones']]
+            left = [a for a in members if not a['unlocked']]
+            if not members:
+                continue
+            if not left:
+                if kind in ('map', 'dlc', 'story'):
+                    finished.append(steam_achievements.zone_label(zone, lang))
+                continue
+            done_n = len(members) - len(left)
+            badge = ' <span class="tag dlc">DLC</span>' if kind == 'dlc' else ''
+            out.append(f'<section><h2>{"📍 " if kind in ("map", "dlc") else ""}'
+                       f'{e(steam_achievements.zone_label(zone, lang))}{badge}'
+                       f'<span class="count num">{e(i18n.t("st_zone_left", left=len(left)))}</span>'
+                       f'<span class="hint num">{e(i18n.t("st_zone_done_n", done=done_n, total=len(members)))}'
+                       '</span></h2><div class="grid">'
+                       + ''.join(ach_card(a, show_zone=False) for a in sorted(left, key=rarity_key))
+                       + '</div></section>')
+        out.append('</div>')
+        if finished:
+            out.append(f'<section><div class="zdone">{e(i18n.t("st_zones_done"))} :'
+                       + ''.join(f'<span class="tag">{e(z)}</span>' for z in finished) + '</div></section>')
+        out.append(f'<p class="sub" style="margin-top:14px">{e(i18n.t("st_zone_note"))}</p></div>')
+
+        # -- by rarity: most common first --
+        out.append('<div class="v-rarity">')
+        if todo:
+            out.append(f'<section><h2>{e(i18n.t("st_todo"))}<span class="count num">{len(todo)}</span></h2>'
+                       '<div class="grid">' + ''.join(ach_card(a) for a in sorted(todo, key=rarity_key))
+                       + '</div></section>')
+        if secret:
+            out.append(f'<section><h2>{e(i18n.t("st_hidden"))}<span class="count num">{len(secret)}</span>'
+                       f'<span class="hint">{e(i18n.t("st_hidden_hint"))}</span></h2>'
+                       '<div class="grid">' + ''.join(ach_card(a) for a in sorted(secret, key=rarity_key))
+                       + '</div></section>')
+        out.append('</div>')
+        if got:
+            out.append(f'<section><h2>{e(i18n.t("st_done"))}<span class="count num">{len(got)}</span></h2>'
+                       '<div class="grid">'
+                       + ''.join(ach_card(a) for a in sorted(got, key=lambda a: (-a['unlocked_at'], a['order'])))
+                       + '</div></section>')
+        out.append(f'<p class="sub" style="margin-top:22px">{e(i18n.t("st_note"))}</p>')
+        return ''.join(out)
+
+    def challenges_html(self) -> str:
+        """Challenges tab: header, stat tiles and one card per challenge."""
+        with self.lock:
+            state, delta, error = self.state, list(self.delta_lines), self.error
+            changed_at = self.changed_at
+        if state is None:
+            return (f'<header class="top"><div class="ttl"><h1>{_esc(i18n.t("title"))}</h1>'
+                    f'<div class="who"><span class="stale">{_esc(error or i18n.t("waiting"))}</span>'
+                    f'</div></div></header>')
+        name_of, cat_of, e = bl2_ca._dn, bl2_ca._dcat, _esc
+        meta, total = state['meta'], state['required_count']
+        done, missing = state['done'], state['missing']
+        needs = state.get('needs_unlock') or []
+        hidden = state.get('area_hidden') or []
+        pct = 100.0 * len(done) / total if total else 0.0
+        try:
+            saved_ts = int(os.path.getmtime(meta['file']))
+        except (OSError, KeyError, TypeError):
+            saved_ts = 0
+
+        def ratio(c: Dict[str, Any]) -> float:
+            return max(0.0, min(100.0, 100.0 * (c['value'] or 0) / c['target'])) if c['target'] else 0.0
+
+        def card(c: Dict[str, Any], cls: str = '', why: str = '', badge: str = '') -> str:
+            p = ratio(c)
+            obj = bl2_ca._dobj(c)
+            return (f'<div class="card {cls}"><div class="row"><span class="name" title="{e(name_of(c))}">'
+                    f'{badge}{e(name_of(c))}</span><span class="val num"><strong>{c["value"]}</strong>'
+                    f' / {c["target"]}</span></div><div class="bar"><i style="width:{p:.1f}%"></i></div>'
+                    + (f'<div class="obj">{e(obj)}</div>' if obj else '')
+                    + (f'<div class="why">{e(why)}</div>' if why else '')
+                    + f'<span class="cat">{e(cat_of(c))}</span></div>')
+
+        def step(n: int, label: str, sub: str, have: Any, need: Any, cls: str, status: str = '') -> str:
+            have_n = have or 0
+            p = max(0.0, min(100.0, 100.0 * have_n / need)) if need else 0.0
+            return (f'<div class="step {cls}"><div class="row"><span class="lbl"><span class="n">{n}</span>'
+                    f'{e(label)}</span><span class="val num"><strong>{have_n}</strong> / {need}</span></div>'
+                    + (f'<div class="ssub">{sub}</div>' if sub else '')
+                    + f'<div class="bar"><i style="width:{p:.1f}%"></i></div>'
+                    + (f'<div class="st">{e(status)}</div>' if status else '') + '</div>')
+
+        def lock_card(c: Dict[str, Any]) -> str:
+            ready = c['value'] is not None and c['value'] >= c['target']
+            obj = bl2_ca._dobj(c)
+            if c.get('blocker_need'):
+                b_have, b_need = c.get('blocker_have') or 0, c['blocker_need']
+                first = step(1, i18n.t('ui_unlock_by'),
+                             f'<strong>{e(c.get("blocker_name") or "?")}</strong> · '
+                             f'{e(c.get("blocker_category") or "")} · '
+                             f'{e(i18n.t("ui_tier", n=c.get("blocker_level") or "?"))}'
+                             + (f'<br>{e(c["blocker_objective"])}' if c.get('blocker_objective') else ''),
+                             b_have, b_need, 'done' if b_have >= b_need else 'blk',
+                             i18n.t('ui_still', n=max(0, b_need - b_have)) if b_have < b_need else '')
+            else:
+                first = f'<div class="why">{e(c.get("unlock_text") or "")}</div>'
+            second = step(2, i18n.t('ui_this'), e(obj), c['value'], c['target'],
+                          'done' if ready else '',
+                          i18n.t('ui_auto') if ready else i18n.t('ui_after'))
+            return (f'<div class="card lock"><div class="row"><span class="name">🔒 {e(name_of(c))}</span></div>'
+                    f'{first}{second}<span class="cat">{e(cat_of(c))}</span></div>')
+
+        out = [f'<header class="top hero" style="background-image:url(/art/{steam_achievements.APPID}/hero)">'
+               f'<img class="logo" src="/art/{steam_achievements.APPID}/logo" alt="Borderlands 2">'
+               f'<div class="ttl"><h1>{e(i18n.t("title"))}</h1><div class="who">'
+               f'<span class="chip"><strong>{e(meta["character"])}</strong>'
+               f'{e(i18n.t("level_word"))} {e(str(meta["level"]))}</span>'
+               f'<span class="chip" title="{e(str(meta["written"]))}">{e(i18n.t("ui_saved"))} '
+               f'<strong class="num" data-ts="{saved_ts}">{e(_ago(saved_ts))}</strong></span>'
+               f'</div></div><div class="ring" style="--p:{pct:.1f}"><b class="num">{pct:.0f}%</b></div>'
+               '</header>',
+               '<div class="stats">'
+               f'<div class="stat ok"><div class="v num">{len(done)}<small style="font-size:.5em;color:var(--dim)">'
+               f' / {total}</small></div><div class="k">{e(i18n.t("ui_done"))}</div></div>'
+               f'<div class="stat"><div class="v num">{len(missing)}</div><div class="k">{e(i18n.t("ui_left"))}</div></div>']
+        if needs:
+            out.append(f'<div class="stat warn"><div class="v num">{len(needs)}</div>'
+                       f'<div class="k">{e(i18n.t("ui_unlock"))}</div></div>')
+        if hidden:
+            out.append(f'<div class="stat info"><div class="v num">{len(hidden)}</div>'
+                       f'<div class="k">{e(i18n.t("ui_hidden"))}</div></div>')
+        out.append(f'</div><div class="big"><i style="width:{pct:.1f}%"></i></div>')
+
+        if error:
+            out.append(f'<div class="alert bad">{e(error)}</div>')
+        if state.get('overflow'):
+            out.append(f'<div class="alert bad">{e(i18n.t("wrapped", n=len(state["overflow"])))}</div>')
+        if delta:
+            stamp = f' · {e(changed_at)}' if changed_at else ''
+            out.append(f'<section><div class="last"><span class="k">{e(i18n.t("ui_last"))}{stamp}</span>'
+                       f'{e(delta[0].strip())}</div></section>')
+        if not missing:
+            out.append(f'<section><div class="alert ok">'
+                       f'{e(i18n.t("all_done") if not hidden else i18n.t("all_visible_done"))}</div></section>')
+
+        if needs:
+            out.append(f'<section><h2>{e(i18n.t("ui_unlocks"))}<span class="count num">{len(needs)}</span></h2>'
+                       '<div class="grid">')
+            for c in sorted(needs, key=name_of):
+                out.append(lock_card(c))
+            out.append('</div></section>')
+
+        todo = [c for c in missing if c not in needs and c not in hidden]
+        if todo:
+            out.append(f'<section><h2>{e(i18n.t("ui_todo"))}<span class="count num">{len(todo)}</span></h2>'
+                       '<div class="grid">')
+            for c in sorted(todo, key=lambda c: -ratio(c)):
+                out.append(card(c, 'near' if ratio(c) >= 75 else ''))
+            out.append('</div></section>')
+
+        if hidden:
+            out.append(f'<section><h2>{e(i18n.t("ui_area"))}<span class="count num">{len(hidden)}</span></h2>'
+                       '<div class="grid">')
+            for c in hidden:
+                out.append(card(c, 'area', c.get('unlock_text') or ''))
+            out.append('</div></section>')
+        return ''.join(out)
+
+    def title(self) -> str:
+        with self.lock:
+            state = self.state
+        if state is None:
+            return 'BL2 tracker - waiting'
+        return (f"{len(state['done'])}/{state['required_count']} - "
+                f"{len(state['missing'])} left - BL2")
+
+    def payload(self, game: Optional[str] = None) -> Dict[str, Any]:
+        with self.lock:
+            state = self.state
+        game = self.pick_game(game)
+        if state is None:
+            return {'html': self.html(game), 'game': game,
+                    'heading': i18n.t('title'), 'sub': i18n.t('waiting'),
+                    'pct': 0, 'title': 'BL2 tracker - waiting', 'text': ''}
+        total = state['required_count']
+        done, left = len(state['done']), len(state['missing'])
+        hidden = len(state.get('area_hidden') or [])   # map-gated only (challenge gates have their own line)
+        meta = state['meta']
+        sub = (f"{done}/{total} {i18n.t('challenges_word')} - " + i18n.t('left', n=left)
+               + (' - ' + i18n.t('still_hidden', n=hidden) if hidden else '')
+               + (i18n.t('unlock_short', n=len(state.get('needs_unlock') or []))
+                  if state.get('needs_unlock') else '')
+               + (' - ' + i18n.t('wrapped_counters', n=len(state['overflow'])) if state.get('overflow') else '')
+               + f" | {meta['character']} {i18n.t('level_word')} {meta['level']} | "
+               + f"{i18n.t('save_written')} {meta['written']}")
+        return {'html': self.html(game), 'game': game, 'heading': i18n.t('title'), 'sub': sub,
+                'pct': round(100.0 * done / total, 1) if total else 0,
+                'title': self.title(), 'text': '\n'.join(self.text(max_items=40, budget=200))}
+
+
+# --------------------------------------------------------------------------
+# surfaces
+# --------------------------------------------------------------------------
+
+def run_hud(live: Live, refresh: float = 1.0) -> None:
+    """Redraw in place; works in any console (VT sequences)."""
+    if os.name == 'nt':
+        os.system('')                      # switches cmd.exe on to ANSI escapes
+        os.system('title BL2 Challenge Accepted')
+    sys.stdout.write('\x1b[2J')
+    while not live.stopped:
+        body = '\n'.join(live.text(budget=120))
+        sys.stdout.write('\x1b[H' + body + '\n' + i18n.t('overlay_hint') + '\x1b[J')
+        sys.stdout.flush()
+        time.sleep(refresh)
+
+
+class OverlayUnavailable(RuntimeError):
+    """No usable display / no tkinter - fall back to the console view."""
+
+
+def run_overlay(live: Live, alpha: float = 0.86, geometry: str = '+40+40',
+                font_size: int = 10, rows: int = 14, anchor: str = 'nw',
+                budget: int = 96) -> None:
+    """Borderless panel; fills its monitor when placed with --big. Esc closes it."""
+    import tkinter as tk
+
+    try:
+        root = tk.Tk()
+    except tk.TclError as exc:                 # headless / no display / no window manager
+        raise OverlayUnavailable(str(exc)) from exc
+    root.title('BL2 Challenge Accepted')
+    root.overrideredirect(True)
+    root.geometry(geometry)
+    root.configure(bg='#0d1117')
+    try:
+        root.attributes('-topmost', True)
+        root.attributes('-alpha', alpha)
+    except tk.TclError:
+        pass
+
+    body = tk.Label(root, justify='left', anchor=anchor, font=('Consolas', font_size),
+                    bg='#0d1117', fg='#d7e0ea', padx=12, pady=10, text='starting...')
+    body.pack(fill='both', expand=True)
+    hint = tk.Label(root, justify='left', anchor='sw', font=('Consolas', max(8, font_size - 3)),
+                    bg='#0d1117', fg='#6e7681', padx=12,
+                    text=i18n.t('overlay_hint'))
+    hint.pack(fill='x')
+
+    drag: Dict[str, int] = {}
+
+    def press(event):
+        drag['x'], drag['y'] = event.x, event.y
+
+    def move(event):
+        root.geometry(f'+{root.winfo_x() + event.x - drag["x"]}+'
+                      f'{root.winfo_y() + event.y - drag["y"]}')
+
+    for widget in (root, body, hint):
+        widget.bind('<Button-1>', press)
+        widget.bind('<B1-Motion>', move)
+
+    def close(_event=None):
+        live.stop_now()
+        root.destroy()
+
+    root.bind('<Escape>', close)
+
+    def tick():
+        if live.stopped:
+            close()
+            return
+        body.config(text='\n'.join(live.text(max_items=rows, budget=budget)))
+        try:
+            root.attributes('-topmost', True)
+        except tk.TclError:
+            pass
+        root.after(1000, tick)
+
+    tick()
+    root.mainloop()
+
+
+def run_server(live: Live, port: int, host: str = '127.0.0.1') -> None:
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = 'HTTP/1.1'
+        server_version = 'bl2-live/1.0'
+
+        def _send(self, body: bytes, ctype: str, status: int = 200, cache: str = 'no-store') -> None:
+            self.send_response(status)
+            self.send_header('Content-Type', ctype)
+            self.send_header('Content-Length', str(len(body)))
+            self.send_header('Cache-Control', cache)
+            self.send_header('Connection', 'close')
+            self.end_headers()
+            self.wfile.write(body)
+            self.close_connection = True
+
+        def do_GET(self):  # noqa: N802
+            try:
+                from urllib.parse import parse_qs, urlsplit
+                art = re.match(r'^/art/(\d{1,10})/(logo|hero|header)$', urlsplit(self.path).path)
+                if art:   # game art from the local Steam library cache (known games only)
+                    path = steam_achievements.art_path(int(art.group(1)), art.group(2))
+                    if not path:
+                        self._send(b'not found\n', 'text/plain; charset=utf-8', status=404)
+                        return
+                    with open(path, 'rb') as fh:
+                        data = fh.read()
+                    ctype = 'image/png' if path.endswith('.png') else 'image/jpeg'
+                    self._send(data, ctype, cache='max-age=86400')
+                    return
+                if urlsplit(self.path).path == '/cl4p-sprite':   # optional custom robot animation
+                    sprite = cl4p_sprite()
+                    if not sprite:
+                        self._send(b'not found\n', 'text/plain; charset=utf-8', status=404)
+                        return
+                    with open(sprite, 'rb') as fh:
+                        data = fh.read()
+                    self._send(data, SPRITE_EXT[os.path.splitext(sprite)[1]], cache='max-age=300')
+                    return
+                query = parse_qs(urlsplit(self.path).query)
+                game = (query.get('game') or [None])[0]
+                if self.path.startswith('/state.json'):
+                    self._send(json.dumps(live.payload(game)).encode('utf-8'),
+                               'application/json; charset=utf-8')
+                    return
+                if self.path.startswith('/health'):
+                    self._send(b'ok\n', 'text/plain; charset=utf-8')
+                    return
+                tab = (query.get('tab') or ['challenges'])[0]
+                sort = (query.get('sort') or ['rarity'])[0]
+                self._send(render_page(live, tab=tab, sort=sort, game=game).encode('utf-8'),
+                           'text/html; charset=utf-8')
+            except Exception as exc:  # noqa: BLE001 - never leave the browser hanging
+                try:
+                    if self.path.startswith('/state.json'):
+                        self._send(json.dumps({'error': repr(exc)}).encode('utf-8'),
+                                   'application/json; charset=utf-8', status=500)
+                    else:
+                        self._send((f'<!doctype html><meta charset="utf-8">'
+                                    f'<body style="background:#0d1117;color:#ff7b72;'
+                                    f'font:14px monospace;padding:20px">tracker error: '
+                                    f'{_esc(repr(exc))}</body>').encode('utf-8'),
+                                   'text/html; charset=utf-8', status=500)
+                except OSError:
+                    pass
+
+        def do_HEAD(self):  # noqa: N802
+            self.do_GET()
+
+        def log_message(self, *args):  # keep the console clean
+            pass
+
+    try:
+        srv = ThreadingHTTPServer((host, port), Handler)
+    except OSError as exc:
+        print(f'cannot serve on port {port}: {exc}\n'
+              f'  (another copy of the tracker is probably already running - '
+              f'close it, or use --serve 8789)', file=sys.stderr)
+        return
+
+    url = f'http://{"127.0.0.1" if host == "0.0.0.0" else host}:{port}/'
+    print(f'dashboard: {url}')
+    if host == '0.0.0.0':
+        print(f'           http://{lan_ip()}:{port}/   (same Wi-Fi, phone/tablet)')
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    time.sleep(0.3)
+
+    # prove the HTTP path works from this machine, so the console says so out loud
+    try:
+        import urllib.request
+        with urllib.request.urlopen(f'http://127.0.0.1:{port}/state.json', timeout=5) as resp:
+            data = resp.read()
+        print(f'self-check: GET /state.json -> {resp.status}, {len(data)} bytes of JSON, OK')
+    except Exception as exc:  # noqa: BLE001
+        print(f'self-check FAILED: {exc!r} - the page will load but stay empty',
+              file=sys.stderr)
+    while not live.stopped:
+        time.sleep(1)
+
+
+def lan_ip() -> str:
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(('8.8.8.8', 80))
+        return s.getsockname()[0]
+    except OSError:
+        return 'localhost'
+    finally:
+        s.close()
+
+
+# --------------------------------------------------------------------------
+# multi-monitor placement
+# --------------------------------------------------------------------------
+
+def list_monitors() -> List[Tuple[int, int, int, int]]:
+    """[(x, y, width, height)] in virtual-desktop coordinates, primary first."""
+    if os.name == 'nt':
+        try:
+            import ctypes
+            from ctypes import wintypes
+            found: List[Tuple[int, int, int, int]] = []
+            proc_type = ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p,
+                                           ctypes.POINTER(wintypes.RECT), ctypes.c_void_p)
+
+            def cb(hmon, hdc, lprc, lparam):  # pragma: no cover - Windows only
+                rect = lprc.contents
+                found.append((rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top))
+                return 1
+
+            ctypes.windll.user32.EnumDisplayMonitors(None, None, proc_type(cb), None)
+            if found:
+                return _primary_first(found)
+        except Exception:  # noqa: BLE001 - never let placement break the tracker
+            pass
+        return []
+    try:  # Linux / X11, also used by the tests
+        out = subprocess.run(['xrandr', '--listmonitors'], capture_output=True, text=True,
+                             timeout=4).stdout
+        found = []
+        for line in out.splitlines()[1:]:
+            m = re.search(r'(\d+)/\d+x(\d+)/\d+\+(-?\d+)\+(-?\d+)', line)
+            if m:
+                w, h, x, y = (int(v) for v in m.groups())
+                found.append((x, y, w, h))
+        return _primary_first(found)
+    except (OSError, subprocess.SubprocessError):
+        return []
+
+
+def _primary_first(monitors: List[Tuple[int, int, int, int]]) -> List[Tuple[int, int, int, int]]:
+    for i, (x, y, _w, _h) in enumerate(monitors):
+        if x == 0 and y == 0:
+            return [monitors[i]] + monitors[:i] + monitors[i + 1:]
+    return monitors
+
+
+def resolve_geometry(args, monitors: List[Tuple[int, int, int, int]]
+                     ) -> Tuple[str, Optional[str], Optional[Tuple[int, int]]]:
+    """Return (geometry, note, (width, height)). --geometry wins; else --monitor N; else --big."""
+    if args.geometry:
+        m = re.match(r'(?:(\d+)x(\d+))?\+(-?\d+)\+(-?\d+)$', args.geometry.strip())
+        size = (int(m.group(1)), int(m.group(2))) if m and m.group(1) else None
+        return args.geometry, None, size
+    want = args.monitor or (1 if args.big else None)
+    if want is None:
+        return '+40+40', None, None
+    if not monitors:
+        return ('+40+40',
+                'could not enumerate monitors (is this a multi-monitor session?) - falling back '
+                'to +40+40; if your spare screen is to the right, pass --geometry +1920+0',
+                None)
+    if not 1 <= want <= len(monitors):
+        return ('+40+40',
+                f'monitor {want} not found - {len(monitors)} detected, using the primary', None)
+    x, y, w, h = monitors[want - 1]
+    if args.big:
+        return (f'{w}x{h}+{x}+{y}', f'filling monitor {want}/{len(monitors)} ({w}x{h}+{x}+{y})',
+                (w, h))
+    return (f'+{x + 40}+{y + 40}', f'panel on monitor {want}/{len(monitors)} at +{x + 40}+{y + 40}',
+            (w, h))
+
+
+def layout_for(height: int, font_size: Optional[int] = None,
+               rows: Optional[int] = None) -> Tuple[int, int]:
+    """Font size and row count that fill a screen of this height without clipping.
+
+    ~one text line per 55 px of screen height keeps it readable across a room:
+    20pt on 1080p, 26pt on 1440p, 39pt on 2160p.
+    """
+    size = font_size or max(12, min(40, round(height / 55)))
+    line_px = size * 1.35
+    usable = max(150, height - 95)          # header, progress bar, hint line
+    count = rows or max(6, int(usable / line_px) - 8)
+    return size, count
+
+
+def overlay_selftest(save: str) -> int:
+    """Build the real overlay under a display, tick it twice, read its text back."""
+    import tkinter as tk
+    live = Live(save, interval=1)
+    # load state synchronously so the test does not depend on thread timing
+    live.state = bl2_ca.analyze(save)
+
+    root = tk.Tk()
+    root.overrideredirect(True)
+    root.geometry('+5+5')
+    label = tk.Label(root, justify='left', anchor='nw', font=('Consolas', 10),
+                     bg='#0d1117', fg='#d7e0ea', padx=10, pady=8, text='')
+    label.pack(fill='both', expand=True)
+    shots = []
+
+    def tick():
+        shots.append('\n'.join(live.text()))
+        label.config(text=shots[-1])
+        if len(shots) < 2:
+            root.after(300, tick)
+        else:
+            root.after(300, root.destroy)
+
+    tick()
+    root.mainloop()
+    print('overlay selftest: window built, rendered '
+          f'{len(shots)} refresh(es), {len(shots[0].splitlines())} lines')
+    print('---- overlay text ----')
+    print(shots[-1])
+    ok = shots[0] == shots[1] and 'Challenge Accepted' in shots[1]
+    print('---- stable across refreshes:', ok, '----')
+    return 0 if ok else 1
+
+
+def selftest() -> int:
+    """Pure-logic checks: monitor placement, primary ordering, empty-state payload."""
+    from argparse import Namespace
+
+    def ns(**kw):
+        base = {'geometry': None, 'monitor': None, 'big': False}
+        base.update(kw)
+        return Namespace(**base)
+
+    mons = [(0, 0, 1920, 1080), (1920, 0, 2560, 1440)]
+    assert resolve_geometry(ns(monitor=2), mons)[0] == '+1960+40'
+    assert resolve_geometry(ns(monitor=1), mons)[0] == '+40+40'
+    assert resolve_geometry(ns(monitor=2, big=True), mons)[0] == '2560x1440+1920+0'
+    assert resolve_geometry(ns(big=True), mons)[0] == '1920x1080+0+0'
+    assert resolve_geometry(ns(geometry='+10+10'), mons)[0] == '+10+10'
+    assert resolve_geometry(ns(geometry='2560x1440+0+0'), mons)[2] == (2560, 1440)
+    assert resolve_geometry(ns(monitor=9), mons)[0] == '+40+40'
+    assert 'not found' in resolve_geometry(ns(monitor=9), mons)[1]
+    assert resolve_geometry(ns(monitor=2), [])[1], 'empty monitor list must warn'
+    assert resolve_geometry(ns(monitor=2, big=True), mons)[2] == (2560, 1440)
+    assert _primary_first([(1920, 0, 2560, 1440), (0, 0, 1920, 1080)])[0] == (0, 0, 1920, 1080)
+    assert _primary_first(mons) == mons
+    assert _primary_first([]) == []
+
+    # big-screen layout: font grows with the panel, text still fits with a margin
+    assert layout_for(1080) == (20, 28), layout_for(1080)
+    assert layout_for(1440)[0] == 26, layout_for(1440)
+    assert layout_for(2160)[0] == 39, layout_for(2160)
+    assert layout_for(1080, font_size=12)[0] == 12
+    assert layout_for(1080, rows=5)[1] == 5
+    for height in (1080, 1440, 2160):
+        size, count = layout_for(height)
+        used = (count + 8) * size * 1.35
+        assert used <= height - 80, (height, size, count, used)
+
+    live = Live('no-such-file.sav', 1)
+    body = live.payload()
+    assert i18n.t('waiting') in body['sub'] and body['pct'] == 0, body
+
+    # regression: the dashboard must render real data, not blow up on it
+    try:
+        save = bl2_ca.resolve_save(None)
+    except bl2_ca.SaveError:
+        save = None
+    if save and os.path.exists(save):
+        rendering = Live(save, 1)
+        rendering.state = bl2_ca.analyze(save)
+        data = rendering.payload()
+        page = render_page(rendering)
+        assert data['html'] and data['text'], data
+        assert 0 <= data['pct'] <= 100, data
+        assert i18n.t('challenges_word') in data['sub'], data['sub']
+        assert data['sub'] in page and 'http-equiv="refresh"' in page, 'page must be server-rendered'
+        assert 'connecting...' not in page, 'page must never show a placeholder state'
+        assert '<span' in page, 'page must carry the colour-coded rows'
+        assert 'class="tabs"' in page and 'class="p-steam"' in page, 'page must carry both tabs'
+        assert 'data-tab="steam"' in render_page(rendering, tab='steam'), 'tab=steam must select it'
+        assert 'data-tab="challenges"' in render_page(rendering, tab='<bogus>'), 'unknown tab falls back'
+        assert 'data-sort="zone"' in render_page(rendering, tab='steam', sort='zone'), 'sort=zone must select it'
+        assert 'data-sort="rarity"' in render_page(rendering, sort='<bogus>'), 'unknown sort falls back'
+        assert 'id="cl4p"' in page and '__LINES__' not in page, 'easter egg must be wired in'
+        assert all(f'[data-game={k}]' in page for k in steam_achievements.THEMES), 'every game needs a theme'
+        games = rendering.steam_games()
+        for g in games:
+            steam = rendering.steam_watcher(g['key']).get()
+            assert steam and steam['total'] > 0 and 0 <= steam['unlocked'] <= steam['total'], g['key']
+            page = render_page(rendering, tab='steam', sort='zone', game=g['key'])
+            assert f'data-game="{g["key"]}"' in page, g['key']
+            zfile = os.path.join(steam_achievements.ZONES_DIR, g['zones'] + '.json')
+            if os.path.exists(zfile):   # a zone file must place every achievement, with known zones
+                zones = steam_achievements.load_zones(g['zones'])
+                keys = {z['key'] for z in zones['zones']}
+                missing = [a['api'] for a in steam['items'] if a['api'] not in zones['places']]
+                assert not missing, (g['key'], missing)
+                unknown = [z for p in zones['places'].values() for z in p.get('zones') or [] if z not in keys]
+                assert not unknown, (g['key'], unknown)
+            print(f"steam selftest OK - {g['short']}: {steam['unlocked']}/{steam['total']}, "
+                  f"zones {'yes' if os.path.exists(zfile) else 'not yet'}")
+        if not games:
+            print('steam selftest skipped - no Borderlands game in the local Steam cache')
+        # a game this PC's Steam cache lacks: greyed pill, and its page says how to get it
+        saved = rendering._games
+        rendering._games = (time.time(), [g for g in steam_achievements.GAMES if g['key'] != 'tps'])
+        page = render_page(rendering, tab='steam', game='tps')
+        assert 'gpill gmiss on' in page and i18n.t('st_missing_body')[:30] in page, 'missing game page'
+        rendering._games = saved
+        print('steam selftest OK - a game missing from the Steam cache is greyed out and explained')
+        print(f'serve selftest OK [{i18n.LANG}] - / and /state.json render from '
+              f'{os.path.basename(save)} ({data["pct"]}%, {len(data["text"].splitlines())} lines)')
+    else:
+        print('serve selftest skipped - no save found to render from')
+    print('selftest OK - monitor placement, primary-first ordering, empty-state payload')
+    return 0
+
+
+def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+        sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:  # noqa: BLE001
+        pass
+
+    ap = argparse.ArgumentParser(description='Live view of Borderlands 2 "Challenge Accepted"')
+    ap.add_argument('--save', help='path to the .sav (default: auto-detect / same config as bl2_ca)')
+    ap.add_argument('--overlay', action='store_true', help='borderless HUD window')
+    ap.add_argument('--monitor', type=int, metavar='N',
+                    help='place the panel on monitor N (1 = primary) - for a spare screen')
+    ap.add_argument('--big', action='store_true',
+                    help='fill the chosen monitor with a large, read-from-a-distance layout')
+    ap.add_argument('--font-size', type=int, help='overlay font size (default 10, 15 with --big)')
+    ap.add_argument('--rows', type=int, help='how many remaining challenges to show')
+    ap.add_argument('--list-monitors', action='store_true', help='print detected monitors and exit')
+    ap.add_argument('--serve', type=int, metavar='PORT', help='serve a web dashboard on this port')
+    ap.add_argument('--lan', action='store_true', help='let the dashboard be reached from other devices')
+    ap.add_argument('--hud', action='store_true', help='redraw in this console instead')
+    ap.add_argument('--interval', type=float, default=2.0, help='save poll interval, seconds')
+    ap.add_argument('--alpha', type=float, default=0.86, help='overlay opacity 0.3-1.0 (use 1.0 on a spare screen)')
+    ap.add_argument('--geometry', help='explicit window position/size, e.g. 1920x1080+1920+0')
+    ap.add_argument('--lang', choices=['fr', 'en'], help='UI/challenge language (default: fr)')
+    ap.add_argument('--selftest', action='store_true', help='check the placement logic without a save')
+    ap.add_argument('--selftest-overlay', metavar='SAVE', help=argparse.SUPPRESS)
+    args = ap.parse_args()
+
+    i18n.set_lang(args.lang)
+    if args.selftest:
+        return selftest()
+
+    if args.list_monitors:
+        monitors = list_monitors()
+        if not monitors:
+            print('no monitor information available on this system')
+            return 1
+        for i, (x, y, w, h) in enumerate(monitors, 1):
+            tag = ' (primary)' if i == 1 else ''
+            print(f'monitor {i}{tag:<10} {w}x{h} at +{x}+{y}')
+        return 0
+
+    if args.selftest_overlay:
+        return overlay_selftest(args.selftest_overlay)
+
+    try:
+        save = bl2_ca.resolve_save(args.save)
+    except bl2_ca.SaveError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    if not os.path.exists(save):
+        print(f'save not found: {save} (the tracker keeps looking once it appears)',
+              file=sys.stderr)
+
+    live = Live(save, interval=args.interval)
+    watcher = threading.Thread(target=live.poll_forever, daemon=True)
+    watcher.start()
+
+    if args.serve:
+        host = '0.0.0.0' if args.lan else '127.0.0.1'
+        threading.Thread(target=run_server, args=(live, args.serve, host), daemon=True).start()
+
+    if not (args.overlay or args.hud or args.serve):
+        args.hud = True
+
+    try:
+        if args.overlay:
+            geometry, note, size = resolve_geometry(args, list_monitors())
+            if note:
+                print(note, file=sys.stderr)
+            font_size, rows = (args.font_size, args.rows)
+            if args.big:
+                auto_font, auto_rows = layout_for(size[1] if size else 1080)
+                font_size = font_size or auto_font
+                rows = rows or auto_rows
+            run_overlay(live, alpha=args.alpha, geometry=geometry,
+                        font_size=font_size or 10, rows=rows or 14,
+                        anchor='center' if args.big else 'nw',
+                        budget=176 if args.big else 96)
+        elif args.hud:
+            run_hud(live)
+        else:
+            while not live.stopped:            # server-only: stay alive
+                time.sleep(1)
+    except (ImportError, OverlayUnavailable) as exc:   # no tkinter, or no usable display
+        _log_error('overlay unavailable: %r' % (exc,))
+        print(f'overlay unavailable ({exc}) - falling back to the console view', file=sys.stderr)
+        run_hud(live)
+    except KeyboardInterrupt:
+        pass
+    except Exception:                          # noqa: BLE001 - log it, pythonw hides a console
+        _log_error('')
+        raise
+    live.stop_now()
+    return 0
+
+
+def _log_error(note: str) -> None:
+    import traceback
+    path = os.path.join(HERE, 'bl2_live_error.log')
+    try:
+        with open(path, 'a') as fh:
+            fh.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {note}\n{traceback.format_exc()}")
+    except OSError:
+        pass
+
+
+if __name__ == '__main__':
+    sys.exit(main())
