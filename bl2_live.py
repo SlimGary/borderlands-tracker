@@ -401,7 +401,6 @@ EASTER_EGG = r"""
    filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
  #cl4p svg.fig{width:120px}
  #cl4p.vid{height:240px;bottom:0} #cl4p.vid .fig{height:240px;filter:brightness(1.15) drop-shadow(0 10px 12px rgba(0,0,0,.5))}
- #cl4p.vid .bub{bottom:228px;left:50%}
  #cl4p.rtl .fig{transform:scaleX(-1)}
  #cl4p .bob{animation:cl4p-bob .22s ease-in-out infinite alternate;animation-play-state:paused}
  #cl4p.roll .bob{animation-play-state:running}
@@ -426,13 +425,16 @@ EASTER_EGG = r"""
  #cl4p .puff{opacity:0}
  #cl4p.roll .puff{animation:cl4p-puff .55s ease-out infinite}
  #cl4p.roll .puff:nth-child(2){animation-delay:.18s} #cl4p.roll .puff:nth-child(3){animation-delay:.36s}
- #cl4p .bub{position:absolute;bottom:172px;left:60px;transform:translateX(-50%) scale(.85);width:max-content;
-   max-width:min(340px,80vw);background:#fff;color:#111;font:600 .95rem/1.35 system-ui,sans-serif;
-   padding:10px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;
-   transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
- #cl4p .bub::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;
-   border-bottom:0;border-top-color:#fff}
- #cl4p.talk .bub,#cl4p.poke .bub{opacity:1;transform:translateX(-50%) scale(1)}
+ /* the speech bubble stays put while he moves: only its little tail follows him */
+ #cl4p-bub{position:fixed;left:0;bottom:176px;z-index:10000;width:max-content;max-width:min(340px,80vw);
+   background:#fff;color:#111;font:600 .95rem/1.35 system-ui,sans-serif;padding:10px 14px;border-radius:14px;
+   box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transform:scale(.92);transform-origin:var(--tail,50%) 100%;
+   transition:opacity .25s,transform .25s ease-out;pointer-events:none;display:none}
+ #cl4p.on ~ #cl4p-bub{display:block}
+ #cl4p-bub::after{content:"";position:absolute;left:var(--tail,50%);bottom:-8px;margin-left:-8px;
+   border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+ #cl4p.vid ~ #cl4p-bub{bottom:236px}
+ #cl4p.talk ~ #cl4p-bub,#cl4p.poke ~ #cl4p-bub{opacity:1;transform:none}
  #cl4p.hop .fig{animation:cl4p-hop .4s cubic-bezier(.3,1.5,.5,1)}
  #cl4p.rtl.hop .fig{animation-name:cl4p-hop-rtl}
  @keyframes cl4p-bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
@@ -447,12 +449,12 @@ EASTER_EGG = r"""
  @keyframes cl4p-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px) rotate(-6deg)}}
  @keyframes cl4p-hop-rtl{0%,100%{transform:scaleX(-1) translateY(0)}40%{transform:scaleX(-1) translateY(-26px) rotate(-6deg)}}
 </style>
-<div id="cl4p" aria-hidden="true"><div class="bub"></div>__FIGURE__</div>
+<div id="cl4p" aria-hidden="true">__FIGURE__</div><div id="cl4p-bub" aria-hidden="true"></div>
 <script>
 (function () {
   var LINES = __LINES__, PATH = __PATH__, PERIOD = 180;   // PERIOD = seconds of viewing between two visits
   var el = document.getElementById('cl4p'); if (!el) return;
-  var bub = el.querySelector('.bub'), fig = el.querySelector('.fig'), busy = false, seen = 0, timers = [];
+  var bub = document.getElementById('cl4p-bub'), fig = el.querySelector('.fig'), busy = false, seen = 0, timers = [];
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fill(t) {
     var w = document.getElementById('w'), pill = document.querySelector('a.gpill.on');
@@ -467,10 +469,24 @@ EASTER_EGG = r"""
   function state(s) { el.className = base() + (el.classList.contains('rtl') ? 'rtl ' : '') + s; }
   function move(x, ms, ease) { el.style.transition = 'transform ' + ms + 'ms ' + ease; el.style.transform = 'translateX(' + x + ')'; }
   var VID = fig.tagName === 'VIDEO', raf = 0;
-  function done() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+  function done() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); anchor = null;
                     if (VID) fig.pause();
                     el.className = ''; el.style.transition = 'none'; el.style.transform = ''; busy = false; }
   function base() { return 'on ' + (VID ? 'vid ' : ''); }
+  // The bubble is placed once when it opens (in the middle of the window when he crosses it like
+  // in the clip, above him otherwise) and then only its tail moves to keep pointing at him.
+  var anchor = null, tick = 0;
+  function placeBub() {
+    var open = el.classList.contains('talk') || el.classList.contains('poke');
+    if (!open) { anchor = null; return; }
+    var r = fig.getBoundingClientRect(), rx = r.left + r.width / 2, w = bub.offsetWidth;
+    if (anchor === null) anchor = (VID && PATH && !reduce && !el.classList.contains('poke')) ? innerWidth / 2 : rx;
+    var left = Math.round(Math.max(8, Math.min(innerWidth - w - 8, anchor - w / 2)));
+    bub.style.left = left + 'px';
+    bub.style.setProperty('--tail', Math.round(Math.max(18, Math.min(w - 18, rx - left))) + 'px');
+  }
+  function track() { placeBub(); tick = el.className ? requestAnimationFrame(track) : 0; }
+  function startTrack() { if (!tick) tick = requestAnimationFrame(track); }
   // A clip with its own path (assets/cl4p.json): the robot crosses the screen exactly as in the
   // clip, the clip's x position (0..1 of its width) mapped onto the window.
   function follow(rtl) {
@@ -478,6 +494,7 @@ EASTER_EGG = r"""
     fig.loop = false; fig.currentTime = 0;
     el.className = base() + (rtl ? 'rtl' : '');
     var p = fig.play(); if (p && p.catch) p.catch(done);
+    startTrack();
     function step() {
       var f = Math.min(fig.currentTime * PATH.fps, n - 1), i = Math.floor(f), t = f - i;
       var x = xs[i] + ((xs[Math.min(i + 1, n - 1)] - xs[i]) * t);
@@ -497,7 +514,7 @@ EASTER_EGG = r"""
     if (reduce) {                                    // no rolling: pop in at the corner, talk, leave
       if (VID) { fig.loop = true; fig.play(); }
       el.className = base() + 'talk'; el.style.transition = 'none'; el.style.transform = 'translateX(calc(100vw - 170px))';
-      later(done, 7000); return;
+      startTrack(); later(done, 7000); return;
     }
     if (VID && PATH) { follow(Math.random() < .3); return; }
     var rtl = Math.random() < .3, start = rtl ? 'calc(100vw + 40px)' : '-220px',
@@ -505,6 +522,7 @@ EASTER_EGG = r"""
     el.style.transition = 'none'; el.style.transform = 'translateX(' + start + ')';
     el.className = base() + (rtl ? 'rtl ' : '') + 'roll';
     if (VID) { fig.loop = true; fig.play(); }
+    startTrack();
     void el.offsetWidth;
     move(stop, 4200, 'cubic-bezier(.15,.6,.35,1)');  // rushes in, slows down...
     later(function () { state('brake'); }, 3700);   // ...leans back to brake...
@@ -513,7 +531,7 @@ EASTER_EGG = r"""
     later(done, 12800);
   }
   fig.addEventListener('click', function () {
-    bub.textContent = pick('poke'); el.classList.add('poke', 'hop');
+    bub.textContent = pick('poke'); el.classList.add('poke', 'hop'); startTrack();
     setTimeout(function () { el.classList.remove('hop'); }, 450);
     setTimeout(function () { el.classList.remove('poke'); }, 2200);
   });
