@@ -38,6 +38,7 @@ if LIB not in sys.path:
     sys.path.insert(0, LIB)
 
 from borderlands.bl2 import AppBL2  # noqa: E402
+from borderlands.bltps import AppTPS  # noqa: E402
 from borderlands.datautil.protobuf import apply_structure, read_protobuf  # noqa: E402
 
 import i18n  # noqa: E402
@@ -121,6 +122,42 @@ SAVE_GLOBS = [
     os.path.expanduser('~/borderlands2_saves/*.sav'),
 ]
 
+# The Pre-Sequel's "Challenger": level 1 of every challenge with one character (the
+# location-specific ones do not count). Some are hidden in the game's list at first.
+# Sources: fuzionbyte.com "Challenger trophy guide" (the rocket launcher and shotgun
+# chain), the fandom wiki's TPS challenge page (Captain Cutty), trueachievements.com
+# (Gunslinger, Magnum Maestro and B.A.M.F. start hidden; what reveals them is not
+# documented, so those only carry a note). Names as the save library spells them.
+TPS_UNLOCK = {
+    'Collateral Damage': ('challenge', 'Get a Rocket up Ya', 1),
+    'Hand of God': ('challenge', 'Get a Rocket up Ya', 1),
+    'Punker Buster': ('challenge', 'Get a Rocket up Ya', 1),
+    'Missile Magnet': ('challenge', 'Collateral Damage', 5),
+    'Over Achiever': ('challenge', 'Take It All!', 5),
+    'Captain Cutty': ('challenge', 'Martial Marhsal', 1),
+    'Gunslinger': ('note',),
+    'Magnum Maestro': ('note',),
+    'The One That Says B.A.M.F.': ('note',),
+}
+
+
+def _tps_glob(pattern: str) -> str:
+    return (pattern.replace('/compatdata/49520/', '/compatdata/261640/')
+            .replace('My Games/Borderlands 2/', 'My Games/BorderlandsPreSequel/')
+            .replace('aspyr-media/borderlands 2/', 'aspyr-media/borderlands the pre-sequel/')
+            .replace('~/bl2saves/', '~/tpssaves/').replace('~/borderlands2_saves/', '~/tps_saves/'))
+
+
+# Everything that differs between the two games with a "complete every challenge" achievement.
+GAMES = {
+    'bl2': {'app': AppBL2, 'unlock': UNLOCK, 'appid': 49520, 'folder': 'Borderlands 2',
+            'achievement': 'Challenge Accepted', 'globs': SAVE_GLOBS,
+            'counts': lambda ch: ch.category.bl2_is_in_challenge_accepted},
+    'tps': {'app': AppTPS, 'unlock': TPS_UNLOCK, 'appid': 261640, 'folder': 'BorderlandsPreSequel',
+            'achievement': 'Challenger', 'globs': [_tps_glob(p) for p in SAVE_GLOBS],
+            'counts': lambda ch: True},
+}
+
 
 # --------------------------------------------------------------------------
 # save reading
@@ -130,19 +167,21 @@ class SaveError(Exception):
     pass
 
 
-def _load_player(path: str) -> Dict[str, Any]:
+def _load_player(path: str, game: str = 'bl2') -> Dict[str, Any]:
     """Decode a .sav into the structured player dict."""
-    app = AppBL2(['-q', path])
+    app = GAMES[game]['app'](['-q', path])
     raw = app._read_input_file()
     if isinstance(raw, str):
         raise SaveError('expected binary save data')
     return app, apply_structure(read_protobuf(app.unwrap_player_data(raw)), app.save_structure)
 
 
-def analyze(path: str) -> Dict[str, Any]:
-    """Return {meta, required, missing, done, absent} for one save file."""
-    app, data = _load_player(path)
-    table = app.challenges  # id -> Challenge (all 144 non-level-specific)
+def analyze(path: str, game: str = 'bl2') -> Dict[str, Any]:
+    """Return {meta, required, missing, done, absent} for one save file of BL2 or TPS."""
+    info = GAMES[game]
+    app, data = _load_player(path, game)
+    table = app.challenges  # id -> Challenge (all non-level-specific ones)
+    french = FR_CHALLENGES if game == 'bl2' else {}
 
     stats = data.get('stats')
     if not isinstance(stats, dict) or not isinstance(stats.get('challenges'), list):
@@ -155,16 +194,16 @@ def analyze(path: str) -> Dict[str, Any]:
 
     required: List[Dict[str, Any]] = []
     for cid, ch in table.items():
-        if not ch.category.bl2_is_in_challenge_accepted:
-            continue  # DLC general challenge -- not part of the achievement
+        if not info['counts'](ch):
+            continue  # BL2: DLC general challenge -- not part of the achievement
         entry = seen.get(cid)
         item = {
             'id': cid,
             'name': ch.name,
             'category': ch.category.name,
             'objective': (ch.description or '').strip(),
-            'name_fr': (FR_CHALLENGES.get(ch.id_text) or (None, None))[0],
-            'objective_fr': (FR_CHALLENGES.get(ch.id_text) or (None, None))[1],
+            'name_fr': (french.get(ch.id_text) or (None, None))[0],
+            'objective_fr': (french.get(ch.id_text) or (None, None))[1],
             'target': ch.levels[0],
             'levels': list(ch.levels),
             'in_save': entry is not None,
@@ -195,13 +234,18 @@ def analyze(path: str) -> Dict[str, Any]:
     # evaluated against the blocker's live counter.
     by_name = {c['name']: c for c in required}
     for c in required:
-        cond = UNLOCK.get(c['name'])
+        cond = info['unlock'].get(c['name'])
         c['unlock'] = None
         c['unlock_text'] = None
         c['blocked'] = False
         c['blocker_note'] = None
         c['blocker_progress'] = None
+        c['hint'] = None
         if not cond:
+            continue
+        if cond[0] == 'note':
+            # hidden at first in the game, but nobody documented what reveals it
+            c['hint'] = i18n.t('hidden_unknown')
             continue
         if cond[0] == 'challenge':
             pre = by_name.get(cond[1])
@@ -252,6 +296,8 @@ def analyze(path: str) -> Dict[str, Any]:
 
     appearance = data.get('appearance') or {}
     meta = {
+        'game': game,
+        'achievement': info['achievement'],
         'file': os.path.abspath(path),
         'slot': data.get('save_game_id'),
         'character': _txt(appearance.get('name')),
@@ -319,14 +365,27 @@ def _windows_documents() -> Optional[str]:
     return None
 
 
-def find_saves() -> List[str]:
+def find_saves(game: str = 'bl2') -> List[str]:
     """All detected saves, most recently written first (that is the one being played)."""
     found: List[str] = []
     docs = _windows_documents()
     if docs:
-        found.extend(glob.glob(os.path.join(glob.escape(docs), 'My Games', 'Borderlands 2', 'WillowGame',
-                                            'SaveData', '*', '*.sav')))
-    for pattern in SAVE_GLOBS:
+        found.extend(glob.glob(os.path.join(glob.escape(docs), 'My Games', GAMES[game]['folder'],
+                                            'WillowGame', 'SaveData', '*', '*.sav')))
+    # Proton keeps the game's Windows prefix in the library the game is installed in, which
+    # can be on another drive; the prefix's folder is "My Documents" or "Documents", "My Games"
+    # or "My games" depending on the Proton version.
+    try:
+        import steam_achievements
+        libraries = steam_achievements.library_folders()
+    except Exception:  # noqa: BLE001 - discovery is best effort
+        libraries = []
+    for lib in libraries:
+        found.extend(glob.glob(os.path.join(
+            glob.escape(lib), 'steamapps', 'compatdata', str(GAMES[game]['appid']), 'pfx', 'drive_c',
+            'users', '*', '*Documents', 'My [Gg]ames', GAMES[game]['folder'], 'WillowGame', 'SaveData',
+            '*', '*.sav')))
+    for pattern in GAMES[game]['globs']:
         found.extend(glob.glob(os.path.expandvars(os.path.expanduser(pattern)), recursive=True))
     return sorted({os.path.normpath(p) for p in found}, key=_safe_mtime, reverse=True)
 
@@ -560,13 +619,13 @@ def delta_report(state: Dict[str, Any], previous: Optional[Dict[str, Any]]) -> L
     return lines
 
 
-def snapshot_path(save: str) -> str:
+def snapshot_path(save: str, game: str = 'bl2') -> str:
     stem = os.path.splitext(os.path.basename(save))[0]
-    return os.path.join(STATE_DIR, f'{stem}.json')
+    return os.path.join(STATE_DIR, f'{stem}.json' if game == 'bl2' else f'{game}-{stem}.json')
 
 
-def load_snapshot(save: str) -> Optional[Dict[str, Any]]:
-    path = snapshot_path(save)
+def load_snapshot(save: str, game: str = 'bl2') -> Optional[Dict[str, Any]]:
+    path = snapshot_path(save, game)
     if not os.path.exists(path):
         return None
     try:
@@ -578,7 +637,7 @@ def load_snapshot(save: str) -> Optional[Dict[str, Any]]:
 
 def save_snapshot(save: str, state: Dict[str, Any]) -> None:
     os.makedirs(STATE_DIR, exist_ok=True)
-    with open(snapshot_path(save), 'w', encoding='utf-8') as fh:
+    with open(snapshot_path(save, state.get('meta', {}).get('game', 'bl2')), 'w', encoding='utf-8') as fh:
         json.dump(state, fh, indent=1)
 
 

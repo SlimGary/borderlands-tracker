@@ -5,9 +5,18 @@ A live web dashboard for the Borderlands series, built for Linux and Proton:
 - **Steam achievements for every game** (BL1, BL1 Enhanced, BL2, The Pre-Sequel, BL3,
   Tiny Tina's Wonderlands, BL4): hidden ones included, sorted by rarity or by zone. The game
   buttons sit at the top of the page.
-- **Borderlands 2 only: the Challenge Accepted tracker** (complete all 114 base-game
+- **Borderlands 2: the Challenge Accepted tracker** (complete all 114 base-game
   non-level-specific challenges). It reads your save file and shows **only what is still
   missing**, live, while you play. It appears as the "Challenges" tab when BL2 is selected.
+- **The Pre-Sequel: the same for Challenger** (level 1 of all 135 challenges with one
+  character; location challenges do not count), in the web dashboard's "Challenges" tab when
+  the Pre-Sequel is selected. Its save is found on its own (`--tps-save PATH` to pin one).
+  Hidden challenges are modelled from the guides: the rocket launcher chain (Collateral Damage,
+  Hand of God and Punker Buster after Get a Rocket up Ya level 1, Missile Magnet after Collateral
+  Damage level 5), Over Achiever after Take It All! level 5, Captain Cutty after Martial Marshal
+  level 1. Gunslinger, Magnum Maestro and The One That Says B.A.M.F. also start hidden, but no
+  guide says what reveals them, so they only carry a note. Challenge names are in English.
+  BL2 and the Pre-Sequel are the only games of the series with such an achievement.
 
 Interface language is **French by default** (`--lang en` for English).
 
@@ -24,7 +33,8 @@ With Proton/Steam the save lives *inside the game's Windows prefix*:
 `~/.var/app/com.valvesoftware.Steam/data/Steam/...`; Snap uses
 `~/snap/steam/common/.local/share/Steam/...` — all are searched automatically.)
 
-The tracker already looks in every one of those places, plus a Windows partition
+The tracker already looks in every one of those places, in every Steam library (games
+installed on another drive included), plus a Windows partition
 mounted on this box, plus `~/bl2saves/**/*.sav`. So just run it:
 
 ```bash

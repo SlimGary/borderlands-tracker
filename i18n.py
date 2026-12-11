@@ -43,6 +43,10 @@ T: Dict[str, Dict[str, str]] = {
         'need_challenge': 'needs {name} [{category}] at level {level}: {need} on its counter, you are at {have}/{need}',
         'need_challenge_short': '{name} {have}/{need}',
         'need_area': 'needs a visit to {area}',
+        'hidden_unknown': "hidden at first in the game's list; guides don't say what reveals it",
+        'title_tps': 'Pre-Sequel - Challenger',
+        'no_save_tps': 'No Pre-Sequel save found on this PC yet. Play a character once (the save is '
+                       'written when you quit or reach a checkpoint) and it shows up here.',
         'unlocked_by': 'UNLOCKED by {name} ({have}/{need})',
         'left_title': 'LEFT - {n} to finish (closest to done first):',
         'left_short': '{value:>6}/{target:<6} {pct:>5.1f}%  {name:<{width}}  [{category}]{mark}',
@@ -153,6 +157,11 @@ T: Dict[str, Dict[str, str]] = {
            'need_challenge': 'nécessite {name} [{category}] niveau {level} : {need} au compteur, tu es à {have}/{need}',
            'need_challenge_short': '{name} {have}/{need}',
            'need_area': 'nécessite une visite à {area}',
+           'hidden_unknown': "caché au départ dans la liste du jeu ; les guides ne disent pas ce qui le fait apparaître",
+           'title_tps': 'Pre-Sequel - Défis (Challenger)',
+           'no_save_tps': "Aucune sauvegarde de The Pre-Sequel trouvée sur ce PC pour l'instant. Joue un "
+                          "personnage une fois (la sauvegarde est écrite quand tu quittes ou à un point de "
+                          "passage) et il apparaît ici.",
            'unlocked_by': 'DÉBLOQUÉ par {name} ({have}/{need})',
            'left_title': "RESTANTS - {n} à terminer (les plus proches de la fin d'abord) :", 'left_short': '{value:>6}/{target:<6} {pct:>5.1f}%  {name:<{width}}  [{category}]{mark}',
            'hidden_mark': '  [caché : {blocker}]',

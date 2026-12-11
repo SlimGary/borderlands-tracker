@@ -135,8 +135,9 @@ PAGE_HEAD = """<!doctype html>
  .wrap{{--g1:var(--info);--g2:#93c5fd;--gbg:#0d1f33}}
  .wrap[data-tab=steam] .tab[data-t=steam]{{box-shadow:inset 0 2px 0 var(--g1)}}
  .wrap[data-tab=challenges] .p-steam,.wrap[data-tab=steam] .p-challenges{{display:none}}
- .wrap:not([data-game=bl2]) .tabs,.wrap:not([data-game=bl2]) .p-challenges{{display:none}}
- .wrap:not([data-game=bl2]) .p-steam{{display:block}}
+ .wrap:not([data-game=bl2]):not([data-game=tps]) .tabs,
+ .wrap:not([data-game=bl2]):not([data-game=tps]) .p-challenges{{display:none}}
+ .wrap:not([data-game=bl2]):not([data-game=tps]) .p-steam{{display:block}}
  .p-steam .ring{{background:conic-gradient(var(--g1) calc(var(--p)*1%),var(--line) 0)}}
  .p-steam h1{{background-image:linear-gradient(90deg,var(--g2),var(--g1))}}
  .p-steam .big>i{{background:linear-gradient(90deg,var(--g1),var(--g2))}}
@@ -675,8 +676,10 @@ def _esc(text: str) -> str:
 class Live:
     """Polls the save file and holds the latest rendered state."""
 
-    def __init__(self, save: str, interval: float = 2.0) -> None:
+    def __init__(self, save: Optional[str], interval: float = 2.0, game: str = 'bl2') -> None:
         self.save = save
+        self.game = game                       # 'bl2' or 'tps': which challenge achievement
+        self.tps: Optional['Live'] = None      # the Pre-Sequel tracker, owned by the BL2 one
         self.interval = interval
         self.lock = threading.Lock()
         self.state: Optional[Dict[str, Any]] = None
@@ -689,17 +692,22 @@ class Live:
 
     # -- watcher ----------------------------------------------------------
     def poll_forever(self) -> None:
-        last_mtime = None
+        last_mtime, last_scan = None, 0.0
         while not self.stopped:
+            if self.save is None and time.time() - last_scan > 30:   # no save yet: look again now and then
+                last_scan = time.time()
+                found = bl2_ca.find_saves(self.game)
+                if found:
+                    self.save = found[0]
             try:
-                mtime = os.path.getmtime(self.save)
+                mtime = os.path.getmtime(self.save) if self.save else None
             except OSError:
                 mtime = None
             if mtime is not None and mtime != last_mtime:
                 last_mtime = mtime
                 try:
-                    state = bl2_ca.analyze(self.save)
-                    previous = bl2_ca.load_snapshot(self.save)
+                    state = bl2_ca.analyze(self.save, self.game)
+                    previous = bl2_ca.load_snapshot(self.save, self.game)
                     lines = bl2_ca.delta_report(state, previous)
                     with self.lock:
                         self.state = state
@@ -806,17 +814,23 @@ class Live:
         watcher = self.steam_watcher(game) if game else None
         found = game in {g['key'] for g in self.steam_games()}
         steam = watcher.get() if watcher and found else None
-        ch_count = (f'{len(state["done"])}/{state["required_count"]}' if state else '…')
+        tracker = self.tps if game == 'tps' and self.tps else self
+        if tracker is not self:
+            with tracker.lock:
+                state = tracker.state
+        ch_count = (f'{len(state["done"])}/{state["required_count"]}' if state
+                    else ('—' if tracker.save is None else '…'))
+        tab_game = 'tps' if game == 'tps' else 'bl2'
         st_count = f'{steam["unlocked"]}/{steam["total"]}' if steam else ('…' if found else '—')
-        # The game bar comes first; the Challenge Accepted tracker only exists for BL2, so its tab
-        # bar only shows there (CSS, keyed on the wrap's data-game) and other games go straight
-        # to their Steam achievements.
+        # The game bar comes first. Only BL2 (Challenge Accepted) and the Pre-Sequel (Challenger)
+        # have a "complete every challenge" achievement, so the tab bar only shows on those two
+        # (CSS, keyed on the wrap's data-game); other games go straight to their Steam achievements.
         return (self.games_bar(game) + '<nav class="tabs">'
-                f'<a class="tab" data-t="challenges" href="?tab=challenges&amp;game=bl2">{e(i18n.t("tab_challenges"))}'
+                f'<a class="tab" data-t="challenges" href="?tab=challenges&amp;game={tab_game}">{e(i18n.t("tab_challenges"))}'
                 f'<span class="count num">{ch_count}</span></a>'
-                f'<a class="tab" data-t="steam" href="?tab=steam&amp;game=bl2">{e(i18n.t("tab_steam"))}'
+                f'<a class="tab" data-t="steam" href="?tab=steam&amp;game={tab_game}">{e(i18n.t("tab_steam"))}'
                 f'<span class="count num">{st_count}</span></a></nav>'
-                f'<div class="p-challenges">{self.challenges_html()}</div>'
+                f'<div class="p-challenges">{tracker.challenges_html()}</div>'
                 f'<div class="p-steam">{self.steam_html(steam, state, game, watcher)}</div>')
 
     def games_bar(self, current: Optional[str]) -> str:
@@ -1006,8 +1020,14 @@ class Live:
         with self.lock:
             state, delta, error = self.state, list(self.delta_lines), self.error
             changed_at = self.changed_at
+        title = i18n.t('title_tps' if self.game == 'tps' else 'title')
+        appid = bl2_ca.GAMES[self.game]['appid']
         if state is None:
-            return (f'<header class="top"><div class="ttl"><h1>{_esc(i18n.t("title"))}</h1>'
+            if self.save is None and self.game == 'tps':
+                return (hero(appid, title, f'<div class="ttl"><h1>{_esc(title)}</h1></div>')
+                        + f'<section><div class="alert info">{_esc(i18n.t("no_save_" + self.game))}'
+                        '</div></section>')
+            return (f'<header class="top"><div class="ttl"><h1>{_esc(title)}</h1>'
                     f'<div class="who"><span class="stale">{_esc(error or i18n.t("waiting"))}</span>'
                     f'</div></div></header>')
         name_of, cat_of, e = bl2_ca._dn, bl2_ca._dcat, _esc
@@ -1063,9 +1083,9 @@ class Live:
             return (f'<div class="card lock"><div class="row"><span class="name">🔒 {e(name_of(c))}</span></div>'
                     f'{first}{second}<span class="cat">{e(cat_of(c))}</span></div>')
 
-        out = [f'<header class="top hero" style="background-image:url(/art/{steam_achievements.APPID}/hero)">'
-               f'<img class="logo" src="/art/{steam_achievements.APPID}/logo" alt="Borderlands 2">'
-               f'<div class="ttl"><h1>{e(i18n.t("title"))}</h1><div class="who">'
+        out = [f'<header class="top hero" style="background-image:url(/art/{appid}/hero)">'
+               f'<img class="logo" src="/art/{appid}/logo" alt="{e(title)}" onerror="this.style.display=\'none\'">'
+               f'<div class="ttl"><h1>{e(title)}</h1><div class="who">'
                f'<span class="chip"><strong>{e(meta["character"])}</strong>'
                f'{e(i18n.t("level_word"))} {e(str(meta["level"]))}</span>'
                f'<span class="chip" title="{e(str(meta["written"]))}">{e(i18n.t("ui_saved"))} '
@@ -1108,7 +1128,7 @@ class Live:
             out.append(f'<section><h2>{e(i18n.t("ui_todo"))}<span class="count num">{len(todo)}</span></h2>'
                        '<div class="grid">')
             for c in sorted(todo, key=lambda c: -ratio(c)):
-                out.append(card(c, 'near' if ratio(c) >= 75 else ''))
+                out.append(card(c, 'near' if ratio(c) >= 75 else '', c.get('hint') or ''))
             out.append('</div></section>')
 
         if hidden:
@@ -1553,6 +1573,44 @@ def selftest() -> int:
         assert 'gpill gmiss on' in page and i18n.t('st_missing_body')[:30] in page, 'missing game page'
         rendering._games = saved
         print('steam selftest OK - a game missing from the Steam cache is greyed out and explained')
+
+        # The Pre-Sequel's Challenger: no save yet, then a test save built from this BL2 one
+        # (its player data, with a Pre-Sequel challenge block written by the save library).
+        import tempfile
+        from borderlands.bltps import AppTPS
+        from borderlands.challenges import wrap_challenges
+        from borderlands.datautil.protobuf import read_protobuf, write_protobuf
+        rendering.tps = Live(None, 1, game='tps')
+        page = render_page(rendering, tab='challenges', game='tps')
+        assert i18n.t('no_save_tps')[:30] in page, 'Pre-Sequel without a save must say how to get one'
+        tps = AppTPS(['-q', save])
+        pb = read_protobuf(tps.unwrap_player_data(tps._read_input_file()))
+        by = {ch.name: cid for cid, ch in tps.challenges.items()}
+        values = {cid: ch.levels[0] for cid, ch in tps.challenges.items()}
+        values[by['Get a Rocket up Ya']] = 3        # rocket chain not started: its hidden ones wait
+        values[by['Collateral Damage']] = 7         # past its target, but still hidden in the game
+        blob = wrap_challenges(data={'unknown': 4, 'challenges': [
+            {'id': cid, 'first_one': 6, 'total_value': v, 'second_one': 1, 'previous_value': 0}
+            for cid, v in values.items()]}, endian=tps.config.endian)
+        pb[15] = [(pb[15][0][0], blob)]
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = os.path.join(tmp, 'Save0001.sav')
+            with open(fake, 'wb') as fh:
+                fh.write(tps.wrap_player_data(write_protobuf(pb)))
+            st = bl2_ca.analyze(fake, 'tps')
+            assert st['required_count'] == len(tps.challenges), 'every TPS challenge counts'
+            names = {c['name'] for c in st['missing']}
+            assert {'Get a Rocket up Ya', 'Collateral Damage', 'Hand of God', 'Punker Buster',
+                    'Missile Magnet'} <= names, names
+            assert any(c['name'] == 'Collateral Damage' and c['blocked'] for c in st['missing'])
+            assert bl2_ca.snapshot_path(fake, 'tps') != bl2_ca.snapshot_path(fake), 'own snapshot file'
+            rendering.tps.save, rendering.tps.state = fake, st
+            page = render_page(rendering, tab='challenges', game='tps')
+            assert i18n.t('title_tps') in page and '/art/261640/hero' in page, 'Pre-Sequel challenges panel'
+            assert f'{len(st["done"])}/{st["required_count"]}' in page, 'tab count'
+        rendering.tps = None
+        print(f'tps selftest OK - Challenger: {len(st["done"])}/{st["required_count"]} on a test save, '
+              'hidden rocket chain held back')
         print(f'serve selftest OK [{i18n.LANG}] - / and /state.json render from '
               f'{os.path.basename(save)} ({data["pct"]}%, {len(data["text"].splitlines())} lines)')
     else:
@@ -1570,6 +1628,8 @@ def main() -> int:
 
     ap = argparse.ArgumentParser(description='Live view of Borderlands 2 "Challenge Accepted"')
     ap.add_argument('--save', help='path to the .sav (default: auto-detect / same config as bl2_ca)')
+    ap.add_argument('--tps-save', help="path to a Pre-Sequel .sav for the dashboard's Challenger tab "
+                                       '(default: the most recently written one found)')
     ap.add_argument('--overlay', action='store_true', help='borderless HUD window')
     ap.add_argument('--monitor', type=int, metavar='N',
                     help='place the panel on monitor N (1 = primary) - for a spare screen')
@@ -1618,6 +1678,10 @@ def main() -> int:
     live = Live(save, interval=args.interval)
     watcher = threading.Thread(target=live.poll_forever, daemon=True)
     watcher.start()
+    if args.serve:   # the dashboard also tracks the Pre-Sequel's Challenger (found on its own)
+        tps_saves = [args.tps_save] if args.tps_save else bl2_ca.find_saves('tps')
+        live.tps = Live(tps_saves[0] if tps_saves else None, interval=args.interval, game='tps')
+        threading.Thread(target=live.tps.poll_forever, daemon=True).start()
 
     if args.serve:
         host = '0.0.0.0' if args.lan else '127.0.0.1'

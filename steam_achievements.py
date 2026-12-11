@@ -202,6 +202,26 @@ def steam_roots() -> List[str]:
     return roots
 
 
+def library_folders() -> List[str]:
+    """Every Steam library (the install dir plus the ones added on other drives)."""
+    import re
+    seen, out = set(), []
+    for root in steam_roots():
+        out_paths = [root]
+        try:
+            with open(os.path.join(root, 'steamapps', 'libraryfolders.vdf'), encoding='utf-8',
+                      errors='replace') as fh:
+                out_paths += [m.replace('\\\\', '\\') for m in re.findall(r'"path"\s+"([^"]+)"', fh.read())]
+        except OSError:
+            pass
+        for path in out_paths:
+            real = os.path.realpath(path)
+            if real not in seen and os.path.isdir(os.path.join(path, 'steamapps')):
+                seen.add(real)
+                out.append(path)
+    return out
+
+
 def art_path(appid: int, kind: str) -> Optional[str]:
     """Newest cached library image of a known game ('logo', 'hero', 'header'), or None."""
     name = ART_FILES.get(kind)
