@@ -1,8 +1,13 @@
-# BL2 — Challenge Accepted tracker (Linux / Proton)
+# Borderlands tracker (Linux / Proton)
 
-A live tracker for the Borderlands 2 achievement **Challenge Accepted**
-(complete all 114 base-game non-level-specific challenges).
-It reads your save file and shows **only what is still missing**, live, while you play.
+A live web dashboard for the Borderlands series, built for Linux and Proton:
+
+- **Steam achievements for every game** (BL1, BL1 Enhanced, BL2, The Pre-Sequel, BL3,
+  Tiny Tina's Wonderlands, BL4): hidden ones included, sorted by rarity or by zone. The game
+  buttons sit at the top of the page.
+- **Borderlands 2 only: the Challenge Accepted tracker** (complete all 114 base-game
+  non-level-specific challenges). It reads your save file and shows **only what is still
+  missing**, live, while you play. It appears as the "Challenges" tab when BL2 is selected.
 
 Interface language is **French by default** (`--lang en` for English).
 
@@ -59,11 +64,12 @@ The overlay/HUD needs a graphical session (`DISPLAY` or `WAYLAND_DISPLAY`).
 Over SSH with no display, use `serve.sh` (open the URL in a browser on your phone)
 or `hud.sh`.
 
-### Steam achievements tab
+### Steam achievements
 
-The web dashboard (`./serve.sh`, `./screen.sh`) has two tabs: **Challenges** and
-**Steam achievements**. The Steam tab covers every Borderlands game found in your Steam cache,
-with one button per game: Borderlands GOTY Enhanced and the original GOTY, Borderlands 2,
+The web dashboard (`./serve.sh`, `./screen.sh`) starts with one button per game. Pick a game to
+see its Steam achievements; with Borderlands 2 selected, two tabs appear: **Challenges**
+(Challenge Accepted) and **Steam achievements**. Every Borderlands game found in your Steam
+cache is covered: Borderlands GOTY Enhanced and the original GOTY, Borderlands 2,
 The Pre-Sequel, Borderlands 3, Tiny Tina's Wonderlands and Borderlands 4 (DLC achievements
 included). Direct link: `http://127.0.0.1:8788/?tab=steam&game=bl3&sort=zone`
 (`game` = `bl1e`, `bl1`, `bl2`, `tps`, `bl3`, `ttw`, `bl4`).

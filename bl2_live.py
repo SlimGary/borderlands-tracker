@@ -135,6 +135,8 @@ PAGE_HEAD = """<!doctype html>
  .wrap{{--g1:var(--info);--g2:#93c5fd;--gbg:#0d1f33}}
  .wrap[data-tab=steam] .tab[data-t=steam]{{box-shadow:inset 0 2px 0 var(--g1)}}
  .wrap[data-tab=challenges] .p-steam,.wrap[data-tab=steam] .p-challenges{{display:none}}
+ .wrap:not([data-game=bl2]) .tabs,.wrap:not([data-game=bl2]) .p-challenges{{display:none}}
+ .wrap:not([data-game=bl2]) .p-steam{{display:block}}
  .p-steam .ring{{background:conic-gradient(var(--g1) calc(var(--p)*1%),var(--line) 0)}}
  .p-steam h1{{background-image:linear-gradient(90deg,var(--g2),var(--g1))}}
  .p-steam .big>i{{background:linear-gradient(90deg,var(--g1),var(--g2))}}
@@ -458,7 +460,7 @@ EASTER_EGG = r"""
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fill(t) {
     var w = document.getElementById('w'), pill = document.querySelector('a.gpill.on');
-    var steam = w && w.dataset.tab === 'steam' && pill;
+    var steam = w && (w.dataset.tab === 'steam' || w.dataset.game !== 'bl2') && pill;
     var cnt = steam ? pill.querySelector('.num') : document.querySelector('a.tab[data-t=challenges] .count');
     var left = '?', m = cnt && cnt.textContent.match(/(\d+)\s*\/\s*(\d+)/);
     if (m) left = (+m[2]) - (+m[1]);
@@ -510,7 +512,7 @@ EASTER_EGG = r"""
   function pass() {
     if (busy) return; busy = true;
     var w = document.getElementById('w');
-    bub.textContent = pick(Math.random() < .5 ? 'any' : (w && w.dataset.tab === 'steam' ? 'steam' : 'challenges'));
+    bub.textContent = pick(Math.random() < .5 ? 'any' : (w && (w.dataset.tab === 'steam' || w.dataset.game !== 'bl2') ? 'steam' : 'challenges'));
     if (reduce) {                                    // no rolling: pop in at the corner, talk, leave
       if (VID) { fig.loop = true; fig.play(); }
       el.className = base() + 'talk'; el.style.transition = 'none'; el.style.transform = 'translateX(calc(100vw - 170px))';
@@ -641,7 +643,7 @@ def theme_css() -> str:
     for key, t in steam_achievements.THEMES.items():
         rules.append(f' .wrap[data-game={key}]{{--g1:{t["c1"]};--g2:{t["c2"]};--gbg:{t["bg"]}}}'
                      f' .gpill[data-g={key}]{{--dot:{t["c1"]}}}'
-                     f' body:has(.wrap[data-tab=steam][data-game={key}]){{background:'
+                     f' body:has(.wrap[data-game={key}]){{background:'
                      f'radial-gradient(1200px 600px at 10% -10%,{t["bg"]} 0%,transparent 60%),'
                      f'radial-gradient(900px 500px at 110% 0%,color-mix(in srgb,{t["c1"]} 18%,#0b0d10) 0%,'
                      f'transparent 55%),var(--bg)}}')
@@ -806,13 +808,16 @@ class Live:
         steam = watcher.get() if watcher and found else None
         ch_count = (f'{len(state["done"])}/{state["required_count"]}' if state else '…')
         st_count = f'{steam["unlocked"]}/{steam["total"]}' if steam else ('…' if found else '—')
-        return ('<nav class="tabs">'
-                f'<a class="tab" data-t="challenges" href="?tab=challenges">{e(i18n.t("tab_challenges"))}'
+        # The game bar comes first; the Challenge Accepted tracker only exists for BL2, so its tab
+        # bar only shows there (CSS, keyed on the wrap's data-game) and other games go straight
+        # to their Steam achievements.
+        return (self.games_bar(game) + '<nav class="tabs">'
+                f'<a class="tab" data-t="challenges" href="?tab=challenges&amp;game=bl2">{e(i18n.t("tab_challenges"))}'
                 f'<span class="count num">{ch_count}</span></a>'
-                f'<a class="tab" data-t="steam" href="?tab=steam">{e(i18n.t("tab_steam"))}'
+                f'<a class="tab" data-t="steam" href="?tab=steam&amp;game=bl2">{e(i18n.t("tab_steam"))}'
                 f'<span class="count num">{st_count}</span></a></nav>'
                 f'<div class="p-challenges">{self.challenges_html()}</div>'
-                f'<div class="p-steam">{self.games_bar(game)}{self.steam_html(steam, state, game, watcher)}</div>')
+                f'<div class="p-steam">{self.steam_html(steam, state, game, watcher)}</div>')
 
     def games_bar(self, current: Optional[str]) -> str:
         """One pill per Borderlands game: its unlocked/total count, or greyed out when this PC's
