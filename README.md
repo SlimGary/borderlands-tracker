@@ -45,6 +45,8 @@ plus a live tracker for the two big "finish every challenge" grinds:
 
 - **BL2 – Challenge Accepted**: all 114 challenges, read straight from your save
 - **The Pre-Sequel – Challenger**: all 135 challenges, same view
+- **BL2 – World Traveler** and the regional explorers: which maps still hide an undiscovered
+  named location, and the places to look for on each
 - Shows **only what is left**, closest to done first, updated as soon as the game saves
 - Knows the **hidden challenges** and tells you which other challenge to push to reveal them
 - Warns you about **wrapped counters** that can block the achievement
@@ -142,6 +144,7 @@ command-line option and every file.
 
 GPL-3.0, see [LICENSE](LICENSE).
 
+- Named locations per map from the [segmentnext.com guide](https://segmentnext.com/borderlands-2/named-locations).
 - Save-file reading adapted from [apocalyptech/borderlands2](https://github.com/apocalyptech/borderlands2) (GPL-3.0).
 - Borderlands, Claptrap and the game art and clip used here belong to Gearbox Software and 2K.
   This is an unofficial fan project, not affiliated with or endorsed by them.

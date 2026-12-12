@@ -104,7 +104,16 @@ T: Dict[str, Dict[str, str]] = {
         'ui_after': 'still to finish once unlocked',
         'ui_saved': 'saved', 'ui_ago': '{n} ago', 'ui_just_now': 'just now',
         'ui_unit_d': 'd', 'ui_unit_h': 'h', 'ui_unit_min': 'min',
-        'tab_challenges': 'Challenges', 'tab_steam': 'Steam achievements',
+        'tab_challenges': 'Challenges', 'tab_steam': 'Steam achievements', 'tab_places': 'Locations',
+        'pl_title': 'BL2 - Named locations',
+        'pl_maps_left': 'Maps to finish for {name}',
+        'pl_note': "The save only records whole maps: a map counts once every named location on it has "
+                   "popped up on screen. On each map below, at least one of the listed places is still "
+                   "undiscovered - open the map in game and look for the areas still under fog.",
+        'pl_nolist': 'No list in the guides for this map: walk all of it.',
+        'pl_achievements': 'Explorer achievements', 'pl_maps_done': 'maps done',
+        'pl_steam_done': 'unlocked on Steam', 'pl_all_done': 'Every named location is discovered.',
+        'pl_missing': 'missing:',
         'st_title': 'Steam achievements', 'st_unlocked': 'unlocked', 'st_left': 'left',
         'st_hidden_left': 'hidden left', 'st_todo': 'To unlock - most common first',
         'st_hidden': 'Hidden achievements', 'st_hidden_hint': 'hover or tap a card to reveal it',
@@ -218,7 +227,17 @@ T: Dict[str, Dict[str, str]] = {
            'ui_after': 'reste à finir une fois débloqué',
            'ui_saved': 'sauvegarde', 'ui_ago': 'il y a {n}', 'ui_just_now': "à l'instant",
            'ui_unit_d': 'j', 'ui_unit_h': 'h', 'ui_unit_min': 'min',
-           'tab_challenges': 'Défis', 'tab_steam': 'Succès Steam',
+           'tab_challenges': 'Défis', 'tab_steam': 'Succès Steam', 'tab_places': 'Lieux',
+           'pl_title': 'BL2 - Lieux nommés',
+           'pl_maps_left': 'Cartes à finir pour {name}',
+           'pl_note': "La sauvegarde n'enregistre que des cartes entières : une carte compte une fois que "
+                      "tous ses lieux nommés se sont affichés à l'écran. Sur chaque carte ci-dessous, au moins "
+                      "un des lieux listés n'est pas encore découvert : ouvre la carte en jeu et cherche les "
+                      "zones encore dans le brouillard.",
+           'pl_nolist': 'Pas de liste dans les guides pour cette carte : parcours-la en entier.',
+           'pl_achievements': "Succès d'exploration", 'pl_maps_done': 'cartes finies',
+           'pl_steam_done': 'débloqué sur Steam', 'pl_all_done': 'Tous les lieux nommés sont découverts.',
+           'pl_missing': 'manque :',
            'st_title': 'Succès Steam', 'st_unlocked': 'débloqués', 'st_left': 'restants',
            'st_hidden_left': 'cachés restants', 'st_todo': "À débloquer - les plus courants d'abord",
            'st_hidden': 'Succès cachés', 'st_hidden_hint': 'survole ou touche une carte pour la révéler',

@@ -36,6 +36,7 @@ if HERE not in sys.path:
 import bl2_ca  # noqa: E402  (same folder, reuses analyze/delta/snapshot)
 import i18n  # noqa: E402
 import steam_achievements  # noqa: E402
+import bl2_places  # noqa: E402
 
 PAGE_HEAD = """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -129,12 +130,25 @@ PAGE_HEAD = """<!doctype html>
  .tab:hover{{color:var(--fg)}}
  .tab .count{{background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:999px;
    padding:0 8px;font-size:.78rem;font-weight:500}}
- .wrap[data-tab=challenges] .tab[data-t=challenges],.wrap[data-tab=steam] .tab[data-t=steam]{{
+ .wrap[data-tab=challenges] .tab[data-t=challenges],.wrap[data-tab=steam] .tab[data-t=steam],
+ .wrap[data-tab=places] .tab[data-t=places]{{
    color:var(--fg);background:var(--panel);border-color:var(--line);border-bottom-color:var(--panel)}}
  .wrap[data-tab=challenges] .tab[data-t=challenges]{{box-shadow:inset 0 2px 0 var(--accent)}}
  .wrap{{--g1:var(--info);--g2:#93c5fd;--gbg:#0d1f33}}
  .wrap[data-tab=steam] .tab[data-t=steam]{{box-shadow:inset 0 2px 0 var(--g1)}}
  .wrap[data-tab=challenges] .p-steam,.wrap[data-tab=steam] .p-challenges{{display:none}}
+ .p-places,.wrap[data-tab=places] .p-steam,.wrap[data-tab=places] .p-challenges{{display:none}}
+ .wrap[data-game=bl2][data-tab=places] .p-places,.wrap[data-game=tps][data-tab=places] .p-challenges{{display:block}}
+ .wrap[data-tab=places] .tab[data-t=places]{{box-shadow:inset 0 2px 0 var(--accent)}}
+ .wrap:not([data-game=bl2]) .tab[data-t=places]{{display:none}}
+ .wrap[data-game=tps][data-tab=places] .tab[data-t=challenges]{{color:var(--fg)}}
+ .p-places .tags{{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}}
+ .p-places .place{{font-size:.8rem;padding:3px 9px;border-radius:999px;background:var(--panel2);
+   border:1px solid var(--line);color:var(--fg)}}
+ .p-places .mapchip{{font-size:.78rem;padding:2px 8px;border-radius:999px;border:1px dashed var(--line);
+   color:var(--dim)}}
+ .p-places .steamok{{color:var(--ok);font-size:.78rem;font-weight:600}}
+ .p-places .note{{color:var(--dim);font-size:.88rem;margin:0 0 14px;line-height:1.45}}
  .wrap:not([data-game=bl2]):not([data-game=tps]) .tabs,
  .wrap:not([data-game=bl2]):not([data-game=tps]) .p-challenges{{display:none}}
  .wrap:not([data-game=bl2]):not([data-game=tps]) .p-steam{{display:block}}
@@ -338,7 +352,7 @@ PAGE_HEAD = """<!doctype html>
 """
 
 
-TABS = ('challenges', 'steam')
+TABS = ('challenges', 'steam', 'places')
 SORTS = ('rarity', 'zone')
 
 
@@ -829,9 +843,83 @@ class Live:
                 f'<a class="tab" data-t="challenges" href="?tab=challenges&amp;game={tab_game}">{e(i18n.t("tab_challenges"))}'
                 f'<span class="count num">{ch_count}</span></a>'
                 f'<a class="tab" data-t="steam" href="?tab=steam&amp;game={tab_game}">{e(i18n.t("tab_steam"))}'
-                f'<span class="count num">{st_count}</span></a></nav>'
+                f'<span class="count num">{st_count}</span></a>'
+                f'<a class="tab" data-t="places" href="?tab=places&amp;game=bl2">{e(i18n.t("tab_places"))}'
+                f'<span class="count num">{self.places_count()}</span></a></nav>'
                 f'<div class="p-challenges">{tracker.challenges_html()}</div>'
-                f'<div class="p-steam">{self.steam_html(steam, state, game, watcher)}</div>')
+                f'<div class="p-steam">{self.steam_html(steam, state, game, watcher)}</div>'
+                f'<div class="p-places">{self.places_html()}</div>')
+
+    # -- BL2 named locations (World Traveler and the regional explorers) ----------
+    def _places(self) -> Optional[List[Dict[str, Any]]]:
+        with self.lock:
+            state = self.state
+        if state is None or 'explored' not in state:
+            return None
+        return bl2_places.progress(state['explored'])
+
+    def places_count(self) -> str:
+        prog = self._places()
+        if not prog:
+            return '…'
+        world = prog[0]
+        return f'{world["done"]}/{world["total"]}'
+
+    def places_html(self) -> str:
+        e = _esc
+        prog = self._places()
+        title = i18n.t('pl_title')
+        if prog is None:
+            return (f'<header class="top"><div class="ttl"><h1>{e(title)}</h1><div class="who">'
+                    f'<span class="stale">{e(self.error or i18n.t("waiting"))}</span></div></div></header>')
+        steam = self.steam_watcher('bl2').get() if 'bl2' in {g['key'] for g in self.steam_games()} else None
+        by_api = {i['api']: i for i in (steam or {}).get('items', [])}
+        world = prog[0]
+        pct = 100.0 * world['done'] / world['total'] if world['total'] else 0.0
+
+        def label(a: Dict[str, Any]) -> str:
+            item = by_api.get(a['api'] or '')
+            return item['name'] if item else a['name']
+
+        out = [hero(steam_achievements.APPID, title,
+                    f'<div class="ttl"><h1>{e(title)}</h1><div class="who"><span class="chip">'
+                    f'<strong>{e(label(world))}</strong>{world["done"]}/{world["total"]} '
+                    f'{e(i18n.t("pl_maps_done"))}</span></div></div>'
+                    f'<div class="ring" style="--p:{pct:.1f}"><b class="num">{pct:.0f}%</b></div>'),
+               f'<section><h2>{e(i18n.t("pl_achievements"))}<span class="count num">{len(prog)}</span></h2>'
+               '<div class="grid">']
+        for a in prog:
+            item = by_api.get(a['api'] or '')
+            p = 100.0 * a['done'] / a['total'] if a['total'] else 0.0
+            missing = [m['name'] for m in a['maps'] if not m['done']]
+            out.append(f'<div class="card{" near" if not missing else ""}"><div class="row">'
+                       f'<span class="name">{e(label(a))}</span><span class="val num"><strong>{a["done"]}'
+                       f'</strong> / {a["total"]}</span></div><div class="bar"><i style="width:{p:.1f}%"></i></div>'
+                       + (f'<div class="obj">{e(item["desc"])}</div>' if item and item.get('desc') else '')
+                       + (f'<div class="tags"><span class="steamok">✓ {e(i18n.t("pl_steam_done"))}</span></div>'
+                          if item and item.get('unlocked') else '')
+                       + (f'<div class="tags"><span class="mapchip">{e(i18n.t("pl_missing"))}</span>'
+                          + ''.join(f'<span class="mapchip">{e(n)}</span>' for n in missing) + '</div>'
+                          if missing else '')
+                       + '</div>')
+        out.append('</div></section>')
+        left = [m for m in world['maps'] if not m['done']]
+        if not left:
+            out.append(f'<section><div class="alert ok">{e(i18n.t("pl_all_done"))}</div></section>')
+            return ''.join(out)
+        region = {m['code']: a for a in prog[1:] for m in a['maps']}
+        out.append(f'<section><h2>{e(i18n.t("pl_maps_left", name=label(world)))}'
+                   f'<span class="count num">{len(left)}</span></h2>'
+                   f'<p class="note">{e(i18n.t("pl_note"))}</p><div class="grid">')
+        for m in left:
+            reg = region.get(m['code'])
+            places = (''.join(f'<span class="place">{e(p)}</span>' for p in m['places'])
+                      if m['places'] else f'<span class="mapchip">{e(i18n.t("pl_nolist"))}</span>')
+            out.append(f'<div class="card"><div class="row"><span class="name">📍 {e(m["name"])}</span></div>'
+                       f'<div class="tags">{places}</div>'
+                       + (f'<span class="cat">{e(label(reg))}</span>' if reg else '') + '</div>')
+        out.append('</div></section>')
+        return ''.join(out)
 
     def games_bar(self, current: Optional[str]) -> str:
         """One pill per Borderlands game: its unlocked/total count, or greyed out when this PC's
@@ -1573,6 +1661,18 @@ def selftest() -> int:
         assert 'gpill gmiss on' in page and i18n.t('st_missing_body')[:30] in page, 'missing game page'
         rendering._games = saved
         print('steam selftest OK - a game missing from the Steam cache is greyed out and explained')
+
+        # BL2 named locations: the save's explored maps against every explorer achievement
+        page = render_page(rendering, tab='places', game='bl2')
+        prog = bl2_places.progress(rendering.state['explored'])
+        assert 'data-tab="places"' in page and i18n.t('pl_title') in page, 'locations tab'
+        assert f'{prog[0]["done"]}/{prog[0]["total"]}' in page, 'World Traveler count'
+        unknown = {m['code'] for a in prog for m in a['maps'] if not m['places']} - \
+            {'Boss_Cliffs_P', 'Boss_Volcano_P', 'CreatureSlaughter_P', 'HypInterlude_P', 'RobotSlaughter_P',
+             'Sanctuary_Hole_P', 'SouthpawFactory_P', 'ThresherRaid_P', 'VOGChamber_P'}
+        unknown -= {m['code'] for a in prog[1:] if a['name'] in ('Gadabout', 'Been There') for m in a['maps']}
+        assert not unknown, f'base-game maps without a named-location list: {unknown}'
+        print(f'places selftest OK - World Traveler {prog[0]["done"]}/{prog[0]["total"]} maps')
 
         # The Pre-Sequel's Challenger: no save yet, then a test save built from this BL2 one
         # (its player data, with a Pre-Sequel challenge block written by the save library).
