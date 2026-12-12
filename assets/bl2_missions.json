@@ -1,0 +1,674 @@
+{
+ "completionist": {
+  "m_orchid_buryingthepast": {
+   "en": "Burying the Past",
+   "fr": "Du passé faisons table rase"
+  },
+  "m_orchid_catchridetetanus": {
+   "en": "Catch-A-Ride, and Also Tetanus",
+   "fr": "Auto-loc et tétanos"
+  },
+  "m_orchid_declarationagainstindependents": {
+   "en": "Declaration Against Independents",
+   "fr": "Déclaration contre l'indépendance"
+  },
+  "m_orchid_deserters": {
+   "en": "Deserters",
+   "fr": "Désuets déserteurs du désert"
+  },
+  "m_orchid_dontcopythatfloppy": {
+   "en": "Don't Copy That Floppy",
+   "fr": "Piii-rates !"
+  },
+  "m_orchid_endgame": {
+   "en": "Treasure of the Sands",
+   "fr": "Trésor des sables"
+  },
+  "m_orchid_firewater": {
+   "en": "Fire Water",
+   "fr": "Eau-de-vie"
+  },
+  "m_orchid_freedomofspeech": {
+   "en": "Freedom of Speech",
+   "fr": "Liberté d'expression"
+  },
+  "m_orchid_grendel": {
+   "en": "Grendel",
+   "fr": "Grendel"
+  },
+  "m_orchid_jockolegup": {
+   "en": "Giving Jocko a Leg Up",
+   "fr": "Bibi, flibustier en herbe"
+  },
+  "m_orchid_knowitwhenseeit": {
+   "en": "I Know It When I See It",
+   "fr": "C'est gros comme une maison"
+  },
+  "m_orchid_mansbestfriend": {
+   "en": "Man's Best Friend",
+   "fr": "Le meilleur ami de l'homme"
+  },
+  "m_orchid_messageinabottle1": {
+   "en": "Message in a Bottle (1)",
+   "fr": "Message dans une bouteille (1)"
+  },
+  "m_orchid_messageinabottle2": {
+   "en": "Message in a Bottle (2)",
+   "fr": "Message dans une bouteille (2)"
+  },
+  "m_orchid_messageinabottle3": {
+   "en": "Message in a Bottle (3)",
+   "fr": "Message dans une bouteille (3)"
+  },
+  "m_orchid_messageinabottle4": {
+   "en": "Message in a Bottle (4)",
+   "fr": "Message dans une bouteille (4)"
+  },
+  "m_orchid_messageinabottle5": {
+   "en": "Message in a Bottle (5)",
+   "fr": "Message dans une bouteille (5)"
+  },
+  "m_orchid_messageinabottle6": {
+   "en": "Message in a Bottle (6)",
+   "fr": "Message dans une bouteille (6)"
+  },
+  "m_orchid_race": {
+   "en": "Faster Than the Speed of Love",
+   "fr": "Plus vite que l'amour"
+  },
+  "m_orchid_scurvydogs": {
+   "en": "Scurvy Dogs",
+   "fr": "Scorbut et choléra"
+  },
+  "m_orchid_smellslikevictory": {
+   "en": "Smells Like Victory",
+   "fr": "Le parfum de la victoire"
+  },
+  "m_orchid_wingman": {
+   "en": "Wingman",
+   "fr": "Copilote"
+  }
+ },
+ "did_it_all": {
+  "m_arealboy_armleg": {
+   "en": "A Real Boy: Face Time",
+   "fr": "Un vrai garçon : L'épreuve du temps"
+  },
+  "m_arealboy_clothes": {
+   "en": "A Real Boy: Clothes Make the Man",
+   "fr": "Un vrai garçon : l'habit fait l'humain"
+  },
+  "m_arealboy_human": {
+   "en": "A Real Boy: Human",
+   "fr": "Un vrai garçon : enfin humain"
+  },
+  "m_armsdealer": {
+   "en": "Arms Dealing",
+   "fr": "Trafic de membres"
+  },
+  "m_assasinatetheassassins": {
+   "en": "Assassinate the Assassins",
+   "fr": "Assassiner les assassins"
+  },
+  "m_badhairday": {
+   "en": "Bad Hair Day",
+   "fr": "Le bruit et la fourrure"
+  },
+  "m_banditslaughter1": {
+   "en": "Bandit Slaughter: Round 1",
+   "fr": "Massacre de bandits : Round 1"
+  },
+  "m_banditslaughter2": {
+   "en": "Bandit Slaughter: Round 2",
+   "fr": "Massacre de bandits : Round 2"
+  },
+  "m_banditslaughter3": {
+   "en": "Bandit Slaughter: Round 3",
+   "fr": "Massacre de bandits : Round 3"
+  },
+  "m_banditslaughter4": {
+   "en": "Bandit Slaughter: Round 4",
+   "fr": "Massacre de bandits : Round 4"
+  },
+  "m_banditslaughter5": {
+   "en": "Bandit Slaughter: Round 5",
+   "fr": "Massacre de bandits : Round 5"
+  },
+  "m_bane": {
+   "en": "The Bane",
+   "fr": "La Calamité"
+  },
+  "m_bearerbadnews": {
+   "en": "Bearer of Bad News",
+   "fr": "Sale boulot"
+  },
+  "m_bffs": {
+   "en": "BFFs",
+   "fr": "Voleurs et menteurs"
+  },
+  "m_blowthebridge": {
+   "en": "3:10 to Kaboom",
+   "fr": "3h10 pour Boum-Boum"
+  },
+  "m_capturetheflags": {
+   "en": "Capture the Flags",
+   "fr": "Capture de drapeaux"
+  },
+  "m_chosenone": {
+   "en": "The Chosen One",
+   "fr": "L'Élu"
+  },
+  "m_claptrapbirthdaybash": {
+   "en": "Claptrap's Birthday Bash!",
+   "fr": "Fête d'anniversaire de Claptrap !"
+  },
+  "m_claptrapstash": {
+   "en": "Claptrap's Secret Stash",
+   "fr": "La cache secrète de Claptrap"
+  },
+  "m_coldshoulder": {
+   "en": "The Cold Shoulder",
+   "fr": "Un accueil glacial"
+  },
+  "m_cordiallyinvited": {
+   "en": "You Are Cordially Invited: Party Prep",
+   "fr": "Invtation : préparatifs"
+  },
+  "m_cordiallyinvited02": {
+   "en": "You Are Cordially Invited: RSVP",
+   "fr": "Invitation : RSVP"
+  },
+  "m_cordiallyinvited03": {
+   "en": "You Are Cordially Invited: Tea Party",
+   "fr": "Invitation : thé dansant"
+  },
+  "m_creatureslaughter_1": {
+   "en": "Creature Slaughter: Round 1",
+   "fr": "Massacre de créatures : Round 1"
+  },
+  "m_creatureslaughter_2": {
+   "en": "Creature Slaughter: Round 2",
+   "fr": "Massacre de créatures : Round 2"
+  },
+  "m_creatureslaughter_3": {
+   "en": "Creature Slaughter: Round 3",
+   "fr": "Massacre de créatures : Round 3"
+  },
+  "m_creatureslaughter_4": {
+   "en": "Creature Slaughter: Round 4",
+   "fr": "Massacre de créatures : Round 4"
+  },
+  "m_creatureslaughter_5": {
+   "en": "Creature Slaughter: Round 5",
+   "fr": "Massacre de créatures : Round 5"
+  },
+  "m_customerservice": {
+   "en": "Customer Service",
+   "fr": "Service clientèle"
+  },
+  "m_defendslabtower": {
+   "en": "Defend Slab Tower",
+   "fr": "La tour des Mastocs"
+  },
+  "m_demonhunter": {
+   "en": "Demon Hunter",
+   "fr": "Chasseur de démons"
+  },
+  "m_doctorsorders": {
+   "en": "Doctor's Orders",
+   "fr": "La prescription du docteur"
+  },
+  "m_duelingbanjos": {
+   "en": "Clan War: Zafords vs. Hodunks",
+   "fr": "Guerre de clans : Zaford et Hodunk"
+  },
+  "m_eternalflame": {
+   "en": "Cult Following: Eternal Flame",
+   "fr": "Le culte : flamme éternelle"
+  },
+  "m_falseidols": {
+   "en": "Cult Following: False Idols",
+   "fr": "Le culte : fausses idoles"
+  },
+  "m_famfeuddeaddrop": {
+   "en": "Clan War: Reach the Dead Drop",
+   "fr": "Guerre de clans : la boîte aux lettres"
+  },
+  "m_floodinghyperioncity": {
+   "en": "Hell Hath No Fury",
+   "fr": "Vengeance"
+  },
+  "m_freewilly": {
+   "en": "Animal Rights",
+   "fr": "Droits des animaux"
+  },
+  "m_goodbadmordecai": {
+   "en": "The Good, the Bad, and the Mordecai",
+   "fr": "Le Bon, la Brute et le Mordecaï"
+  },
+  "m_grandmotherhouse": {
+   "en": "To Grandmother's House We Go",
+   "fr": "Chez Mémé"
+  },
+  "m_greatescape": {
+   "en": "The Great Escape",
+   "fr": "La grande évasion"
+  },
+  "m_handsomejackhere": {
+   "en": "Handsome Jack Here!",
+   "fr": "Ici le Beau Jack !"
+  },
+  "m_hiddenjournals": {
+   "en": "Hidden Journals",
+   "fr": "Journaux cachés"
+  },
+  "m_hiddenjournalsfurniture": {
+   "en": "Torture Chairs",
+   "fr": "Chaises de Torture"
+  },
+  "m_homemovies": {
+   "en": "Home Movies",
+   "fr": "Propagande maison"
+  },
+  "m_hungrylikeskag": {
+   "en": "Hungry Like the Skag",
+   "fr": "Une faim de Skag"
+  },
+  "m_hyperioncontract873": {
+   "en": "Hyperion Contract 873",
+   "fr": "Contrat Hyperion 873"
+  },
+  "m_icemancometh": {
+   "en": "The Ice Man Cometh",
+   "fr": "Gare à l'homme des glaces"
+  },
+  "m_inmemoriam": {
+   "en": "In Memoriam",
+   "fr": "In Memoriam"
+  },
+  "m_killthesheriff": {
+   "en": "Showdown",
+   "fr": "Confrontation"
+  },
+  "m_killyourself": {
+   "en": "Kill Yourself",
+   "fr": "Suicide"
+  },
+  "m_lightingthematch": {
+   "en": "Cult Following: Lighting the Match",
+   "fr": "Le culte : brûler l'allumette"
+  },
+  "m_losttreasure": {
+   "en": "The Lost Treasure",
+   "fr": "Le trésor oublié"
+  },
+  "m_luckysdirtymoney": {
+   "en": "Clan War: End of the Rainbow",
+   "fr": "Guerre de clans : rien ne va plus"
+  },
+  "m_medicalmystery": {
+   "en": "Medical Mystery",
+   "fr": "Mystère médical"
+  },
+  "m_medicalmystery2": {
+   "en": "Medical Mystery: X-Com-municate",
+   "fr": "Mystère médical : X-Com-muniqué"
+  },
+  "m_meetwithellie": {
+   "en": "Clan War: Starting the War",
+   "fr": "Guerre de clans : début des hostilités"
+  },
+  "m_mightymorphin": {
+   "en": "Mighty Morphin'",
+   "fr": "Puissante transformation"
+  },
+  "m_mineallmine": {
+   "en": "Mine, All Mine",
+   "fr": "Mine de rien..."
+  },
+  "m_minecartmischief": {
+   "en": "Minecart Mischief",
+   "fr": "Un tour de wagonnet"
+  },
+  "m_monstermash1": {
+   "en": "Monster Mash (Part 1)",
+   "fr": "Purée de monstres : partie 1"
+  },
+  "m_monstermash2": {
+   "en": "Monster Mash (Part 2)",
+   "fr": "Purée de monstres : partie 2"
+  },
+  "m_monstermash3": {
+   "en": "Monster Mash (Part 3)",
+   "fr": "Purée de monstres : partie 3"
+  },
+  "m_monumentsvandalism": {
+   "en": "Statuesque",
+   "fr": "Statuesque"
+  },
+  "m_mothersdaygift": {
+   "en": "Best Mother's Day Ever",
+   "fr": "La plus belle des fêtes des mères"
+  },
+  "m_namegame": {
+   "en": "The Name Game",
+   "fr": "Le jeu du nom"
+  },
+  "m_neitherrainsleetskags": {
+   "en": "Neither Rain nor Sleet nor Skags",
+   "fr": "Par temps de pluie, de neige ou de Skags"
+  },
+  "m_nohardfeelings": {
+   "en": "No Hard Feelings",
+   "fr": "Sans rancune"
+  },
+  "m_notetoself": {
+   "en": "Note for Self-Person",
+   "fr": "Note pour plus tard"
+  },
+  "m_novacancy": {
+   "en": "No Vacancy",
+   "fr": "Complet"
+  },
+  "m_outofbody": {
+   "en": "Out of Body Experience",
+   "fr": "Expérience extra-corporelle"
+  },
+  "m_overlooked": {
+   "en": "The Overlooked: Medicine Man",
+   "fr": "Overlook : Guérisseur"
+  },
+  "m_overlooked2": {
+   "en": "The Overlooked: Shields Up",
+   "fr": "Overlook : levée de boucliers"
+  },
+  "m_overlooked3": {
+   "en": "The Overlooked: This Is Only a Test",
+   "fr": "Overlook : procédure de test"
+  },
+  "m_perfectlypeaceful": {
+   "en": "Perfectly Peaceful",
+   "fr": "Parfaitement pacifiques"
+  },
+  "m_performsurgery": {
+   "en": "Do No Harm",
+   "fr": "NFS, chimie, iono"
+  },
+  "m_poeticlicense": {
+   "en": "Poetic License",
+   "fr": "Poète en herbe"
+  },
+  "m_positiveselfimage": {
+   "en": "Positive Self Image",
+   "fr": "Une image positive"
+  },
+  "m_rakkaholics": {
+   "en": "Rakkaholics Anonymous",
+   "fr": "Rakkalcooliques anonymes"
+  },
+  "m_riggedrace": {
+   "en": "Clan War: First Place",
+   "fr": "Guerre de clans : pole position"
+  },
+  "m_robotslaughter_1": {
+   "en": "Hyperion Slaughter: Round 1",
+   "fr": "Massacre d'Hyperion : Round 1"
+  },
+  "m_robotslaughter_2": {
+   "en": "Hyperion Slaughter: Round 2",
+   "fr": "Massacre d'Hyperion : Round 2"
+  },
+  "m_robotslaughter_3": {
+   "en": "Hyperion Slaughter: Round 3",
+   "fr": "Massacre d'Hyperion : Round 3"
+  },
+  "m_robotslaughter_4": {
+   "en": "Hyperion Slaughter: Round 4",
+   "fr": "Massacre d'Hyperion : Round 4"
+  },
+  "m_robotslaughter_5": {
+   "en": "Hyperion Slaughter: Round 5",
+   "fr": "Massacre d'Hyperion : Round 5"
+  },
+  "m_rockosmodernstrife": {
+   "en": "Rocko's Modern Strife",
+   "fr": "Rocko le Râleur"
+  },
+  "m_rockpapergenocide_amp": {
+   "en": "Rock, Paper, Genocide: Slag Weapons!",
+   "fr": "Pierre-feuille-Slag !"
+  },
+  "m_rockpapergenocide_corrosive": {
+   "en": "Rock, Paper, Genocide: Corrosive Weapons!",
+   "fr": "Pierre-Feuille-Corrosion !"
+  },
+  "m_rockpapergenocide_fire": {
+   "en": "Rock, Paper, Genocide: Fire Weapons!",
+   "fr": "Pierre-feuille-Feu !"
+  },
+  "m_rockpapergenocide_shock": {
+   "en": "Rock, Paper, Genocide: Shock Weapons!",
+   "fr": "Pierre-feuille-Électricité !"
+  },
+  "m_safeandsound": {
+   "en": "Safe and Sound",
+   "fr": "Coffre coquin"
+  },
+  "m_shootmeintheface": {
+   "en": "Shoot This Guy in the Face",
+   "fr": "Tir en pleine tête"
+  },
+  "m_skagzilla2_adult": {
+   "en": "Animal Rescue: Food",
+   "fr": "SOS bébêtes : nourriture"
+  },
+  "m_skagzilla2_den": {
+   "en": "Animal Rescue: Shelter",
+   "fr": "SOS bébêtes : abri"
+  },
+  "m_skagzilla2_pup": {
+   "en": "Animal Rescue: Medicine",
+   "fr": "SOS bébêtes : médicaments"
+  },
+  "m_slaphappy": {
+   "en": "Slap-Happy",
+   "fr": "Savoir tendre l'autre joue"
+  },
+  "m_splintergroup": {
+   "en": "Splinter Group",
+   "fr": "Les dissidents ninja"
+  },
+  "m_swallowedwhole": {
+   "en": "Swallowed Whole",
+   "fr": "Demi-portion"
+  },
+  "m_symbiosis": {
+   "en": "Symbiosis",
+   "fr": "Symbiose"
+  },
+  "m_taggartbiography": {
+   "en": "Stalker of Stalkers",
+   "fr": "Chasseur de Rôdeurs"
+  },
+  "m_thebankjob": {
+   "en": "Breaking the Bank",
+   "fr": "Braquage de banque"
+  },
+  "m_theenkindling": {
+   "en": "Cult Following: The Enkindling",
+   "fr": "Le culte : l'embrasement"
+  },
+  "m_thisjustin": {
+   "en": "This Just In",
+   "fr": "Dernières nouvelles"
+  },
+  "m_thistown": {
+   "en": "This Town Ain't Big Enough",
+   "fr": "Cette ville est trop petite"
+  },
+  "m_thresherraid": {
+   "en": "You. Will. Die. (Seriously.)",
+   "fr": "Vous. Allez. Crever. (Sans dec'.)"
+  },
+  "m_toocloseformissiles": {
+   "en": "Too Close for Missiles",
+   "fr": "Faute de missiles..."
+  },
+  "m_trailertrashin": {
+   "en": "Clan War: Trailer Trashing",
+   "fr": "Guerre de clans : feu de caravanes"
+  },
+  "m_trainrobbery": {
+   "en": "The Pretty Good Train Robbery",
+   "fr": "Le braquage du train"
+  },
+  "m_uncleteddy": {
+   "en": "Uncle Teddy",
+   "fr": "Oncle Teddy"
+  },
+  "m_wakeywakey": {
+   "en": "Clan War: Wakey Wakey",
+   "fr": "Guerre de clans : veillée funèbre"
+  },
+  "m_wontgetfooled": {
+   "en": "Won't Get Fooled Again",
+   "fr": "On ne l'y reprendra plus"
+  },
+  "m_writtenbyvictor": {
+   "en": "Written by the Victor",
+   "fr": "L'histoire selon les vainqueurs"
+  },
+  "m_youdontknowjack": {
+   "en": "Get to Know Jack",
+   "fr": "Apprendre à connaître Jack"
+  }
+ },
+ "done_that": {
+  "m_sage_acquiredtaste": {
+   "en": "An Acquired Taste",
+   "fr": "Apprendre à aimer"
+  },
+  "m_sage_bigfeet": {
+   "en": "Big Feet",
+   "fr": "Grosses empreintes"
+  },
+  "m_sage_borokcage": {
+   "en": "Still Just a Borok in a Cage",
+   "fr": "Un Borok, une cage, de l'ART"
+  },
+  "m_sage_dahliamurder": {
+   "en": "Rakk Dahlia Murder",
+   "fr": "Rakk-traque"
+  },
+  "m_sage_eggonface": {
+   "en": "Egg on Your Face",
+   "fr": "Un oeuf dans la face"
+  },
+  "m_sage_followglow": {
+   "en": "Follow the Glow",
+   "fr": "Suivre la lueur"
+  },
+  "m_sage_nakayamarama": {
+   "en": "Nakayama-rama",
+   "fr": "Nakayama-rama"
+  },
+  "m_sage_nowyouseeit": {
+   "en": "Now You See It",
+   "fr": "Il est passé par ici"
+  },
+  "m_sage_oldpukey": {
+   "en": "Ol' Pukey",
+   "fr": "Vomito"
+  },
+  "m_sage_pallingaround": {
+   "en": "Palling Around",
+   "fr": "La mort, cette vocation"
+  },
+  "m_sage_urine": {
+   "en": "Urine, You're Out",
+   "fr": "Urine un jour..."
+  }
+ },
+ "explosive": {
+  "m_irisep6_longwaytothetop": {
+   "en": "Long Way to the Top",
+   "fr": "En route vers le top"
+  }
+ },
+ "five_rounds": {
+  "m_banditslaughter5": {
+   "en": "Bandit Slaughter: Round 5",
+   "fr": "Massacre de bandits : Round 5"
+  },
+  "m_creatureslaughter_5": {
+   "en": "Creature Slaughter: Round 5",
+   "fr": "Massacre de créatures : Round 5"
+  },
+  "m_robotslaughter_5": {
+   "en": "Hyperion Slaughter: Round 5",
+   "fr": "Massacre d'Hyperion : Round 5"
+  }
+ },
+ "motorhead": {
+  "m_irisdl2_donttalkabtmama": {
+   "en": "Don't Talk About Mama",
+   "fr": "Matrophile"
+  },
+  "m_irisdl2_productrecall": {
+   "en": "Product Recall",
+   "fr": "Rappel complet"
+  },
+  "m_irisdl2_pumpkinhead": {
+   "en": "Number One Fan",
+   "fr": "Fan numéro un"
+  },
+  "m_irisdl3_commappeal": {
+   "en": "Commercial Appeal",
+   "fr": "Intérêt commercial"
+  },
+  "m_irisdl3_myskag": {
+   "en": "My Husband the Skag",
+   "fr": "Mon Mari le Skag"
+  },
+  "m_irisdl3_psyousuck": {
+   "en": "Say That To My Face",
+   "fr": "Viens me le dire en face"
+  },
+  "m_irishub_gasguzzlers": {
+   "en": "Gas Guzzlers",
+   "fr": "Pétrolivores"
+  },
+  "m_irishub_matteroftaste": {
+   "en": "Matter of Taste",
+   "fr": "Question de goût"
+  },
+  "m_irishub_monsterhunter": {
+   "en": "Monster Hunter",
+   "fr": "Chasseur de monstres"
+  },
+  "m_irishub_smacktalk": {
+   "en": "Interview with a Vault Hunter",
+   "fr": "Interview d'un chasseur de l'Arche"
+  },
+  "m_irishub_walkthedog": {
+   "en": "Walking the Dog",
+   "fr": "Promener le chien"
+  },
+  "m_irishub_wanted": {
+   "en": "Wanted",
+   "fr": "Avis de recherche"
+  }
+ },
+ "murderlin": {
+  "m_templeslaughter6badass": {
+   "en": "Magic Slaughter: Badass Round",
+   "fr": "Massacre magique : manche des brutasses"
+  }
+ },
+ "raid": {
+  "m_aster_raidboss": {
+   "en": "Raiders of the Last Boss",
+   "fr": "Les aventuriers du boss perdu"
+  }
+ }
+}

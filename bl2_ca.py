@@ -278,6 +278,16 @@ def analyze(path: str, game: str = 'bl2') -> Dict[str, Any]:
     # BL2 keeps the maps whose named locations are all discovered (World Traveler & co.)
     explored = [x.decode('utf-8', 'replace') if isinstance(x, bytes) else str(x)
                 for x in (data.get('explored_areas') or [])] if game == 'bl2' else []
+    # missions, best state over every playthrough: 4 done > 3/2 ready to turn in > 1 active > 5 failed
+    rank = {4: 5, 3: 4, 2: 3, 1: 2, 5: 1, 0: 0}
+    missions: Dict[str, int] = {}
+    for pt in (data.get('missions') or []) if game == 'bl2' else []:
+        for m in pt.get('data') or []:
+            raw = m.get('name')
+            code = (raw.decode('utf-8', 'replace') if isinstance(raw, bytes) else str(raw)).split('.')[-1].lower()
+            status = int(m.get('status') or 0)
+            if rank.get(status, 0) > rank.get(missions.get(code, 0), 0) or code not in missions:
+                missions[code] = status
 
     overflow = [c for c in required if c.get('overflow')]
     absent = [c for c in required if not c['in_save']]
@@ -324,6 +334,7 @@ def analyze(path: str, game: str = 'bl2') -> Dict[str, Any]:
         'needs_unlock': needs_unlock,
         'locked_done': locked_done,
         'explored': explored,
+        'missions': missions,
     }
 
 

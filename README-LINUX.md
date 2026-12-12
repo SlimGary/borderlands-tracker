@@ -8,10 +8,18 @@ A live web dashboard for the Borderlands series, built for Linux and Proton:
 - **Borderlands 2: the Challenge Accepted tracker** (complete all 114 base-game
   non-level-specific challenges). It reads your save file and shows **only what is still
   missing**, live, while you play. It appears as the "Challenges" tab when BL2 is selected.
-- **Borderlands 2: named locations** (World Traveler and the regional explorer achievements),
-  in a "Locations" tab next to the challenges. The save records which maps have all their named
-  locations discovered; for each map still missing, the tab lists the named locations a guide
-  gives for it (segmentnext.com), so you know where to look under the fog.
+- **Borderlands 2: a "Details" toggle on achievement cards** that the save can track. It unfolds
+  what is done (✓) and what is left (✗):
+  - World Traveler and the regional or DLC explorer achievements list maps. The save records which
+    maps have all their named locations discovered. Under each missing map are the named locations
+    a guide gives for it (segmentnext.com), so you know where to look under the fog.
+  - Did It All, Went Five Rounds and the DLC mission achievements list missions, including the
+    ones in progress, failed or ready to turn in. The data covers every playthrough of the
+    character.
+  - Challenge Accepted lists challenges.
+
+  Mission lists and French names come from the game's own localization files, collected in
+  `assets/bl2_missions.json`. English names are written by hand.
 - **The Pre-Sequel: the same for Challenger** (level 1 of all 135 challenges with one
   character; location challenges do not count), in the web dashboard's "Challenges" tab when
   the Pre-Sequel is selected. Its save is found on its own (`--tps-save PATH` to pin one).

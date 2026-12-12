@@ -45,8 +45,9 @@ plus a live tracker for the two big "finish every challenge" grinds:
 
 - **BL2 – Challenge Accepted**: all 114 challenges, read straight from your save
 - **The Pre-Sequel – Challenger**: all 135 challenges, same view
-- **BL2 – World Traveler** and the regional explorers: which maps still hide an undiscovered
-  named location, and the places to look for on each
+- **BL2 – "Details" on achievement cards**: what is done and what is left, straight from the
+  save. This covers maps for World Traveler and the explorers (with the named locations to look
+  for), side missions for Did It All and the DLC, and challenges.
 - Shows **only what is left**, closest to done first, updated as soon as the game saves
 - Knows the **hidden challenges** and tells you which other challenge to push to reveal them
 - Warns you about **wrapped counters** that can block the achievement
