@@ -1,0 +1,1108 @@
+{
+ "made_in_fyrestone": {
+  "z0_missions.missions.m_accessstores": {
+   "en": "The Doctor Is In",
+   "fr": "Le docteur est en consultation",
+   "giver_en": "Dr. Zed",
+   "giver_fr": "Dr Zed"
+  },
+  "z0_missions.missions.m_backtozed": {
+   "en": "Return To Zed",
+   "fr": "Retourner chez Zed",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "z0_missions.missions.m_banditpresence1": {
+   "en": "Why Are They Here?",
+   "fr": "Qu'est-ce qu'ils font là ?",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_bloodonthetires": {
+   "en": "Get A Little Blood On The Tires",
+   "fr": "Un peu de sang sur les pneus",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_bountyboard": {
+   "en": "Job Hunting",
+   "fr": "Recherche de travail",
+   "giver_en": "Dr. Zed",
+   "giver_fr": "Dr Zed"
+  },
+  "z0_missions.missions.m_buygrenades": {
+   "en": "Got Grenades?",
+   "fr": "Grenades au kilo",
+   "giver_en": "T.K. Baha",
+   "giver_fr": "T.K. Baha"
+  },
+  "z0_missions.missions.m_circlemeatandgreet": {
+   "en": "Circle Of Death: Meat And Greet",
+   "fr": "Cercle de la mort : lever de rideau",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_circleofdeath01": {
+   "en": "Circle Of Death: Round 1",
+   "fr": "Cercle de la mort : première manche",
+   "giver_en": "Rade Zayben",
+   "giver_fr": "Rade Zayben"
+  },
+  "z0_missions.missions.m_circleofdeath02": {
+   "en": "Circle Of Death: Round 2",
+   "fr": "Cercle de la mort : deuxième manche",
+   "giver_en": "Rade Zayben",
+   "giver_fr": "Rade Zayben"
+  },
+  "z0_missions.missions.m_circleofdeath03": {
+   "en": "Circle Of Death: Final Round",
+   "fr": "Cercle de la mort : dernière manche",
+   "giver_en": "Rade Zayben",
+   "giver_fr": "Rade Zayben"
+  },
+  "z0_missions.missions.m_claptraprescuelostcave": {
+   "en": "Claptrap Rescue: The Lost Cave",
+   "fr": "Claptrap dans la Lost Cave",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z0_missions.missions.m_claptraprescuesafehouse": {
+   "en": "Claptrap Rescue: Safe House",
+   "fr": "Claptrap dans la Safe House",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z0_missions.missions.m_exterminateskag": {
+   "en": "Nine-Toes: T.K.'s Food",
+   "fr": "Neuf-Orteils : nourriture de T.K.",
+   "giver_en": "T.K. Baha",
+   "giver_fr": "T.K. Baha"
+  },
+  "z0_missions.missions.m_fixhealthvending": {
+   "en": "Fix'er Upper",
+   "fr": "Évitez les blessures bêtes",
+   "giver_en": "Dr. Zed",
+   "giver_fr": "Dr Zed"
+  },
+  "z0_missions.missions.m_fixvss": {
+   "en": "Bone Head's Theft",
+   "fr": "Le vol de Bone Head",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "z0_missions.missions.m_gatherseeds": {
+   "en": "By The Seeds Of Your Pants",
+   "fr": "Graine de paysan",
+   "giver_en": "T.K. Baha",
+   "giver_fr": "T.K. Baha"
+  },
+  "z0_missions.missions.m_getmylegback": {
+   "en": "T.K.'s Life And Limb",
+   "fr": "Le jeu de jambe de T.K.",
+   "giver_en": "T.K. Baha",
+   "giver_fr": "T.K. Baha"
+  },
+  "z0_missions.missions.m_harvestcrystals_electrical": {
+   "en": "Shock Crystal Harvest",
+   "fr": "Récolte de cristaux électriques",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_introstatesaver": {
+   "en": "Fresh Off The Bus",
+   "fr": "À la descente du bus",
+   "giver_en": "Guardian Angel",
+   "giver_fr": "Ange gardien"
+  },
+  "z0_missions.missions.m_investigatevss": {
+   "en": "Catch-A-Ride",
+   "fr": "Auto-loc",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "z0_missions.missions.m_jumpthegap": {
+   "en": "The Piss Wash Hurdle",
+   "fr": "Par-dessus le Piss Wash Gully",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "z0_missions.missions.m_killbandits": {
+   "en": "Blinding Nine-Toes",
+   "fr": "Aveugler Neuf-Orteils",
+   "giver_en": "Dr. Zed",
+   "giver_fr": "Dr Zed"
+  },
+  "z0_missions.missions.m_killskags_zed": {
+   "en": "Skags At The Gate",
+   "fr": "Attention Skags méchants",
+   "giver_en": "Dr. Zed",
+   "giver_fr": "Dr Zed"
+  },
+  "z0_missions.missions.m_killsledge1": {
+   "en": "Sledge: To The Safe House",
+   "fr": "Sledge : vers la Safe House",
+   "giver_en": "Shep Sanders",
+   "giver_fr": "Shep Sanders"
+  },
+  "z0_missions.missions.m_killsledge2": {
+   "en": "Sledge: Battle For The Badlands",
+   "fr": "Sledge : bataille pour les Badlands",
+   "giver_en": "Shep Sanders",
+   "giver_fr": "Shep Sanders"
+  },
+  "z0_missions.missions.m_meetal": {
+   "en": "Nine-Toes: Meet T.K. Baha",
+   "fr": "Neuf-Orteils : la rencontre avec T.K. Baha",
+   "giver_en": "Dr. Zed",
+   "giver_fr": "Dr Zed"
+  },
+  "z0_missions.missions.m_meetshep": {
+   "en": "Sledge: Meet Shep",
+   "fr": "Sledge : rencontrer Shep",
+   "giver_en": "Dr. Zed",
+   "giver_fr": "Dr Zed"
+  },
+  "z0_missions.missions.m_moemarley": {
+   "en": "The Legend Of Moe and Marley",
+   "fr": "La légende de Moe et Marley",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_ninetoesgetreward": {
+   "en": "Nine-Toes: Time To Collect",
+   "fr": "Neuf-Orteils : la récompense",
+   "giver_en": "T.K. Baha",
+   "giver_fr": "T.K. Baha"
+  },
+  "z0_missions.missions.m_opengatetoskag": {
+   "en": "Nine-Toes: Take Him Down",
+   "fr": "Neuf-Orteils : l'élimination",
+   "giver_en": "T.K. Baha",
+   "giver_fr": "T.K. Baha"
+  },
+  "z0_missions.missions.m_owedmoneydebt": {
+   "en": "Product Recall",
+   "fr": "Retour de produit",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_owedmoneyinvestigate": {
+   "en": "Find Bruce McClane",
+   "fr": "Retrouver Bruce McClane",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_rakkdebris": {
+   "en": "What Hit The Fan",
+   "fr": "Le ventilo",
+   "giver_en": "Shep Sanders",
+   "giver_fr": "Shep Sanders"
+  },
+  "z0_missions.missions.m_rakkmenace": {
+   "en": "Get The Flock Outta Here",
+   "fr": "Déguerpissez, oiseaux de malheur !",
+   "giver_en": "Shep Sanders",
+   "giver_fr": "Shep Sanders"
+  },
+  "z0_missions.missions.m_recoverlostdata_1": {
+   "en": "Hidden Journal: The Arid Badlands",
+   "fr": "Journal caché : les Arid Badlands",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_repairclaptrap_02": {
+   "en": "Claptrap Rescue",
+   "fr": "Sauvetage de Claptrap",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z0_missions.missions.m_saboteur": {
+   "en": "Schemin' That Sabotage",
+   "fr": "On ne s'improvise pas saboteur !",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_scavenger1": {
+   "en": "Scavenger: Combat Rifle",
+   "fr": "Récupération : Combat Rifle",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_scavenger2": {
+   "en": "Scavenger: Sniper Rifle",
+   "fr": "Récupération : Sniper Rifle",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_substationkey": {
+   "en": "Sledge: The Mine Key",
+   "fr": "Sledge : la clé de la mine",
+   "giver_en": "Shep Sanders",
+   "giver_fr": "Shep Sanders"
+  },
+  "z0_missions.missions.m_theskulls": {
+   "en": "Insult To Injury",
+   "fr": "Indigne ignominie",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_tkhasmorework": {
+   "en": "T.K. Has More Work",
+   "fr": "T.K. a encore du boulot",
+   "giver_en": "T.K. Baha",
+   "giver_fr": "T.K. Baha"
+  },
+  "z0_missions.missions.m_windturbine_activate": {
+   "en": "Braking Wind",
+   "fr": "Lâcher les vents",
+   "giver_en": "Shep Sanders",
+   "giver_fr": "Shep Sanders"
+  }
+ },
+ "made_in_new_haven": {
+  "i1_missions.missions.m_banditconvoy03": {
+   "en": "Road Warriors: Bandit Apocalypse",
+   "fr": "Guerriers de la route : l'apocalypse des bandits",
+   "giver_en": "Lucky Zaford",
+   "giver_fr": "Lucky Zaford"
+  },
+  "i2_missions.missions.m_scavenger6": {
+   "en": "Scavenger: Machine Gun",
+   "fr": "Récupération : Machine Gun",
+   "giver_en": "Middle Of Nowhere Bounty Board",
+   "giver_fr": "Panneau des primes de Middle Of Nowhere"
+  },
+  "z0_missions.missions.m_missingtools": {
+   "en": "Is T.K. O.K.?",
+   "fr": "Est-ce que T.K. va bien ?",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "z0_missions.missions.m_mothrak": {
+   "en": "Like A Moth To Flame",
+   "fr": "Comme papillon à la chandelle",
+   "giver_en": "New Haven Bounty Board",
+   "giver_fr": "Panneau des primes de New Haven"
+  },
+  "z0_missions.missions.m_refugeetwowrongs": {
+   "en": "Two Wrongs Make A Right",
+   "fr": "Le mensonge généreux",
+   "giver_en": "New Haven Bounty Board",
+   "giver_fr": "Panneau des primes de New Haven"
+  },
+  "z1_missions.missions.m_abugproblem": {
+   "en": "A Bug Problem",
+   "fr": "Un problème d'insectes",
+   "giver_en": "Middle Of Nowhere Bounty Board",
+   "giver_fr": "Panneau des primes de Middle Of Nowhere"
+  },
+  "z1_missions.missions.m_altarego": {
+   "en": "Altar Ego: Burning Heresy",
+   "fr": "Autel 3 étoiles : le bûcher des insanités",
+   "giver_en": "Middle Of Nowhere Bounty Board",
+   "giver_fr": "Panneau des primes de Middle Of Nowhere"
+  },
+  "z1_missions.missions.m_anotherlittlesuprise": {
+   "en": "Another Piece Of The Puzzle",
+   "fr": "Une autre pièce du puzzle",
+   "giver_en": "Guardian Angel",
+   "giver_fr": "Ange gardien"
+  },
+  "z1_missions.missions.m_assassinatejack": {
+   "en": "Jack's Other Eye",
+   "fr": "L'autre oeil de Jack",
+   "giver_en": "Helena Pierce",
+   "giver_fr": "Helena Pierce"
+  },
+  "z1_missions.missions.m_baitresearch": {
+   "en": "Bait And Switch",
+   "fr": "Appât et arnaque",
+   "giver_en": "Middle Of Nowhere Bounty Board",
+   "giver_fr": "Panneau des primes de Middle Of Nowhere"
+  },
+  "z1_missions.missions.m_bandittreasurethree": {
+   "en": "Bandit Treasure: Three Corpses, Three Keys",
+   "fr": "Trésor des bandits : 3 corps, 3 clés",
+   "giver_en": "Dead Bandit",
+   "giver_fr": "Bandit mort"
+  },
+  "z1_missions.missions.m_bridgesdamntrespassers": {
+   "en": "Get Off My Lawn!",
+   "fr": "Marche pas sur ma pelouse !",
+   "giver_en": "Crazy Earl",
+   "giver_fr": "Earl le Dingue"
+  },
+  "z1_missions.missions.m_bridgesgetabeer": {
+   "en": "Hair Of The Dog",
+   "fr": "Combattre le feu par le feu",
+   "giver_en": "Crazy Earl",
+   "giver_fr": "Earl le Dingue :"
+  },
+  "z1_missions.missions.m_claptraprescuecanyon": {
+   "en": "Claptrap Rescue: Krom's Canyon",
+   "fr": "Claptrap dans Krom's Canyon",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescuenewhaven": {
+   "en": "Claptrap Rescue: New Haven",
+   "fr": "Claptrap à New Haven",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescueoldhaven": {
+   "en": "Claptrap Rescue: Old Haven",
+   "fr": "Claptrap à Old Haven",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescuescrapyard": {
+   "en": "Claptrap Rescue: Scrapyard",
+   "fr": "Claptrap dans Earl's Scrapyard",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescuetrashcave": {
+   "en": "Claptrap Rescue: Tetanus Warren",
+   "fr": "Claptrap à Tetanus Warren",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescuetrashcoast": {
+   "en": "Claptrap Rescue: Trash Coast",
+   "fr": "Claptrap de Trash Coast",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_earlbanditoutpostdestroyed": {
+   "en": "Today's Lesson: High Explosives",
+   "fr": "Leçon du jour : danger, explosifs",
+   "giver_en": "Crazy Earl",
+   "giver_fr": "Earl le Dingue"
+  },
+  "z1_missions.missions.m_earlsbestfriend": {
+   "en": "Earl's Best Friend",
+   "fr": "Le meilleur ami d'Earl",
+   "giver_en": "Crazy Earl",
+   "giver_fr": "Earl le Dingue"
+  },
+  "z1_missions.missions.m_finalartifact": {
+   "en": "The Final Piece",
+   "fr": "Le dernier fragment",
+   "giver_en": "Patricia Tannis",
+   "giver_fr": "Patricia Tannis"
+  },
+  "z1_missions.missions.m_findearl": {
+   "en": "Meet 'Crazy' Earl",
+   "fr": "Retrouver Earl le Dingue",
+   "giver_en": "Patricia Tannis",
+   "giver_fr": "Patricia Tannis"
+  },
+  "z1_missions.missions.m_firepowermunitions": {
+   "en": "Firepower: Market Correction",
+   "fr": "Armement : correction du marché",
+   "giver_en": "Marcus Kincaid",
+   "giver_fr": "Marcus Kincaid"
+  },
+  "z1_missions.missions.m_firepowerplans": {
+   "en": "Firepower: All Sales Are Final",
+   "fr": "Armement : aucun retour accepté",
+   "giver_en": "Marcus Kincaid",
+   "giver_fr": "Marcus Kincaid"
+  },
+  "z1_missions.missions.m_firepowerweapons": {
+   "en": "Firepower: Plight Of The Middle Man",
+   "fr": "Armement : dur d'être un intermédiaire !",
+   "giver_en": "Marcus Kincaid",
+   "giver_fr": "Marcus Kincaid"
+  },
+  "z1_missions.missions.m_greencrystalharvest": {
+   "en": "Corrosive Crystal Harvest",
+   "fr": "Récolte de cristaux corrosifs",
+   "giver_en": "New Haven Bounty Board",
+   "giver_fr": "Panneau des primes de New Haven"
+  },
+  "z1_missions.missions.m_greenthumb": {
+   "en": "Green Thumb",
+   "fr": "Main verte",
+   "giver_en": "Stance Von Kofsky",
+   "giver_fr": "Stance Von Kofsky"
+  },
+  "z1_missions.missions.m_gunboatsabotage": {
+   "en": "I've Got A Sinking Feeling...",
+   "fr": "Ils se la coulent douce...",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "z1_missions.missions.m_heathensgodlessmonsters": {
+   "en": "Altar Ego: Godless Monsters",
+   "fr": "Autel 3 étoiles : les monstres sans Dieu",
+   "giver_en": "Middle Of Nowhere Bounty Board",
+   "giver_fr": "Panneau des primes de Middle Of Nowhere"
+  },
+  "z1_missions.missions.m_heathensinvestigate": {
+   "en": "Altar Ego: The New Religion",
+   "fr": "Autel 3 étoiles : la nouvelle religion",
+   "giver_en": "Middle Of Nowhere Bounty Board",
+   "giver_fr": "Panneau des primes de Middle Of Nowhere"
+  },
+  "z1_missions.missions.m_jaynisbrotherlove": {
+   "en": "Jaynistown: A Brother's Love",
+   "fr": "Jaynistown : l'amour d'un frère",
+   "giver_en": "Taylor Kobb",
+   "giver_fr": "Taylor Kobb"
+  },
+  "z1_missions.missions.m_jayniscleaningup": {
+   "en": "Jaynistown: Cleaning Up Your Mess",
+   "fr": "Jaynistown : il faut réparer ses erreurs",
+   "giver_en": "Helena Pierce",
+   "giver_fr": "Helena Pierce"
+  },
+  "z1_missions.missions.m_jaynisgettingwhatscoming": {
+   "en": "Jaynistown: Getting What's Coming To You",
+   "fr": "Jaynistown : un présent mérité",
+   "giver_en": "Erik Franks",
+   "giver_fr": "Erik Franks"
+  },
+  "z1_missions.missions.m_jaynissecretrendezvous": {
+   "en": "Jaynistown: Secret Rendezvous",
+   "fr": "Jaynistown : rendez-vous secret",
+   "giver_en": "Patricia Tannis",
+   "giver_fr": "Patricia Tannis"
+  },
+  "z1_missions.missions.m_jaynisspreadtheword": {
+   "en": "Jaynistown: Spread The Word",
+   "fr": "Jaynistown : la nouvelle se répand",
+   "giver_en": "Taylor Kobb",
+   "giver_fr": "Taylor Kobb"
+  },
+  "z1_missions.missions.m_jaynisunintendedconseq": {
+   "en": "Jaynistown: Unintended Consequences",
+   "fr": "Jaynistown : des conséquences inattendues",
+   "giver_en": "Erik Franks",
+   "giver_fr": "Erik Franks"
+  },
+  "z1_missions.missions.m_kingweewee": {
+   "en": "King Tossing",
+   "fr": "Le renversement du Roi",
+   "giver_en": "New Haven Bounty Board",
+   "giver_fr": "Panneau des primes de New Haven"
+  },
+  "z1_missions.missions.m_miscommunication_findparts": {
+   "en": "Middle Of Nowhere No More: Fuses? Really?",
+   "fr": "En panne dans Middle Of Nowhere : des fusibles ? Et quoi encore ?",
+   "giver_en": "Hudson Johns",
+   "giver_fr": "Hudson Johns"
+  },
+  "z1_missions.missions.m_miscommunication_investigate": {
+   "en": "Middle Of Nowhere No More: Investigate",
+   "fr": "En panne dans Middle Of Nowhere : l'enquête",
+   "giver_en": "Helena Pierce",
+   "giver_fr": "Helena Pierce"
+  },
+  "z1_missions.missions.m_miscommunication_returntohelena": {
+   "en": "Middle Of Nowhere No More: Scoot On Back",
+   "fr": "En panne dans Middle Of Nowhere : Scooter",
+   "giver_en": "Hudson Johns",
+   "giver_fr": "Hudson Johns"
+  },
+  "z1_missions.missions.m_miscommunication_smallfavor": {
+   "en": "Middle Of Nowhere No More: Small Favor",
+   "fr": "En panne dans Middle Of Nowhere : un petit service",
+   "giver_en": "Hudson Johns",
+   "giver_fr": "Hudson Johns"
+  },
+  "z1_missions.missions.m_newhavendefenses": {
+   "en": "Dumpster Diving For Great Justice",
+   "fr": "À sa décharge, c'est une question de Justice !",
+   "giver_en": "Erik Franks",
+   "giver_fr": "Erik Franks"
+  },
+  "z1_missions.missions.m_newhavengenerators": {
+   "en": "Power To The People",
+   "fr": "Alimentation générale",
+   "giver_en": "Helena Pierce",
+   "giver_fr": "Helena Pierce"
+  },
+  "z1_missions.missions.m_oldhaven_investigate": {
+   "en": "Smoke Signals: Investigate Old Haven",
+   "fr": "Fumée : enquête à Old Haven",
+   "giver_en": "Helena Pierce",
+   "giver_fr": "Helena Pierce"
+  },
+  "z1_missions.missions.m_oldhaven_smoked": {
+   "en": "Smoke Signals: Shut Them Down",
+   "fr": "Fumée : il faut l'étouffer",
+   "giver_en": "Helena Pierce",
+   "giver_fr": "Helena Pierce"
+  },
+  "z1_missions.missions.m_reachthesaltflats": {
+   "en": "Not Without My Claptrap",
+   "fr": "Jamais sans mon Claptrap",
+   "giver_en": "Patricia Tannis",
+   "giver_fr": "Patricia Tannis"
+  },
+  "z1_missions.missions.m_recoverlostdata_2": {
+   "en": "Hidden Journal: Rust Commons West",
+   "fr": "Journal caché : Rust Commons West",
+   "giver_en": "New Haven Bounty Board",
+   "giver_fr": "Panneau des primes de New Haven"
+  },
+  "z1_missions.missions.m_refugeemissingpersons": {
+   "en": "Missing Persons",
+   "fr": "Les disparus",
+   "giver_en": "New Haven Bounty Board",
+   "giver_fr": "Panneau des primes de New Haven"
+  },
+  "z1_missions.missions.m_relightthebeacons": {
+   "en": "Relight The Beacons",
+   "fr": "Réactivation des balises",
+   "giver_en": "Helena Pierce",
+   "giver_fr": "Helena Pierce"
+  },
+  "z1_missions.missions.m_scavenger4": {
+   "en": "Scavenger: Submachine Gun",
+   "fr": "Récupération : Submachine Gun",
+   "giver_en": "New Haven Bounty Board",
+   "giver_fr": "Panneau des primes de New Haven"
+  },
+  "z1_missions.missions.m_scavenger5": {
+   "en": "Scavenger: Shotgun",
+   "fr": "Récupération : Shotgun",
+   "giver_en": "Middle Of Nowhere Bounty Board",
+   "giver_fr": "Panneau des primes de Middle Of Nowhere"
+  },
+  "z1_missions.missions.m_scootersusedcarparts": {
+   "en": "Scooter's Used Car Parts",
+   "fr": "Pièces détachées pour Scooter",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "z1_missions.missions.m_seektannis": {
+   "en": "Seek Out Tannis",
+   "fr": "Chercher Tannis",
+   "giver_en": "Helena Pierce",
+   "giver_fr": "Helena Pierce"
+  },
+  "z1_missions.missions.m_skrappyneedsfood": {
+   "en": "Earl Needs Food...Badly",
+   "fr": "Earl a les crocs",
+   "giver_en": "Crazy Earl",
+   "giver_fr": "Earl le Dingue"
+  },
+  "z1_missions.missions.m_slaughtermeatandgreet": {
+   "en": "Circle Of Slaughter: Meat and Greet",
+   "fr": "Cercle du massacre : lever de rideau",
+   "giver_en": "Middle Of Nowhere Bounty Board",
+   "giver_fr": "Panneau des primes de Middle Of Nowhere"
+  },
+  "z1_missions.missions.m_slaughterwave1": {
+   "en": "Circle Of Slaughter: Round 1",
+   "fr": "Cercle du massacre : première manche",
+   "giver_en": "Chuck Durden",
+   "giver_fr": "Chuck Durden"
+  },
+  "z1_missions.missions.m_slaughterwave2": {
+   "en": "Circle Of Slaughter: Round 2",
+   "fr": "Cercle du massacre : deuxième manche",
+   "giver_en": "Chuck Durden",
+   "giver_fr": "Chuck Durden"
+  },
+  "z1_missions.missions.m_slaughterwave3": {
+   "en": "Circle Of Slaughter: Final Round",
+   "fr": "Cercle du massacre : dernière manche",
+   "giver_en": "Chuck Durden",
+   "giver_fr": "Chuck Durden"
+  },
+  "z1_missions.missions.m_squatterhousehunting": {
+   "en": "House Hunting",
+   "fr": "La nouvelle maison",
+   "giver_en": "Middle Of Nowhere Bounty Board",
+   "giver_fr": "Panneau des primes de Middle Of Nowhere"
+  },
+  "z1_missions.missions.m_thirdfragment": {
+   "en": "The Next Piece",
+   "fr": "Le prochain fragment",
+   "giver_en": "Crazy Earl",
+   "giver_fr": "Earl le Dingue"
+  },
+  "z1_missions.missions.m_turnonthestank": {
+   "en": "Up To Our Ears",
+   "fr": "L'oreille en coin",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "z1_missions.missions.m_wantedfreshfish": {
+   "en": "Wanted: Fresh Fish",
+   "fr": "Recherché : poisson frais",
+   "giver_en": "New Haven Bounty Board",
+   "giver_fr": "Panneau des primes de New Haven"
+  },
+  "z2_missions.missions.m_claptraprescuelancebunker": {
+   "en": "Claptrap Rescue: Crimson Fastness",
+   "fr": "Claptrap à Crimson Fastness",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z2_missions.missions.m_claptraprescuesanctuary": {
+   "en": "Claptrap Rescue: The Salt Flats",
+   "fr": "Claptrap aux Salt Flats",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z2_missions.missions.m_findecho": {
+   "en": "Find the ECHO Command Console",
+   "fr": "Terminal de commande d'ECHO",
+   "giver_en": "Patricia Tannis",
+   "giver_fr": "Patricia Tannis"
+  },
+  "z2_missions.missions.m_reactivateecho": {
+   "en": "Reactivate the ECHO Comm System",
+   "fr": "Réinitialisation d'ECHO",
+   "giver_en": "Patricia Tannis",
+   "giver_fr": "Patricia Tannis"
+  },
+  "z2_missions.missions.m_recoverlostdata_3": {
+   "en": "Hidden Journal: Rust Commons East",
+   "fr": "Journal caché : Rust Commons East",
+   "giver_en": "Middle Of Nowhere Bounty Board",
+   "giver_fr": "Panneau des primes de Middle Of Nowhere"
+  },
+  "z2_missions.missions.m_returnkey": {
+   "en": "Bring The Vault Key To Tannis",
+   "fr": "Apporter la Clé de l'Arche à Tannis",
+   "giver_en": "Patricia Tannis",
+   "giver_fr": "Patricia Tannis"
+  },
+  "z2_missions.missions.m_unknown": {
+   "en": "Get Some Answers",
+   "fr": "Des réponses !",
+   "giver_en": "Patricia Tannis",
+   "giver_fr": "Patricia Tannis"
+  }
+ },
+ "claptraps": {
+  "z0_missions.missions.m_claptraprescuelostcave": {
+   "en": "Claptrap Rescue: The Lost Cave",
+   "fr": "Claptrap dans la Lost Cave",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z0_missions.missions.m_claptraprescuesafehouse": {
+   "en": "Claptrap Rescue: Safe House",
+   "fr": "Claptrap dans la Safe House",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescuecanyon": {
+   "en": "Claptrap Rescue: Krom's Canyon",
+   "fr": "Claptrap dans Krom's Canyon",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescuenewhaven": {
+   "en": "Claptrap Rescue: New Haven",
+   "fr": "Claptrap à New Haven",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescueoldhaven": {
+   "en": "Claptrap Rescue: Old Haven",
+   "fr": "Claptrap à Old Haven",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescuescrapyard": {
+   "en": "Claptrap Rescue: Scrapyard",
+   "fr": "Claptrap dans Earl's Scrapyard",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescuetrashcave": {
+   "en": "Claptrap Rescue: Tetanus Warren",
+   "fr": "Claptrap à Tetanus Warren",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z1_missions.missions.m_claptraprescuetrashcoast": {
+   "en": "Claptrap Rescue: Trash Coast",
+   "fr": "Claptrap de Trash Coast",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z2_missions.missions.m_claptraprescuelancebunker": {
+   "en": "Claptrap Rescue: Crimson Fastness",
+   "fr": "Claptrap à Crimson Fastness",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "z2_missions.missions.m_claptraprescuesanctuary": {
+   "en": "Claptrap Rescue: The Salt Flats",
+   "fr": "Claptrap aux Salt Flats",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  }
+ },
+ "artifacts": {
+  "z0_missions.missions.m_harvestcrystals_electrical": {
+   "en": "Shock Crystal Harvest",
+   "fr": "Récolte de cristaux électriques",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  },
+  "z0_missions.missions.m_moemarley": {
+   "en": "The Legend Of Moe and Marley",
+   "fr": "La légende de Moe et Marley",
+   "giver_en": "Fyrestone Bounty Board",
+   "giver_fr": "Panneau des primes de Fyrestone"
+  }
+ },
+ "brains": {
+  "dlc1_missions.sidemissions.m_dlc1_tkbrains1": {
+   "en": "Brains",
+   "fr": "Cervelle",
+   "giver_en": "Zombie TK Baha",
+   "giver_fr": "T.K. Baha zombie"
+  },
+  "dlc1_missions.sidemissions.m_dlc1_tkbrains2": {
+   "en": "Braaains",
+   "fr": "Cerveeelle",
+   "giver_en": "Zombie TK Baha",
+   "giver_fr": "T.K. Baha zombie"
+  },
+  "dlc1_missions.sidemissions.m_dlc1_tkbrains3": {
+   "en": "Braaaaains",
+   "fr": "Cerveeeeeelle",
+   "giver_en": "Zombie TK Baha",
+   "giver_fr": "T.K. Baha zombie"
+  },
+  "dlc1_missions.sidemissions.m_dlc1_tkbrains4": {
+   "en": "Braaaaaaaaaaaains",
+   "fr": "Cerveeeeeeeeelle",
+   "giver_en": "Zombie TK Baha",
+   "giver_fr": "T.K. Baha zombie"
+  },
+  "dlc1_missions.sidemissions.m_dlc1_tkbrains5": {
+   "en": "Braaaaaaaaaaaaaaaaains",
+   "fr": "Cerveeeeeeeeeeeelle",
+   "giver_en": "Zombie TK Baha",
+   "giver_fr": "T.K. Baha zombie"
+  }
+ },
+ "knoxx": {
+  "dlc3_circlemissions.mainmissions.m_dlc3_circle_wave1": {
+   "en": "Circle of Duty: Cadet",
+   "fr": "Cercle du devoir : Jeune Cadet",
+   "giver_en": "Circle Director",
+   "giver_fr": "Directeur du cercle"
+  },
+  "dlc3_circlemissions.mainmissions.m_dlc3_circle_wave2": {
+   "en": "Circle of Duty: Private",
+   "fr": "Cercle du devoir : Soldat 2e classe",
+   "giver_en": "Circle Director",
+   "giver_fr": "Directeur du cercle"
+  },
+  "dlc3_circlemissions.mainmissions.m_dlc3_circle_wave3": {
+   "en": "Circle of Duty: Corporal",
+   "fr": "Cercle du devoir : Caporal",
+   "giver_en": "Circle Director",
+   "giver_fr": "Directeur du cercle"
+  },
+  "dlc3_circlemissions.mainmissions.m_dlc3_circle_wave4": {
+   "en": "Circle of Duty: Sergeant",
+   "fr": "Cercle du devoir : Sergent",
+   "giver_en": "Circle Director",
+   "giver_fr": "Directeur du cercle"
+  },
+  "dlc3_circlemissions.mainmissions.m_dlc3_circle_wave5": {
+   "en": "Circle of Duty: Medal of Duty",
+   "fr": "Cercle du devoir : Médaille d'Honneur",
+   "giver_en": "Circle Director",
+   "giver_fr": "Directeur du cercle"
+  },
+  "dlc3_circlemissions.mainmissions.m_dlc3_circlemeet": {
+   "en": "Circle of Duty: New Recruit",
+   "fr": "Cercle du devoir : Nouvelle Recrue",
+   "giver_en": "Circle Director",
+   "giver_fr": "Directeur du cercle"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_activatebridge": {
+   "en": "Bridging the Gap",
+   "fr": "De l'autre côté du pont",
+   "giver_en": "Athena",
+   "giver_fr": "Athéna"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_buildcar": {
+   "en": "Greasemonkey",
+   "fr": "Les mains dans le cambouis",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_destroydepot": {
+   "en": "Armory Assault",
+   "fr": "Attaque de l'armurerie",
+   "giver_en": "Athena",
+   "giver_fr": "Athéna"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_findcodebunker": {
+   "en": "Code Breaker: Analysis",
+   "fr": "Casseur de code : analyse",
+   "giver_en": "Athena",
+   "giver_fr": "Athéna"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_findcodeearl": {
+   "en": "Code Breaker: Time is Bullets",
+   "fr": "Casseur de Code : le temps c'est de la balle",
+   "giver_en": "Lance ECHO",
+   "giver_fr": "ECHO de la Lance"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_getcarparts": {
+   "en": "Boost the Monster",
+   "fr": "Un bolide bien gonflé",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_getdetonator": {
+   "en": "Athena Set Up Us The Bomb",
+   "fr": "La bombe d'Athéna",
+   "giver_en": "Athena",
+   "giver_fr": "Athéna"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_getloot": {
+   "en": "Loot Larceny",
+   "fr": "Pillage de butin",
+   "giver_en": "Athena",
+   "giver_fr": "Athéna"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_meetinformant": {
+   "en": "Rendezvous",
+   "fr": "Rendez-vous",
+   "giver_en": "Athena",
+   "giver_fr": "Athéna"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_meetmoxxi": {
+   "en": "You've Got Moxxi: Moxxi's Red Light",
+   "fr": "Rendez-vous chez Moxxi : le Red Light de Moxxi",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_meetscooter": {
+   "en": "Scooter? But I Don't Even Know Her.",
+   "fr": "Scooter remet le contact",
+   "giver_en": "Atlas informant",
+   "giver_fr": "Informatrice d'Atlas"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_prisoninfiltrate": {
+   "en": "Prison Break: Over the Wall",
+   "fr": "La grande évasion : faire le mur",
+   "giver_en": "Moxxi",
+   "giver_fr": "Moxxi"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_prisonmrshank": {
+   "en": "Prison Break: Try Not to Get Shanked",
+   "fr": "La grande évasion : évitez de vous faire égorger",
+   "giver_en": "Moxxi",
+   "giver_fr": "Moxxi"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_roadblocks1": {
+   "en": "You've Got Moxxi: Roadblock",
+   "fr": "Rendez-vous chez Moxxi : barrage",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_roadblocks2": {
+   "en": "Prison Break: Road Warrior",
+   "fr": "La grande évasion : guerrier de la route",
+   "giver_en": "Moxxi",
+   "giver_fr": "Moxxi"
+  },
+  "dlc3_mainmissions.mainmissions.m_dlc3_stuntshow": {
+   "en": "Jumping Through Hoops",
+   "fr": "Le saut de la mort",
+   "giver_en": "Moxxi",
+   "giver_fr": "Moxxi"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_claptraprescue": {
+   "en": "Claptrap Rescue: Lockdown Palace",
+   "fr": "Sauvetage de Claptrap : Lockdown Palace",
+   "giver_en": "Claptrap",
+   "giver_fr": "Claptrap"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_cpaws01": {
+   "en": "Road Rage",
+   "fr": "Violence routière",
+   "giver_en": "Bounty Board",
+   "giver_fr": "Panneau des primes"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_digistruct": {
+   "en": "OMG APC",
+   "fr": "Un VBT d'enfer",
+   "giver_en": "Scooter",
+   "giver_fr": "Scooter"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_drifter": {
+   "en": "Drifter Lifter",
+   "fr": "Drifter",
+   "giver_en": "Bounty Board",
+   "giver_fr": "Panneau des primes"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_drones": {
+   "en": "Big Crimson Brother is Watching",
+   "fr": "Je crois qu'on nous espionne !",
+   "giver_en": "Bounty Board",
+   "giver_fr": "Panneau des primes"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_drywell": {
+   "en": "Purple Juice!",
+   "fr": "Le Purple Juice !",
+   "giver_en": "Thirsty the Midget",
+   "giver_fr": "Soiffard le Nabot"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_getloot02": {
+   "en": "Super-Marcus Sweep",
+   "fr": "Coup de balai chez Marcus",
+   "giver_en": "Marcus",
+   "giver_fr": "Marcus"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_getloot03": {
+   "en": "It's Like Christmas!",
+   "fr": "C'est Noël avant l'heure !",
+   "giver_en": "Marcus",
+   "giver_fr": "Marcus"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_gondola": {
+   "en": "Bugged",
+   "fr": "Sur écoute",
+   "giver_en": "Bounty Board",
+   "giver_fr": "Panneau des primes"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_graffiti": {
+   "en": "Stain Removal",
+   "fr": "Plus aucune tâche",
+   "giver_en": "Moxxi",
+   "giver_fr": "Moxxi"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_hitman": {
+   "en": "Wanted: Dead!",
+   "fr": "Recherché mort ou mort !",
+   "giver_en": "Agent 01",
+   "giver_fr": "Agent 01"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_killstuff01": {
+   "en": "Mop Up",
+   "fr": "Nettoyage",
+   "giver_en": "Marcus",
+   "giver_fr": "Marcus"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_killstuff02": {
+   "en": "Local Trouble",
+   "fr": "Problèmes de proximité",
+   "giver_en": "Marcus",
+   "giver_fr": "Marcus"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_knoxxechocollection": {
+   "en": "Knoxxed Out",
+   "fr": "La fin de Knoxx",
+   "giver_en": "Athena",
+   "giver_fr": "Athéna"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_lancecommander01": {
+   "en": "This Bitch is Payback",
+   "fr": "La vengeance d'une femme",
+   "giver_en": "Athena",
+   "giver_fr": "Athéna"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_lancecommander02": {
+   "en": "This Bitch is Payback, pt. 2",
+   "fr": "La vengeance d'une femme, partie 2",
+   "giver_en": "Athena",
+   "giver_fr": "Athéna"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_loopdeloop": {
+   "en": "Thrown for a Loop",
+   "fr": "Cascade sidérante",
+   "giver_en": "Moxxi",
+   "giver_fr": "Moxxi"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_motorhead": {
+   "en": "Little People, Big Experiments",
+   "fr": "De petites gens, mais de grandes expériences",
+   "giver_en": "Thirsty the Midget",
+   "giver_fr": "Soiffard le Nabot"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_power": {
+   "en": "Power Leech",
+   "fr": "Fuite de courant",
+   "giver_en": "Bounty Board",
+   "giver_fr": "Panneau des primes"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_powercores": {
+   "en": "Core Collection",
+   "fr": "Récupération de coeurs",
+   "giver_en": "Marcus",
+   "giver_fr": "Marcus"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_roadkill01": {
+   "en": "Support Local 101!",
+   "fr": "Soutenez la section locale 101 !",
+   "giver_en": "Bounty Board",
+   "giver_fr": "Panneau des primes"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_roadkill02": {
+   "en": "Local 101 needs your help!",
+   "fr": "La section locale 101 a besoin de votre aide !",
+   "giver_en": "Bounty Board",
+   "giver_fr": "Panneau des primes"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_roadkill03": {
+   "en": "The Shovellers Union Needs You!",
+   "fr": "Le Syndicat des Pelleteurs a besoin de vous !",
+   "giver_en": "Bounty Board",
+   "giver_fr": "Panneau des primes"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_roadkill04": {
+   "en": "Our Goals are in Sight!",
+   "fr": "Nous touchons au but !",
+   "giver_en": "Bounty Board",
+   "giver_fr": "Panneau des primes"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_treasure": {
+   "en": "Lost Lewts",
+   "fr": "Le butin perdu",
+   "giver_en": "Radar device",
+   "giver_fr": "Radar"
+  },
+  "dlc3_sidemissions.sidemissions.m_dlc3_uberboss": {
+   "en": "You. Will. Die.",
+   "fr": "Vous… allez… mourir.",
+   "giver_en": "Bounty Board",
+   "giver_fr": "Panneau des primes"
+  }
+ },
+ "tannis_parts": {
+  "dlc4_hyperion_dump_missions.sidemissions.m_dlc4_tannisparts2": {
+   "en": "Fight For Your Right To Part-E",
+   "fr": "Poursuite des pièces détachées",
+   "giver_en": "Tannis",
+   "giver_fr": "Tannis"
+  },
+  "dlc4_hyperion_dump_missions.sidemissions.m_dlc4_tannisparts3": {
+   "en": "Parts Is Parts",
+   "fr": "Des pièces, encore des pièces, toujours des pièces...",
+   "giver_en": "Tannis",
+   "giver_fr": "Tannis"
+  },
+  "dlc4_hyperion_dump_missions.sidemissions.m_dlc4_tannisparts4": {
+   "en": "We All Have Our Part To Play",
+   "fr": "Apportez votre pièce à l'édifice de Tannis !",
+   "giver_en": "Tannis",
+   "giver_fr": "Tannis"
+  },
+  "dlc4_hyperion_dump_missions.sidemissions.m_dlc4_tannisparts5": {
+   "en": "A Part Of Something Larger Than Yourself",
+   "fr": "Les dernières pièces du puzzle",
+   "giver_en": "Tannis",
+   "giver_fr": "Tannis"
+  }
+ }
+}

@@ -113,6 +113,10 @@ T: Dict[str, Dict[str, str]] = {
                          "lists for it - look for the areas still under fog.",
         'det_note_missions': 'From your save (this character, every playthrough).',
         'det_note_challenges': 'Level 1 of each general challenge, from your save.',
+        'det_note_bl1': "From {who}'s save, every playthrough. Under each missing mission: who gives it.",
+        'det_note_bl1_knoxx': "From {who}'s save. Every mission of the DLC is listed; guides say about 43 are "
+                              "enough, without naming them.",
+        'bl1_char': 'Details from:',
         'st_title': 'Steam achievements', 'st_unlocked': 'unlocked', 'st_left': 'left',
         'st_hidden_left': 'hidden left', 'st_todo': 'To unlock - most common first',
         'st_hidden': 'Hidden achievements', 'st_hidden_hint': 'hover or tap a card to reveal it',
@@ -136,6 +140,9 @@ T: Dict[str, Dict[str, str]] = {
         'st_zone_note': 'An achievement tied to several maps is listed under each of them.',
         'st_note': 'Read from the local Steam cache: it updates when Steam syncs the game stats '
                    '(usually right away, sometimes only when the game closes).',
+        'zn_now': 'You are in:', 'zn_last': 'Last seen in:', 'zn_all': 'Show all', 'zn_only': 'Only this zone',
+        'zn_ach': '{n} achievement(s) left here', 'zn_ach0': 'no achievement tied to this zone left',
+        'zn_ch': '{n} challenge(s) to work on here', 'zn_ch0': 'no challenge tied to this zone left',
         'js_note': 'this page is rendered by the tracker itself, so it works with JavaScript off',
     },
     'fr': {'title': 'BL2 - Défis (Challenge Accepted)',
@@ -206,6 +213,10 @@ T: Dict[str, Dict[str, str]] = {
            'refreshes': 'rafraîchissement toutes les {n}s - page générée par le tracker, fonctionne sans JavaScript',
            'live_js': 'live via JavaScript, mis à jour {time}',
            'waiting': 'en attente du fichier de sauvegarde...',
+           'zn_now': 'Zone actuelle :', 'zn_last': 'Dernière zone :', 'zn_all': 'Tout afficher',
+           'zn_only': 'Cette zone seulement',
+           'zn_ach': '{n} succès à faire ici', 'zn_ach0': 'plus de succès lié à cette zone',
+           'zn_ch': '{n} défi(s) à avancer ici', 'zn_ch0': 'aucun défi restant lié à cette zone',
            'js_note': 'page générée par le tracker lui-même : fonctionne sans JavaScript',
            'unlock_label': 'déblocage',
            'unlock_title': "DÉBLOCAGES REQUIS ({n}) - invisibles dans le jeu tant que le bloqueur n'a pas "
@@ -236,6 +247,11 @@ T: Dict[str, Dict[str, str]] = {
                             "le brouillard.",
            'det_note_missions': "D'après ta sauvegarde (ce personnage, tous les modes).",
            'det_note_challenges': "Niveau 1 de chaque défi général, d'après ta sauvegarde.",
+           'det_note_bl1': "D'après la sauvegarde de {who}, tous les modes. Sous chaque mission qui manque : qui la "
+                           "donne.",
+           'det_note_bl1_knoxx': "D'après la sauvegarde de {who}. Toutes les missions du DLC sont listées ; les "
+                                 "guides parlent d'environ 43 à faire, sans dire lesquelles.",
+           'bl1_char': 'Détails de :',
            'st_title': 'Succès Steam', 'st_unlocked': 'débloqués', 'st_left': 'restants',
            'st_hidden_left': 'cachés restants', 'st_todo': "À débloquer - les plus courants d'abord",
            'st_hidden': 'Succès cachés', 'st_hidden_hint': 'survole ou touche une carte pour la révéler',

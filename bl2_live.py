@@ -37,6 +37,10 @@ import bl2_ca  # noqa: E402  (same folder, reuses analyze/delta/snapshot)
 import i18n  # noqa: E402
 import steam_achievements  # noqa: E402
 import bl2_details  # noqa: E402
+import bl1_details  # noqa: E402
+import bl1_save  # noqa: E402
+import bl2_places  # noqa: E402
+import zone_now  # noqa: E402
 
 PAGE_HEAD = """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -136,6 +140,10 @@ PAGE_HEAD = """<!doctype html>
  .wrap{{--g1:var(--info);--g2:#93c5fd;--gbg:#0d1f33}}
  .wrap[data-tab=steam] .tab[data-t=steam]{{box-shadow:inset 0 2px 0 var(--g1)}}
  .wrap[data-tab=challenges] .p-steam,.wrap[data-tab=steam] .p-challenges{{display:none}}
+ .chars{{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0}}
+ .chars .k{{color:var(--dim);font-size:.82rem;margin-right:2px}}
+ .chars a.chip{{text-decoration:none}} .chars a.chip:hover{{color:var(--fg)}}
+ .chars a.chip.on{{border-color:var(--g1);background:color-mix(in srgb,var(--g1) 14%,transparent);color:var(--fg)}}
  .det{{margin-top:2px}}
  .det>summary{{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;
    font-weight:600;color:var(--g2);padding:3px 10px;border:1px solid var(--line);border-radius:999px;
@@ -200,6 +208,16 @@ PAGE_HEAD = """<!doctype html>
    background:var(--g1);color:#0b0d10;font-weight:600}}
  .wrap[data-sort=rarity] .v-zone,.wrap[data-sort=zone] .v-rarity{{display:none}}
  .ach .where{{font-size:.85rem;color:var(--accent)}}
+ .zbar{{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:16px 0 12px;padding:10px 14px;
+   border-radius:var(--r);background:color-mix(in srgb,var(--ok) 7%,var(--panel));
+   border:1px solid color-mix(in srgb,var(--ok) 38%,transparent)}}
+ .zbar .k,.zbar .dim{{color:var(--dim);font-size:.85rem}} .zbar .seg{{margin:0 0 0 auto}}
+ .wrap[data-only="0"] .seg a[data-z="0"],.wrap[data-only="1"] .seg a[data-z="1"]{{
+   background:var(--ok);color:#0b0d10;font-weight:600}}
+ .card.here:not(.got){{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok),0 0 18px rgba(74,222,128,.16)}}
+ .wrap[data-only="1"] .z-on .card:not(.here),.wrap[data-only="1"] .z-on .nohere{{display:none}}
+ .wrap[data-only="1"] .z-on section>h2>.count{{display:none}}
+ .wrap[data-only="1"] .z-on .zones section>h2>.count{{display:inline}}
  .tag.zone{{color:var(--info);border-color:rgba(96,165,250,.3);background:rgba(96,165,250,.08)}}
  .tag.miss{{color:var(--bad);border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08);font-weight:600}}
  .tag.dlc{{color:#c4b5fd;border-color:rgba(196,181,253,.35)}}
@@ -237,7 +255,7 @@ PAGE_HEAD = """<!doctype html>
  @media (min-width:2400px){{ html{{font-size:22px}} .wrap{{max-width:2800px}} }}
  @media (prefers-reduced-motion:reduce){{ *{{animation:none!important;transition:none!important}} }}
 {theme_css}
-</style></head><body><div class="wrap" id="w" data-tab="{tab}" data-sort="{sort}" data-game="{game}">
+</style></head><body><div class="wrap" id="w" data-tab="{tab}" data-sort="{sort}" data-game="{game}" data-char="{char}" data-only="{only}">
 <div id="t">{body}</div>
 <p class="sub" id="s" hidden>{sub}</p>
 <p class="note"><span class="chip live" id="live">{live}</span> &nbsp;<span id="n">{note}</span></p>
@@ -270,16 +288,22 @@ PAGE_HEAD = """<!doctype html>
   try {{   // nothing in the address: reuse the last choices made on this device
     if (!q.has('sort') && localStorage.getItem('bl2.sort')) wrap.dataset.sort = localStorage.getItem('bl2.sort');
     if (!q.has('game') && localStorage.getItem('bl2.game')) wrap.dataset.game = localStorage.getItem('bl2.game');
+    if (!q.has('only') && localStorage.getItem('bl2.only')) wrap.dataset.only = localStorage.getItem('bl2.only');
   }} catch (e) {{}}
   var hideCss = document.createElement('style'); document.head.appendChild(hideCss);
   function hiddenGames() {{
     try {{ return JSON.parse(localStorage.getItem('bl2.hidden') || '[]'); }} catch (e) {{ return []; }}
   }}
+  function setAddress() {{
+    history.replaceState(null, '', '?tab=' + wrap.dataset.tab + '&sort=' + wrap.dataset.sort + '&game=' + wrap.dataset.game
+                         + '&only=' + wrap.dataset.only
+                         + (wrap.dataset.char ? '&char=' + encodeURIComponent(wrap.dataset.char) : ''));
+  }}
   function selectGame(g) {{
     wrap.dataset.game = g;
     try {{ localStorage.setItem('bl2.game', g); }} catch (e) {{}}
     document.querySelectorAll('a.gpill[data-g]').forEach(function (x) {{ x.classList.toggle('on', x.dataset.g === g); }});
-    history.replaceState(null, '', '?tab=' + wrap.dataset.tab + '&sort=' + wrap.dataset.sort + '&game=' + g);
+    setAddress();
     poll();
   }}
   function applyHidden() {{
@@ -302,7 +326,7 @@ PAGE_HEAD = """<!doctype html>
       try {{ localStorage.setItem('bl2.hidden', JSON.stringify(h)); }} catch (e) {{}}
       applyHidden(); return;
     }}
-    var a = ev.target.closest && ev.target.closest('a[data-t],a[data-s],a[data-g]');
+    var a = ev.target.closest && ev.target.closest('a[data-t],a[data-s],a[data-g],a[data-c],a[data-z]');
     if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
     ev.preventDefault();
     if (a.dataset.t) wrap.dataset.tab = a.dataset.t;
@@ -310,9 +334,13 @@ PAGE_HEAD = """<!doctype html>
       wrap.dataset.sort = a.dataset.s;
       try {{ localStorage.setItem('bl2.sort', a.dataset.s); }} catch (e) {{}}
     }}
+    if (a.dataset.z) {{
+      wrap.dataset.only = a.dataset.z;
+      try {{ localStorage.setItem('bl2.only', a.dataset.z); }} catch (e) {{}}
+    }}
     if (a.dataset.g) {{ selectGame(a.dataset.g); return; }}
-    history.replaceState(null, '', '?tab=' + wrap.dataset.tab + '&sort=' + wrap.dataset.sort
-                         + '&game=' + wrap.dataset.game);
+    if (a.hasAttribute('data-c')) {{ wrap.dataset.char = a.dataset.c; setAddress(); poll(); return; }}
+    setAddress();
   }});
   var lastHtml = null;
   var live = document.getElementById('live'), fails = 0;
@@ -329,10 +357,12 @@ PAGE_HEAD = """<!doctype html>
   ago(); setInterval(ago, 5000);
   async function poll() {{
     try {{
-      const want = wrap.dataset.game;
-      const j = await (await fetch('/state.json?game=' + encodeURIComponent(want), {{cache:'no-store'}})).json();
+      const want = wrap.dataset.game, who = wrap.dataset.char || '';
+      const j = await (await fetch('/state.json?game=' + encodeURIComponent(want)
+                                   + (who ? '&char=' + encodeURIComponent(who) : ''), {{cache:'no-store'}})).json();
       if (!j || !j.html) throw new Error('empty');
       if (j.game && j.game !== wrap.dataset.game) return;   // answer to an older game switch
+      if (who !== (wrap.dataset.char || '')) return;        // ... or to an older character
       if (j.html !== lastHtml) {{
         lastHtml = j.html;
         const next = document.createElement('div'); next.innerHTML = j.html;
@@ -361,11 +391,13 @@ SORTS = ('rarity', 'zone')
 
 
 def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: str = 'rarity',
-                game: Optional[str] = None) -> str:
+                game: Optional[str] = None, char: Optional[str] = None, only: bool = False) -> str:
     """Server-side render, so the dashboard never depends on JavaScript."""
-    payload = live.payload(game)
+    payload = live.payload(game, char)
     return PAGE_HEAD.format(refresh=refresh,
                             game=_esc(payload['game'] or ''),
+                            char=_esc(char or ''),
+                            only='1' if only else '0',
                             theme_css=theme_css(),
                             easter=easter_egg(),
                             tab=tab if tab in TABS else TABS[0],
@@ -687,6 +719,20 @@ def _ago(ts: float) -> str:
     return i18n.t('ui_just_now') if sec < 10 else i18n.t('ui_ago', n=f'{sec} s')
 
 
+def zone_bar(place: Optional[Dict[str, Any]], name: str, count: str, href: str) -> str:
+    """Where the player is, how much there is to do there, and the "only this zone" switch."""
+    if not place:
+        return ''
+    e = _esc
+    recent = time.time() - place['ts'] < 12 * 3600
+    return (f'<div class="zbar"><span><span class="k">📍 {e(i18n.t("zn_now" if recent else "zn_last"))}</span> '
+            f'<strong>{e(name)}</strong></span>'
+            f'<span class="dim num" data-ts="{place["ts"]}">{e(_ago(place["ts"]))}</span>'
+            f'<span class="dim">{e(count)}</span>'
+            f'<span class="seg"><a data-z="0" href="{href}&amp;only=0">{e(i18n.t("zn_all"))}</a>'
+            f'<a data-z="1" href="{href}&amp;only=1">{e(i18n.t("zn_only"))}</a></span></div>')
+
+
 def _esc(text: str) -> str:
     return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
@@ -705,6 +751,8 @@ class Live:
         self.error: Optional[str] = None
         self.changed_at: Optional[str] = None
         self.stopped = False
+        self.locator = zone_now.Locator()      # which map the player is on, per game
+        self.bl1 = bl1_save.Roster()           # Borderlands 1 Enhanced characters
         self.steam_watchers: Dict[str, steam_achievements.Watcher] = {}
         self._games: Tuple[float, List[Dict[str, Any]]] = (0.0, [])
 
@@ -823,7 +871,7 @@ class Live:
             return steam_achievements.DEFAULT_GAME
         return keys[0] if keys else None
 
-    def html(self, game: Optional[str] = None) -> str:
+    def html(self, game: Optional[str] = None, char: Optional[str] = None) -> str:
         """Dashboard body: the tab bar, then one panel per tab (CSS shows the active one)."""
         with self.lock:
             state = self.state
@@ -836,6 +884,7 @@ class Live:
         if tracker is not self:
             with tracker.lock:
                 state = tracker.state
+        place = self.where(game, state, char)
         ch_count = (f'{len(state["done"])}/{state["required_count"]}' if state
                     else ('—' if tracker.save is None else '…'))
         tab_game = 'tps' if game == 'tps' else 'bl2'
@@ -848,8 +897,26 @@ class Live:
                 f'<span class="count num">{ch_count}</span></a>'
                 f'<a class="tab" data-t="steam" href="?tab=steam&amp;game={tab_game}">{e(i18n.t("tab_steam"))}'
                 f'<span class="count num">{st_count}</span></a></nav>'
-                f'<div class="p-challenges">{tracker.challenges_html()}</div>'
-                f'<div class="p-steam">{self.steam_html(steam, state, game, watcher)}</div>')
+                f'<div class="p-challenges">{tracker.challenges_html(place)}</div>'
+                f'<div class="p-steam">{self.steam_html(steam, state, game, watcher, char, place)}</div>')
+
+    def where(self, game: Optional[str], state: Optional[Dict[str, Any]],
+              char: Optional[str] = None) -> Optional[Dict[str, Any]]:
+        """The player's map in this game, or None when nothing says."""
+        if game in ('bl2', 'tps'):
+            if not state:
+                return None
+            try:
+                saved = os.path.getmtime(state['meta']['file'])
+            except OSError:
+                saved = 0.0
+            return self.locator.locate(game, state.get('station'), saved)
+        if game == 'bl1e':      # the log is about the last character played; another one: its save
+            who = self.bl1.pick(char)
+            if who:
+                last = self.bl1.characters()[0]['key'] == who['key']
+                return self.locator.locate(game, who['station'], who['written'], use_log=last)
+        return self.locator.locate(game)
 
     def games_bar(self, current: Optional[str]) -> str:
         """One pill per Borderlands game: its unlocked/total count, or greyed out when this PC's
@@ -879,7 +946,9 @@ class Live:
 
     def steam_html(self, steam: Optional[Dict[str, Any]], state: Optional[Dict[str, Any]],
                    game: Optional[str] = None,
-                   watcher: Optional[steam_achievements.Watcher] = None) -> str:
+                   watcher: Optional[steam_achievements.Watcher] = None,
+                   char: Optional[str] = None,
+                   place: Optional[Dict[str, Any]] = None) -> str:
         """Steam tab for one game: header, stat tiles, then achievement cards (by rarity or by zone)."""
         e = _esc
         error = watcher.error if watcher else None
@@ -913,6 +982,25 @@ class Live:
 
         lang = i18n.LANG
         dets = bl2_details.details(state, lang) if game == 'bl2' else {}
+        bl1_chars = self.bl1.characters() if game == 'bl1e' else []
+        bl1_char = self.bl1.pick(char) if bl1_chars else None
+        if bl1_char:
+            dets = bl1_details.details(bl1_char, items, lang, i18n.t('level_word'))
+
+        # Which achievements have something to do on the player's map. BL2's explorer ones are known
+        # map by map from the save, so they stop matching once the map is fully explored.
+        here_zones = set(place['zones']) if place else set()
+        here = {a['api'] for a in items if here_zones & set(a['zones'])}
+        if place and game == 'bl2' and state:
+            for x in bl2_places.progress(state.get('explored') or []):
+                here.discard(x['api'])
+                if any(m['code'].lower() == place['map'] and not m['done'] for m in x['maps']):
+                    here.add(x['api'])
+
+        def section(cards: List[Dict[str, Any]], shown: bool = True) -> str:
+            """<section>, marked when it has nothing for the current zone."""
+            return ('<section>' if shown and any(a['api'] in here for a in cards)
+                    else '<section class="nohere">')
 
         def det_html(api: str) -> str:
             d = dets.get(api)
@@ -925,12 +1013,15 @@ class Live:
                 extra = (f'<span class="st">{e(i18n.t("det_" + st))}</span>'
                          if st in ('active', 'ready', 'failed') else '')
                 places = ''
-                if d['kind'] == 'maps' and st != 'done':
+                if d['kind'] == 'missions' and it['places']:
+                    places = f'<span class="pl">{e(", ".join(it["places"]))}</span>'
+                elif d['kind'] == 'maps' and st != 'done':
                     places = (f'<span class="pl">{e(", ".join(it["places"]))}</span>' if it['places']
                               else f'<span class="pl">{e(i18n.t("pl_nolist"))}</span>')
                 rows.append(f'<li class="{st}"><span class="mk">{mark.get(st, "✗")}</span>'
                             f'<span>{e(it["label"])}</span>{extra}{places}</li>')
-            note = i18n.t('det_note_' + d['kind'])
+            note = (i18n.t(d['note'], who=bl1_char['character']) if bl1_char
+                    else i18n.t('det_note_' + d['kind']))
             if d['any']:
                 note = i18n.t('det_any') + ' ' + note
             return (f'<details class="det" data-det="{e(api)}"><summary>{e(i18n.t("det_btn"))} · '
@@ -940,6 +1031,7 @@ class Live:
         def ach_card(a: Dict[str, Any], show_zone: bool = True) -> str:
             cls = 'got' if a['unlocked'] else ('secret' if a['hidden'] else 'locked')
             spoil = ' spoil' if cls == 'secret' else ''
+            mine = ' here' if a['api'] in here else ''
             tags = []
             if a['missable'] and not a['unlocked']:
                 tags.append(f'<span class="tag miss">⚠ {e(i18n.t("st_missable"))}</span>')
@@ -967,7 +1059,7 @@ class Live:
                    'referrerpolicy="no-referrer">' if a['icon'] else '<span class="ico"></span>')
             focus = ' tabindex="0"' if cls == 'secret' else ''
             label = (f'<span class="tag hid">{e(i18n.t("st_secret"))}</span>' if cls == 'secret' else '')
-            return (f'<div class="card ach {cls}"{focus}>{img}<div class="body">{label}'
+            return (f'<div class="card ach {cls}{mine}"{focus}>{img}<div class="body">{label}'
                     f'<span class="name{spoil}">{e(a["name"])}</span>'
                     f'<div class="obj{spoil}">{e(a["desc"])}</div>'
                     + (f'<div class="where{spoil}">➜ {e(a["where"])}</div>'
@@ -1001,6 +1093,20 @@ class Live:
         if not todo and not secret:
             out.append(f'<section><div class="alert ok">{e(i18n.t("st_all", n=total))}</div></section>')
 
+        # Borderlands 1: whose save the details come from (the last one played unless picked here)
+        if bl1_char:
+            chips = ''.join(
+                f'<a class="chip{" on" if c["key"] == bl1_char["key"] else ""}" data-c="{e(c["key"] if i else "")}" '
+                f'href="?tab=steam&amp;game=bl1e{"&amp;char=" + e(c["key"]) if i else ""}">'
+                f'<strong>{e(c["character"])}</strong> {e(c["class"])} · {e(i18n.t("level_word"))} '
+                f'<span class="num">{c["level"]}</span></a>' for i, c in enumerate(bl1_chars))
+            out.append(f'<div class="chars"><span class="k">{e(i18n.t("bl1_char"))}</span>{chips}</div>')
+
+        here_left = sum(1 for a in items if a['api'] in here and not a['unlocked'])
+        out.append(zone_bar(place, zone_now.label(place, steam['zones'], lang) if place else '',
+                            i18n.t('zn_ach', n=here_left) if here_left else i18n.t('zn_ach0'),
+                            f'?tab=steam&amp;game={e(game or "")}'))
+
         def rarity_key(a: Dict[str, Any]) -> Tuple[float, int]:
             return (-(a['percent'] if a['percent'] is not None else -1.0), a['order'])
 
@@ -1013,6 +1119,7 @@ class Live:
 
         # -- by zone: everything still to do in a map / DLC, in game order --
         out.append('<div class="v-zone"><div class="zones">')
+        in_zone = {a['api'] for a in items if here_zones & set(a['zones'])}   # shown under the zone itself
         finished = []
         for zone in steam['zones']:
             key, kind = zone['key'], zone.get('kind') or 'any'
@@ -1026,7 +1133,8 @@ class Live:
                 continue
             done_n = len(members) - len(left)
             badge = ' <span class="tag dlc">DLC</span>' if kind == 'dlc' else ''
-            out.append(f'<section><h2>{"📍 " if kind in ("map", "dlc") else ""}'
+            shown = key in here_zones or any(a['api'] in here - in_zone for a in left)
+            out.append(f'{section(left, shown)}<h2>{"📍 " if kind in ("map", "dlc") else ""}'
                        f'{e(steam_achievements.zone_label(zone, lang))}{badge}'
                        f'<span class="count num">{e(i18n.t("st_zone_left", left=len(left)))}</span>'
                        f'<span class="hint num">{e(i18n.t("st_zone_done_n", done=done_n, total=len(members)))}'
@@ -1035,31 +1143,31 @@ class Live:
                        + '</div></section>')
         out.append('</div>')
         if finished:
-            out.append(f'<section><div class="zdone">{e(i18n.t("st_zones_done"))} :'
+            out.append(f'<section class="nohere"><div class="zdone">{e(i18n.t("st_zones_done"))} :'
                        + ''.join(f'<span class="tag">{e(z)}</span>' for z in finished) + '</div></section>')
         out.append(f'<p class="sub" style="margin-top:14px">{e(i18n.t("st_zone_note"))}</p></div>')
 
         # -- by rarity: most common first --
         out.append('<div class="v-rarity">')
         if todo:
-            out.append(f'<section><h2>{e(i18n.t("st_todo"))}<span class="count num">{len(todo)}</span></h2>'
+            out.append(f'{section(todo)}<h2>{e(i18n.t("st_todo"))}<span class="count num">{len(todo)}</span></h2>'
                        '<div class="grid">' + ''.join(ach_card(a) for a in sorted(todo, key=rarity_key))
                        + '</div></section>')
         if secret:
-            out.append(f'<section><h2>{e(i18n.t("st_hidden"))}<span class="count num">{len(secret)}</span>'
+            out.append(f'{section(secret)}<h2>{e(i18n.t("st_hidden"))}<span class="count num">{len(secret)}</span>'
                        f'<span class="hint">{e(i18n.t("st_hidden_hint"))}</span></h2>'
                        '<div class="grid">' + ''.join(ach_card(a) for a in sorted(secret, key=rarity_key))
                        + '</div></section>')
         out.append('</div>')
         if got:
-            out.append(f'<section><h2>{e(i18n.t("st_done"))}<span class="count num">{len(got)}</span></h2>'
+            out.append(f'{section(got)}<h2>{e(i18n.t("st_done"))}<span class="count num">{len(got)}</span></h2>'
                        '<div class="grid">'
                        + ''.join(ach_card(a) for a in sorted(got, key=lambda a: (-a['unlocked_at'], a['order'])))
                        + '</div></section>')
         out.append(f'<p class="sub" style="margin-top:22px">{e(i18n.t("st_note"))}</p>')
-        return ''.join(out)
+        return f'<div class="z-on">{"".join(out)}</div>' if place else ''.join(out)
 
-    def challenges_html(self) -> str:
+    def challenges_html(self, place: Optional[Dict[str, Any]] = None) -> str:
         """Challenges tab: header, stat tiles and one card per challenge."""
         with self.lock:
             state, delta, error = self.state, list(self.delta_lines), self.error
@@ -1085,13 +1193,20 @@ class Live:
         except (OSError, KeyError, TypeError):
             saved_ts = 0
 
+        spots = zone_now.challenge_maps(self.game)
+        here = {c['name'] for c in missing if place and place['map'] in spots.get(c['name'], [])}
+
+        def section(cards: List[Dict[str, Any]]) -> str:
+            return '<section>' if any(c['name'] in here for c in cards) else '<section class="nohere">'
+
         def ratio(c: Dict[str, Any]) -> float:
             return max(0.0, min(100.0, 100.0 * (c['value'] or 0) / c['target'])) if c['target'] else 0.0
 
         def card(c: Dict[str, Any], cls: str = '', why: str = '', badge: str = '') -> str:
             p = ratio(c)
             obj = bl2_ca._dobj(c)
-            return (f'<div class="card {cls}"><div class="row"><span class="name" title="{e(name_of(c))}">'
+            mine = ' here' if c['name'] in here else ''
+            return (f'<div class="card {cls}{mine}"><div class="row"><span class="name" title="{e(name_of(c))}">'
                     f'{badge}{e(name_of(c))}</span><span class="val num"><strong>{c["value"]}</strong>'
                     f' / {c["target"]}</span></div><div class="bar"><i style="width:{p:.1f}%"></i></div>'
                     + (f'<div class="obj">{e(obj)}</div>' if obj else '')
@@ -1124,7 +1239,8 @@ class Live:
             second = step(2, i18n.t('ui_this'), e(obj), c['value'], c['target'],
                           'done' if ready else '',
                           i18n.t('ui_auto') if ready else i18n.t('ui_after'))
-            return (f'<div class="card lock"><div class="row"><span class="name">🔒 {e(name_of(c))}</span></div>'
+            mine = ' here' if c['name'] in here else ''
+            return (f'<div class="card lock{mine}"><div class="row"><span class="name">🔒 {e(name_of(c))}</span></div>'
                     f'{first}{second}<span class="cat">{e(cat_of(c))}</span></div>')
 
         out = [f'<header class="top hero" style="background-image:url(/art/{appid}/hero)">'
@@ -1160,8 +1276,13 @@ class Live:
             out.append(f'<section><div class="alert ok">'
                        f'{e(i18n.t("all_done") if not hidden else i18n.t("all_visible_done"))}</div></section>')
 
+        if missing:
+            zones = steam_achievements.load_zones(self.game)['zones']
+            out.append(zone_bar(place, zone_now.label(place, zones, i18n.LANG) if place else '',
+                                i18n.t('zn_ch', n=len(here)) if here else i18n.t('zn_ch0'),
+                                f'?tab=challenges&amp;game={self.game}'))
         if needs:
-            out.append(f'<section><h2>{e(i18n.t("ui_unlocks"))}<span class="count num">{len(needs)}</span></h2>'
+            out.append(f'{section(needs)}<h2>{e(i18n.t("ui_unlocks"))}<span class="count num">{len(needs)}</span></h2>'
                        '<div class="grid">')
             for c in sorted(needs, key=name_of):
                 out.append(lock_card(c))
@@ -1169,19 +1290,19 @@ class Live:
 
         todo = [c for c in missing if c not in needs and c not in hidden]
         if todo:
-            out.append(f'<section><h2>{e(i18n.t("ui_todo"))}<span class="count num">{len(todo)}</span></h2>'
+            out.append(f'{section(todo)}<h2>{e(i18n.t("ui_todo"))}<span class="count num">{len(todo)}</span></h2>'
                        '<div class="grid">')
             for c in sorted(todo, key=lambda c: -ratio(c)):
                 out.append(card(c, 'near' if ratio(c) >= 75 else '', c.get('hint') or ''))
             out.append('</div></section>')
 
         if hidden:
-            out.append(f'<section><h2>{e(i18n.t("ui_area"))}<span class="count num">{len(hidden)}</span></h2>'
+            out.append(f'{section(hidden)}<h2>{e(i18n.t("ui_area"))}<span class="count num">{len(hidden)}</span></h2>'
                        '<div class="grid">')
             for c in hidden:
                 out.append(card(c, 'area', c.get('unlock_text') or ''))
             out.append('</div></section>')
-        return ''.join(out)
+        return f'<div class="z-on">{"".join(out)}</div>' if place else ''.join(out)
 
     def title(self) -> str:
         with self.lock:
@@ -1191,12 +1312,12 @@ class Live:
         return (f"{len(state['done'])}/{state['required_count']} - "
                 f"{len(state['missing'])} left - BL2")
 
-    def payload(self, game: Optional[str] = None) -> Dict[str, Any]:
+    def payload(self, game: Optional[str] = None, char: Optional[str] = None) -> Dict[str, Any]:
         with self.lock:
             state = self.state
         game = self.pick_game(game)
         if state is None:
-            return {'html': self.html(game), 'game': game,
+            return {'html': self.html(game, char), 'game': game,
                     'heading': i18n.t('title'), 'sub': i18n.t('waiting'),
                     'pct': 0, 'title': 'BL2 tracker - waiting', 'text': ''}
         total = state['required_count']
@@ -1210,7 +1331,7 @@ class Live:
                + (' - ' + i18n.t('wrapped_counters', n=len(state['overflow'])) if state.get('overflow') else '')
                + f" | {meta['character']} {i18n.t('level_word')} {meta['level']} | "
                + f"{i18n.t('save_written')} {meta['written']}")
-        return {'html': self.html(game), 'game': game, 'heading': i18n.t('title'), 'sub': sub,
+        return {'html': self.html(game, char), 'game': game, 'heading': i18n.t('title'), 'sub': sub,
                 'pct': round(100.0 * done / total, 1) if total else 0,
                 'title': self.title(), 'text': '\n'.join(self.text(max_items=40, budget=200))}
 
@@ -1340,8 +1461,9 @@ def run_server(live: Live, port: int, host: str = '127.0.0.1') -> None:
                     return
                 query = parse_qs(urlsplit(self.path).query)
                 game = (query.get('game') or [None])[0]
+                char = (query.get('char') or [None])[0]
                 if self.path.startswith('/state.json'):
-                    self._send(json.dumps(live.payload(game)).encode('utf-8'),
+                    self._send(json.dumps(live.payload(game, char)).encode('utf-8'),
                                'application/json; charset=utf-8')
                     return
                 if self.path.startswith('/health'):
@@ -1349,7 +1471,8 @@ def run_server(live: Live, port: int, host: str = '127.0.0.1') -> None:
                     return
                 tab = (query.get('tab') or ['challenges'])[0]
                 sort = (query.get('sort') or ['rarity'])[0]
-                self._send(render_page(live, tab=tab, sort=sort, game=game).encode('utf-8'),
+                self._send(render_page(live, tab=tab, sort=sort, game=game, char=char,
+                                       only=(query.get('only') or ['0'])[0] == '1').encode('utf-8'),
                            'text/html; charset=utf-8')
             except Exception as exc:  # noqa: BLE001 - never leave the browser hanging
                 try:
@@ -1530,7 +1653,137 @@ def overlay_selftest(save: str) -> int:
     return 0 if ok else 1
 
 
+def bl1_selftest() -> None:
+    """Borderlands 1 details, from a save built here (no real save needed)."""
+    import struct
+    import tempfile
+
+    def text(v: str) -> bytes:
+        return struct.pack('<i', len(v) + 1) + v.encode('cp1252') + b'\0'
+
+    def ints(*v: int) -> bytes:
+        return struct.pack(f'<{len(v)}i', *v)
+
+    def mission(code: str, status: int) -> bytes:
+        return text(code) + ints(status, 0, 0, 1) + text('None') + ints(1)
+
+    codes = list(bl1_details._missions()['claptraps'])
+    first = ints(0) + text(codes[0]) + ints(2) + mission(codes[0], 4) + mission(codes[1], 1)
+    second = ints(1) + text(codes[0]) + ints(1) + mission(codes[0], 1)     # started again: still done
+    blob = (b'WSG' + ints(2) + b'PLYR' + ints(39) + text('gd_lilith.Character.CharacterClass_Lilith')
+            + ints(12, 0, 0, 0, 0, 0) + ints(0) + ints(0, 0, 0, 0) + ints(0) + ints(0) + ints(12, 2) + ints(0)
+            + ints(0, 3, 0) + struct.pack('<H', 1) + struct.pack('<HBi', bl1_save.STAT_ARID_MISSIONS, 1, 7)
+            + ints(1) + text('Fyrestone') + text('Fyrestone') + ints(*[0] * 8)
+            + ints(2) + first + second + ints(60) + text('20260101000000') + text('Test'))
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, 'Save0001.sav')
+        with open(path, 'wb') as fh:
+            fh.write(blob)
+        char = bl1_save.Roster([path]).pick('nobody')      # unknown character: the last one played
+    assert char and (char['character'], char['class'], char['level']) == ('Test', 'Lilith', 12), char
+    assert char['stats'] == {bl1_save.STAT_ARID_MISSIONS: 7}, char['stats']
+    dets = bl1_details.details(char, [{'api': 'Achievement_15', 'desc': 'Reached Level 10'},
+                                      {'api': 'Achievement_16', 'desc': 'Reached Level 20'}])
+    claptraps = dets['Achievement_46']
+    assert (claptraps['done'], claptraps['total']) == (1, 10), claptraps
+    assert sorted(i['state'] for i in claptraps['items'])[:2] == ['active', 'done']
+    assert (dets['Achievement_15']['done'], dets['Achievement_16']['done']) == (10, 12), 'levels'
+    for cut in range(0, len(blob) - 5, 7):                 # the game may be mid-write
+        try:
+            bl1_save.parse(blob[:cut])
+        except bl1_save.SaveError:
+            continue
+        raise AssertionError(f'a save cut at byte {cut} must be refused')
+    print('bl1 selftest OK - save reading, missions, levels, truncated saves')
+
+
+def zone_selftest() -> None:
+    """Where the player is: map tables, the first game's log, and the recent saves' formats."""
+    import struct
+    import tempfile
+    from borderlands.datautil.protobuf import write_protobuf
+
+    for game in ('bl1', 'bl2', 'tps', 'bl3', 'ttw', 'bl4'):
+        table = zone_now.tables(game)
+        keys = {z['key'] for z in steam_achievements.load_zones(game)['zones']}
+        for code, (name, zones) in table['maps'].items():
+            assert (name or zones) and set(zones) <= keys, (game, code, zones)
+        assert set((table.get('stations') or {}).values()) <= set(table['maps']), game
+        if game in bl2_ca.GAMES:
+            names = {c.name for c in bl2_ca.GAMES[game]['app'](['-q', 'x']).challenges.values()}
+            for challenge, codes in zone_now.challenge_maps(game).items():
+                assert challenge in names and set(codes) <= set(table['maps']), (game, challenge)
+
+    assert zone_now.station_map('bl2', 'IceToSanctuary') == 'ice_p'
+    assert zone_now.station_map('tps', 'Zone_3.InnerHullToLaser') == 'innerhull_p'
+    assert zone_now.station_map('bl2', 'None') is None
+    root = '/Game/GameData/FastTravel/'
+    for game, path, code in (
+            ('bl3', root + 'FTS_DesertVault.FTS_DesertVault', 'desertvault'),
+            ('bl3', root + 'FTS_Desert2.FTS_Desert2', 'desert'),
+            ('bl3', root + 'ResurrectTravelStations/AutoGen/Monastery/RTS_AUTOGEN_X_87.RTS_AUTOGEN_X_87', 'monastery'),
+            ('bl3', '/Game/PatchDLC/Hibiscus/GameData/FastTravel/FTS_DLC2_VillageGardens.X', 'village'),
+            ('bl3', '/Game/PatchDLC/Alisma/GameData/FastTravel/FTS_New.FTS_New', 'alisma'),
+            ('ttw', root + 'LevelTravelStations/LTS_Overworld_Climb.LTS_Overworld_Climb', 'overworld')):
+        assert zone_now.path_map(game, path) == code, (path, zone_now.path_map(game, path))
+    for args, code in ((('World_P', 'mountains_RegionA', ''), 'mountains'),
+                       (('World_P', 'KairosGeneric', 'World_P.FT_SHA_ZanesBar'), 'shatteredlands'),
+                       (('Vault_Grasslands_P', '', ''), 'grasslands'), (('Cello_P', '', ''), 'cello_p'),
+                       (('Raid1_P', '', ''), None)):
+        assert zone_now.bl4_map(*args) == code, (args, zone_now.bl4_map(*args))
+
+    # AES-256: the example of FIPS 197, appendix C.3
+    plain = zone_now.aes256_ecb_decrypt(bytes(range(32)), bytes.fromhex('8ea2b7ca516745bfeafc49904b496089'))
+    assert plain.hex() == '00112233445566778899aabbccddeeff', plain.hex()
+
+    # Borderlands 3: a save encrypted here, on its second playthrough
+    body = write_protobuf({14: [[0, 1]], 52: [[2, b'FTS_City.FTS_City'], [2, b'FTS_Beach.FTS_Beach']]})
+    coded = bytearray()
+    for i, b in enumerate(body):
+        before = coded[i - 32] if i >= 32 else zone_now._UE4_PREFIX[i]
+        coded.append(b ^ before ^ zone_now._UE4_XOR[i % 32])
+    text = struct.pack('<i', 4) + b'abc\0'
+    blob = (b'GVAS' + bytes(18) + text + bytes(4) + struct.pack('<i', 1) + bytes(20) + text
+            + struct.pack('<i', len(coded)) + bytes(coded))
+    station = zone_now.ue4_station('bl3', blob)
+    assert station and zone_now.path_map('bl3', station) == 'beach', station
+    try:
+        zone_now.ue4_station('bl3', blob[:-3])
+        raise AssertionError('a truncated save must be refused')
+    except ValueError:
+        pass
+
+    # Borderlands 1: the log is followed as it grows, and starts over at each launch
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, 'Launch.log')
+
+        def write(mode: str, data: str) -> Optional[str]:
+            with open(path, mode) as fh:
+                fh.write(data)
+            return log.get()['map']
+
+        log = zone_now.LogFollower(lambda: [path])
+        assert write('w', 'Log: open 1\nLog: LoadMap: menumap?Name=x\n') is None
+        assert write('a', 'Log: preparing map change from menumap to FakeEntry\n'
+                          'Log: preparing map change from FakeEntry to arid_p\nLog: prep') == 'arid_p'
+        assert write('a', 'aring map change from arid_p to Dry_P\n') == 'dry_p'
+        assert write('a', 'Log: LoadMap: menumap\n') == 'dry_p'
+        assert write('w', 'Log: open 2\n') is None
+
+        locator = zone_now.Locator()
+        locator.sources = {'bl1e': log}
+        write('a', 'Log: preparing map change from Loader to dlc4_ss_canyon_p\n')
+        now = time.time()
+        assert locator.locate('bl1e', 'Fyrestone', now)['zones'] == ['dlc_claptrap'], 'the log wins'
+        assert locator.locate('bl1e', 'Fyrestone', now, use_log=False)['map'] == 'arid_p', 'other character'
+        assert locator.locate('bl1e', 'Fyrestone', now + 9000)['map'] == 'arid_p', 'log older than the save'
+        assert locator.locate('bl2', 'None', now) is None and locator.locate('bl4') is None
+    print('zone selftest OK - map tables, Borderlands 1 log, Borderlands 3 and 4 formats')
+
+
 def selftest() -> int:
+    bl1_selftest()
+    zone_selftest()
     """Pure-logic checks: monitor placement, primary ordering, empty-state payload."""
     from argparse import Namespace
 
@@ -1628,6 +1881,19 @@ def selftest() -> int:
         print(f'details selftest OK - World Traveler {world["done"]}/{world["total"]} maps, '
               f'Did It All {dets["Achievement_49"]["done"]}/{dets["Achievement_49"]["total"]} missions')
 
+        # current zone: matching cards are highlighted, and the filter only acts when a zone is known
+        locate = rendering.locator.locate
+        rendering.locator.locate = lambda *a, **k: {'map': 'ice_p', 'name': 'Three Horns - Divide',
+                                                    'zones': ['three_horns'], 'ts': int(time.time())}
+        page = render_page(rendering, tab='steam', game='bl2', only=True)
+        assert 'data-only="1"' in page and 'class="zbar"' in page and 'class="z-on"' in page, 'zone bar'
+        assert i18n.t('zn_now') in page and re.search(r'class="card ach \w+ here"', page), 'highlighted card'
+        rendering.locator.locate = lambda *a, **k: None
+        page = render_page(rendering, tab='steam', game='bl2', only=True)
+        assert 'class="zbar"' not in page and 'class="z-on"' not in page and ' here"' not in page, 'unknown zone'
+        rendering.locator.locate = locate
+        print('zone selftest OK - highlighting and filter')
+
         # The Pre-Sequel's Challenger: no save yet, then a test save built from this BL2 one
         # (its player data, with a Pre-Sequel challenge block written by the save library).
         import tempfile
@@ -1642,11 +1908,13 @@ def selftest() -> int:
         by = {ch.name: cid for cid, ch in tps.challenges.items()}
         values = {cid: ch.levels[0] for cid, ch in tps.challenges.items()}
         values[by['Get a Rocket up Ya']] = 3        # rocket chain not started: its hidden ones wait
+        values[by['Big Game Hunt']] = 0             # kraggons: to do in Serenity's Waste
         values[by['Collateral Damage']] = 7         # past its target, but still hidden in the game
         blob = wrap_challenges(data={'unknown': 4, 'challenges': [
             {'id': cid, 'first_one': 6, 'total_value': v, 'second_one': 1, 'previous_value': 0}
             for cid, v in values.items()]}, endian=tps.config.endian)
         pb[15] = [(pb[15][0][0], blob)]
+        pb[17] = [[2, b'MoonsurfaceToDeadsurface']]
         with tempfile.TemporaryDirectory() as tmp:
             fake = os.path.join(tmp, 'Save0001.sav')
             with open(fake, 'wb') as fh:
@@ -1662,6 +1930,8 @@ def selftest() -> int:
             page = render_page(rendering, tab='challenges', game='tps')
             assert i18n.t('title_tps') in page and '/art/261640/hero' in page, 'Pre-Sequel challenges panel'
             assert f'{len(st["done"])}/{st["required_count"]}' in page, 'tab count'
+            assert "<strong>Serenity's Waste</strong>" in page, 'Pre-Sequel zone'
+            assert re.search(r'class="card  here"><div class="row"><span class="name" title="Big Game Hunt"', page)
         rendering.tps = None
         print(f'tps selftest OK - Challenger: {len(st["done"])}/{st["required_count"]} on a test save, '
               'hidden rocket chain held back')

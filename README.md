@@ -35,6 +35,8 @@ plus a live tracker for the two big "finish every challenge" grinds:
 - **Hidden achievements** too, blurred until you hover them (no spoilers by accident)
 - Sort **by rarity** (easiest first, with the % of players) or **by zone**: see what is
   left to do on the map you are standing in
+- **Knows which map you are on**, in every game: what can be done there is highlighted, and one
+  click shows only that
 - A hint under every achievement: where to go, what to do, and what is **missable**
 - Each game wears its own colours, logo and art
 
@@ -48,6 +50,8 @@ plus a live tracker for the two big "finish every challenge" grinds:
 - **BL2 – "Details" on achievement cards**: what is done and what is left, straight from the
   save. This covers maps for World Traveler and the explorers (with the named locations to look
   for), side missions for Did It All and the DLC, and challenges.
+- **BL1 Enhanced – "Details" too**: missions left per region and who gives them, Claptrap
+  rescues, DLC missions and levels, for the character of your choice
 - Shows **only what is left**, closest to done first, updated as soon as the game saves
 - Knows the **hidden challenges** and tells you which other challenge to push to reveal them
 - Warns you about **wrapped counters** that can block the achievement
@@ -146,6 +150,9 @@ command-line option and every file.
 GPL-3.0, see [LICENSE](LICENSE).
 
 - Named locations per map from the [segmentnext.com guide](https://segmentnext.com/borderlands-2/named-locations).
+- Which challenge to work on where: based on the trophy guides of
+  [fuzionbyte.com](https://www.fuzionbyte.com/borderlands-2-challenge-accepted-trophy-guide/).
+- Station and map names from the data dumps behind [Gibbed's save editors](https://github.com/gibbed).
 - Save-file reading adapted from [apocalyptech/borderlands2](https://github.com/apocalyptech/borderlands2) (GPL-3.0).
 - Borderlands, Claptrap and the game art and clip used here belong to Gearbox Software and 2K.
   This is an unofficial fan project, not affiliated with or endorsed by them.

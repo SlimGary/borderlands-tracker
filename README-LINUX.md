@@ -106,6 +106,11 @@ included). Direct link: `http://127.0.0.1:8788/?tab=steam&game=bl3&sort=zone`
 - Don't care about a game (say the original BL1 next to the Enhanced one)? Hover its button and
   click the `×` to hide it; "Show hidden games" brings them back. Like the other choices, this is
   remembered per browser/device.
+- **Borderlands 1 Enhanced details**: with a save on this machine, the "Details" button on a card
+  shows what is done and what is left (missions of the Arid Badlands and the Rust Commons with who
+  gives them, Claptrap rescues, T.K.'s brains, the Knoxx and Claptrap DLC missions, levels). They
+  come from the character played last; click another name above the cards to switch. The save is
+  only read, never written. The original (non-Enhanced) Borderlands 1 is not supported here.
 - **Hidden achievements** are listed too, with their real name and description, blurred
   until you hover or tap the card (no accidental spoilers).
 - **Sort by rarity**: locked ones most-common first (global unlock rate from Steam, fetched
@@ -135,6 +140,30 @@ included). Direct link: `http://127.0.0.1:8788/?tab=steam&game=bl3&sort=zone`
 Console: `python3 steam_achievements.py --list-games`, then
 `python3 steam_achievements.py --game bl3 --by-zone` (`--all` to include unlocked ones,
 `--offline` to skip the unlock rates, `--lang en`).
+
+### Current zone
+
+The dashboard finds which map you are on and shows it above the cards. Achievements and challenges
+tied to that map get a green outline; **Only this zone** hides the rest (remembered per device, or
+`&only=1` in the address). When the map is unknown, the bar is not shown and nothing is hidden.
+
+| Game | Where it comes from | When it changes |
+|---|---|---|
+| BL1, BL1 Enhanced | the game's log (`WillowGame/Logs/Launch.log`), then the Enhanced save | as each map loads, also as a guest in co-op |
+| BL2, The Pre-Sequel | last station or map exit used, in the save | when the game saves (it does on each map change) |
+| BL3, Wonderlands | last active station, in the most recent save | when the game saves |
+| BL4 | last region, in the most recent save | when the game saves |
+
+- These files are only read, never written, and nothing leaves your machine.
+- "Last seen in" replaces "You are in" when the file is more than 12 hours old.
+- Achievements follow `steam_zones/<game>.json`. BL2's World Traveler and explorer achievements
+  follow your save instead: they light up only on maps you have not fully explored.
+- BL2 and Pre-Sequel challenges have no location in the game. The list of maps where each one is easy
+  to work on is hand-made (trophy guides plus game knowledge), so treat it as a suggestion.
+  It is in `assets/maps.json`, under `challenges`; weapon, element or loot challenges can be
+  done anywhere and are never highlighted.
+- Not tried on real files yet: The Pre-Sequel, the original BL1, and Windows. BL4 needs a Steam
+  save (the encryption key depends on the Steam id).
 
 ### Proton / borderless
 
@@ -215,6 +244,9 @@ is at `loot-midget/bl2_save_edit.py` instead.)
 - `bl2_ca.py` — the tracker (reads the save, computes remaining challenges)
 - `bl2_live.py` — live surfaces: `--overlay`, `--hud`, `--serve`
 - `steam_achievements.py` — Steam achievements of every Borderlands game, from the local Steam cache
+- `bl1_save.py`, `bl1_details.py` — Borderlands 1 Enhanced: save reader and achievement details
+- `zone_now.py` — which map the player is on, per game; `assets/maps.json` — map, station and
+  challenge tables it uses
 - `steam_zones/*.json` — where each achievement is earned, per game (hand-written, with sources)
 - `i18n.py`, `fr_challenges.py` — French/English text
 - `loot-midget/bl2_save_edit.py` — save editor (used for the overflow fix)
@@ -229,5 +261,7 @@ The Gearbox / 2K material listed below is not covered by it.
 
 - The save-file reading code in `borderlands/` is adapted from
   [apocalyptech/borderlands2](https://github.com/apocalyptech/borderlands2) (GPL-3.0).
+- Station and map names in `assets/maps.json` come from the data dumps behind
+  [Gibbed's save editors](https://github.com/gibbed) and from the first game's own files.
 - Borderlands, Claptrap and the BL3 loading-screen clip used in `assets/cl4p.webm` belong to
   Gearbox Software / 2K. This is an unofficial fan tool, not affiliated with them.

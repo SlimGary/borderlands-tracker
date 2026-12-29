@@ -325,6 +325,7 @@ def analyze(path: str, game: str = 'bl2') -> Dict[str, Any]:
     return {
         'meta': meta,
         'required_count': len(required),
+        'station': _txt(data.get('last_fast_travel') or ''),    # last station or map exit used
         'done': done,
         'missing': missing,
         'absent': absent,
