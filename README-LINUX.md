@@ -118,6 +118,8 @@ included). Direct link: `http://127.0.0.1:8788/?tab=steam&game=bl3&sort=zone`
 - **Sort by zone**: what is left in each map, planet region or DLC, in game order, with a hint
   on where and how to get it. Missable ones are flagged. An achievement tied to several maps is
   listed under each of them. The game, the sort and the tab are remembered on that device.
+- **Unlocked ones: show / hide**: hides the achievements you already have, in every game (also
+  remembered per device, or `&got=0` in the address).
 - Steam has no zone data: the mapping is hand-written in `steam_zones/<game>.json`
   (`zones`, `places`, plus the `sources` it was checked against and the `uncertain` entries).
   Fix a location there - the dashboard picks the change up on its next refresh.

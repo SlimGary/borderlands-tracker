@@ -199,13 +199,16 @@ PAGE_HEAD = """<!doctype html>
  .ach.secret .ico{{filter:grayscale(1) blur(4px);transition:filter .2s ease}}
  .ach.secret:hover .spoil,.ach.secret:focus .spoil,.ach.secret:focus-within .spoil{{filter:none;user-select:auto}}
  .ach.secret:hover .ico,.ach.secret:focus .ico{{filter:grayscale(1)}}
- .seg{{display:inline-flex;align-items:center;gap:4px;margin:4px 0 0;padding:3px;border-radius:999px;
+ .seg{{display:inline-flex;align-items:center;gap:4px;margin:4px 8px 0 0;padding:3px;border-radius:999px;
    background:var(--panel);border:1px solid var(--line);font-size:.85rem}}
  .seg .k{{color:var(--dim);padding:0 8px 0 10px}}
  .seg a{{color:var(--dim);text-decoration:none;padding:4px 12px;border-radius:999px}}
  .seg a:hover{{color:var(--fg)}}
  .wrap[data-sort=rarity] .seg a[data-s=rarity],.wrap[data-sort=zone] .seg a[data-s=zone]{{
    background:var(--g1);color:#0b0d10;font-weight:600}}
+ .wrap[data-got="1"] .seg a[data-o="1"],.wrap[data-got="0"] .seg a[data-o="0"]{{
+   background:var(--g1);color:#0b0d10;font-weight:600}}
+ .wrap[data-got="0"] .v-got{{display:none}}
  .wrap[data-sort=rarity] .v-zone,.wrap[data-sort=zone] .v-rarity{{display:none}}
  .ach .where{{font-size:.85rem;color:var(--accent)}}
  .zbar{{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:16px 0 12px;padding:10px 14px;
@@ -255,7 +258,7 @@ PAGE_HEAD = """<!doctype html>
  @media (min-width:2400px){{ html{{font-size:22px}} .wrap{{max-width:2800px}} }}
  @media (prefers-reduced-motion:reduce){{ *{{animation:none!important;transition:none!important}} }}
 {theme_css}
-</style></head><body><div class="wrap" id="w" data-tab="{tab}" data-sort="{sort}" data-game="{game}" data-char="{char}" data-only="{only}">
+</style></head><body><div class="wrap" id="w" data-tab="{tab}" data-sort="{sort}" data-game="{game}" data-char="{char}" data-only="{only}" data-got="{got}">
 <div id="t">{body}</div>
 <p class="sub" id="s" hidden>{sub}</p>
 <p class="note"><span class="chip live" id="live">{live}</span> &nbsp;<span id="n">{note}</span></p>
@@ -289,6 +292,7 @@ PAGE_HEAD = """<!doctype html>
     if (!q.has('sort') && localStorage.getItem('bl2.sort')) wrap.dataset.sort = localStorage.getItem('bl2.sort');
     if (!q.has('game') && localStorage.getItem('bl2.game')) wrap.dataset.game = localStorage.getItem('bl2.game');
     if (!q.has('only') && localStorage.getItem('bl2.only')) wrap.dataset.only = localStorage.getItem('bl2.only');
+    if (!q.has('got') && localStorage.getItem('bl2.got')) wrap.dataset.got = localStorage.getItem('bl2.got');
   }} catch (e) {{}}
   var hideCss = document.createElement('style'); document.head.appendChild(hideCss);
   function hiddenGames() {{
@@ -296,7 +300,7 @@ PAGE_HEAD = """<!doctype html>
   }}
   function setAddress() {{
     history.replaceState(null, '', '?tab=' + wrap.dataset.tab + '&sort=' + wrap.dataset.sort + '&game=' + wrap.dataset.game
-                         + '&only=' + wrap.dataset.only
+                         + '&only=' + wrap.dataset.only + '&got=' + wrap.dataset.got
                          + (wrap.dataset.char ? '&char=' + encodeURIComponent(wrap.dataset.char) : ''));
   }}
   function selectGame(g) {{
@@ -326,7 +330,7 @@ PAGE_HEAD = """<!doctype html>
       try {{ localStorage.setItem('bl2.hidden', JSON.stringify(h)); }} catch (e) {{}}
       applyHidden(); return;
     }}
-    var a = ev.target.closest && ev.target.closest('a[data-t],a[data-s],a[data-g],a[data-c],a[data-z]');
+    var a = ev.target.closest && ev.target.closest('a[data-t],a[data-s],a[data-g],a[data-c],a[data-z],a[data-o]');
     if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
     ev.preventDefault();
     if (a.dataset.t) wrap.dataset.tab = a.dataset.t;
@@ -337,6 +341,10 @@ PAGE_HEAD = """<!doctype html>
     if (a.dataset.z) {{
       wrap.dataset.only = a.dataset.z;
       try {{ localStorage.setItem('bl2.only', a.dataset.z); }} catch (e) {{}}
+    }}
+    if (a.dataset.o) {{
+      wrap.dataset.got = a.dataset.o;
+      try {{ localStorage.setItem('bl2.got', a.dataset.o); }} catch (e) {{}}
     }}
     if (a.dataset.g) {{ selectGame(a.dataset.g); return; }}
     if (a.hasAttribute('data-c')) {{ wrap.dataset.char = a.dataset.c; setAddress(); poll(); return; }}
@@ -391,13 +399,15 @@ SORTS = ('rarity', 'zone')
 
 
 def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: str = 'rarity',
-                game: Optional[str] = None, char: Optional[str] = None, only: bool = False) -> str:
+                game: Optional[str] = None, char: Optional[str] = None, only: bool = False,
+                got: bool = True) -> str:
     """Server-side render, so the dashboard never depends on JavaScript."""
     payload = live.payload(game, char)
     return PAGE_HEAD.format(refresh=refresh,
                             game=_esc(payload['game'] or ''),
                             char=_esc(char or ''),
                             only='1' if only else '0',
+                            got='1' if got else '0',
                             theme_css=theme_css(),
                             easter=easter_egg(),
                             tab=tab if tab in TABS else TABS[0],
@@ -1116,6 +1126,13 @@ class Live:
                    f'{e(i18n.t("st_by_rarity"))}</a>'
                    f'<a data-s="zone" href="?tab=steam&amp;sort=zone&amp;game={e(game or "")}">'
                    f'{e(i18n.t("st_by_zone"))}</a></div>')
+        if got:
+            out.append('<div class="seg">'
+                       f'<span class="k">{e(i18n.t("st_got"))}</span>'
+                       f'<a data-o="1" href="?tab=steam&amp;got=1&amp;game={e(game or "")}">'
+                       f'{e(i18n.t("st_got_show"))}</a>'
+                       f'<a data-o="0" href="?tab=steam&amp;got=0&amp;game={e(game or "")}">'
+                       f'{e(i18n.t("st_got_hide"))}</a></div>')
 
         # -- by zone: everything still to do in a map / DLC, in game order --
         out.append('<div class="v-zone"><div class="zones">')
@@ -1160,10 +1177,10 @@ class Live:
                        + '</div></section>')
         out.append('</div>')
         if got:
-            out.append(f'{section(got)}<h2>{e(i18n.t("st_done"))}<span class="count num">{len(got)}</span></h2>'
+            out.append(f'<div class="v-got">{section(got)}<h2>{e(i18n.t("st_done"))}<span class="count num">{len(got)}</span></h2>'
                        '<div class="grid">'
                        + ''.join(ach_card(a) for a in sorted(got, key=lambda a: (-a['unlocked_at'], a['order'])))
-                       + '</div></section>')
+                       + '</div></section></div>')
         out.append(f'<p class="sub" style="margin-top:22px">{e(i18n.t("st_note"))}</p>')
         return f'<div class="z-on">{"".join(out)}</div>' if place else ''.join(out)
 
@@ -1472,7 +1489,8 @@ def run_server(live: Live, port: int, host: str = '127.0.0.1') -> None:
                 tab = (query.get('tab') or ['challenges'])[0]
                 sort = (query.get('sort') or ['rarity'])[0]
                 self._send(render_page(live, tab=tab, sort=sort, game=game, char=char,
-                                       only=(query.get('only') or ['0'])[0] == '1').encode('utf-8'),
+                                       only=(query.get('only') or ['0'])[0] == '1',
+                                       got=(query.get('got') or ['1'])[0] != '0').encode('utf-8'),
                            'text/html; charset=utf-8')
             except Exception as exc:  # noqa: BLE001 - never leave the browser hanging
                 try:
@@ -1893,6 +1911,8 @@ def selftest() -> int:
         assert 'class="zbar"' not in page and 'class="z-on"' not in page and ' here"' not in page, 'unknown zone'
         rendering.locator.locate = locate
         print('zone selftest OK - highlighting and filter')
+        assert 'data-got="1"' in page and 'class="v-got"' in page, 'unlocked achievements are shown by default'
+        assert 'data-got="0"' in render_page(rendering, tab='steam', game='bl2', got=False), 'and can be hidden'
 
         # The Pre-Sequel's Challenger: no save yet, then a test save built from this BL2 one
         # (its player data, with a Pre-Sequel challenge block written by the save library).
