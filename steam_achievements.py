@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 APPID = 49520
 STEAMID64_BASE = 76561197960265728
-ICON_URL = 'https://cdn.akamai.steamstatic.com/steamcommunity/public/images/apps/{appid}/{icon}'
+ICON_URL = 'https://shared.fastly.steamstatic.com/community_assets/images/apps/{appid}/{icon}'
 RARITY_URL = ('https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/'
               'v0002/?gameid={appid}&format=json')
 RARITY_MAX_AGE = 24 * 3600
