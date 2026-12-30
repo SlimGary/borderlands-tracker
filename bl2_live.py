@@ -156,6 +156,58 @@ _SPLASH_SUBS: Dict[str, List[str]] = {
         'Certified moron, licensed public hazard',
     ],
 }
+_FRIENDS_CACHE: Dict[str, Dict[str, str]] = {}
+_BESTPIG_FALLBACK = {'76561197972300305'}       # ---=[BestPig]=--- (Steam friend)
+
+
+def _steam_friends() -> Dict[str, str]:
+    """steamid64 -> persona name, from Steam's local friend cache (friendstore_playercache)."""
+    if _FRIENDS_CACHE:
+        return _FRIENDS_CACHE.get('m', {})
+    out: Dict[str, str] = {}
+    bases = [os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)'), r'C:\Program Files']
+    for base in bases:
+        ud = os.path.join(base, 'Steam', 'userdata')
+        if not os.path.isdir(ud):
+            continue
+        try:
+            subs = os.listdir(ud)
+        except OSError:
+            continue
+        for sub in subs:
+            p = os.path.join(ud, sub, 'config', 'localconfig.vdf')
+            if not os.path.exists(p):
+                continue
+            try:
+                txt = open(p, 'r', encoding='utf-8', errors='replace').read()
+            except OSError:
+                continue
+            m = re.search(r'"friendstore_playercache"\s*"\[(.*?)\]"', txt, re.S)
+            if not m:
+                continue
+            blob = m.group(1).replace('\\"', '"').replace('\\\\', '\\')
+            try:
+                for ent in json.loads('[' + blob + ']'):
+                    sid = str(ent.get('steamid') or '')
+                    nm = str(ent.get('persona_name') or '')
+                    if len(sid) == 17 and nm:
+                        out[sid] = nm
+            except Exception:
+                pass
+    _FRIENDS_CACHE['m'] = out
+    return out
+
+
+def _is_bestpig(who: str) -> bool:
+    who = (who or '').strip()
+    if not who:
+        return False
+    if who in _BESTPIG_FALLBACK:
+        return True
+    nm = _steam_friends().get(who, '')
+    return 'bestpig' in nm.lower()
+
+
 _SPLASH_FAT: Dict[str, List[str]] = {
     'fr': [
         "Connaisseur de filles rondes, expert en rondeurs qui débordent",
@@ -184,11 +236,11 @@ _last_sub = [None]
 def _splash_sub(viewer: str = '') -> str:
     """Random (or viewer-targeted) subtitle for the intro splash.
 
-    Viewer 'bestpig' (cookie blwho, set via ?who=bestpig): 1 load in 3 gets a
-    fat-girl reference; everybody else never does.
+    Viewer = SteamID64 from ?who=<id>: if it resolves to BestPig in the local Steam
+    friends cache, 1 load in 3 gets a fat-girl reference; everybody else never does.
     """
     lang = i18n.LANG if i18n.LANG in _SPLASH_SUBS else 'en'
-    if (viewer or '').strip().lower() == 'bestpig' and random.random() < 1.0 / 3.0:
+    if _is_bestpig(viewer) and random.random() < 1.0 / 3.0:
         pool = _SPLASH_FAT.get(lang) or _SPLASH_FAT['en']
     else:
         pool = _SPLASH_SUBS.get(lang) or _SPLASH_SUBS['en']
@@ -482,6 +534,7 @@ PAGE_HEAD = """<!doctype html>
   }}
   var wrap = document.getElementById('w');
   var q = new URLSearchParams(location.search);
+  var whoQ = q.get('who') || '';
   try {{   // the skin switch: ?theme=0/1 wins, else the device remembers
     if (q.has('theme')) localStorage.setItem('bl2.theme', wrap.dataset.theme);
     else if (localStorage.getItem('bl2.theme') === '0' && wrap.dataset.theme !== '0') {{
@@ -522,7 +575,8 @@ PAGE_HEAD = """<!doctype html>
                          + '&only=' + wrap.dataset.only + '&got=' + wrap.dataset.got
                          + '&sec=' + wrap.dataset.sec
                          + '&hid=' + wrap.dataset.hid
-                         + (wrap.dataset.char ? '&char=' + encodeURIComponent(wrap.dataset.char) : ''));
+                         + (wrap.dataset.char ? '&char=' + encodeURIComponent(wrap.dataset.char) : '')
+                         + (whoQ ? '&who=' + encodeURIComponent(whoQ) : ''));
   }}
   function selectGame(g) {{
     wrap.dataset.game = g;
@@ -1830,16 +1884,8 @@ def run_server(live: Live, port: int, host: str = '127.0.0.1') -> None:
                     return
                 tab = (query.get('tab') or ['challenges'])[0]
                 sort = (query.get('sort') or ['rarity'])[0]
-                from urllib.parse import unquote
-                ck = self.headers.get('Cookie', '') if self.headers else ''
-                cw = re.search(r'(?:^|;\s*)blwho=([^;]+)', ck or '')
-                viewer = (unquote(cw.group(1)) if cw else '').strip().lower()[:32]
-                who_q = (query.get('who') or [''])[0].strip().lower()[:32]
+                viewer = (query.get('who') or [''])[0].strip()[:20]
                 extra = []
-                if who_q:
-                    viewer = who_q
-                    extra.append(('Set-Cookie',
-                                  f'blwho={who_q}; Path=/; Max-Age=31536000; SameSite=Lax'))
                 self._send(render_page(live, tab=tab, sort=sort, game=game, char=char,
                                        only=(query.get('only') or ['0'])[0] == '1',
                                        got=(query.get('got') or ['1'])[0] != '0',
