@@ -90,15 +90,8 @@ _SPLASH_SUBS: Dict[str, List[str]] = {
         'Doigte-cul diplômé, mention très bien en doigté douteux',
         'Doigte-cul de compétition, entraîné sur des Skags endormis',
         "Amoureux d'Elie, Elie n'a rien demandé",
-        'Connaisseur de filles rondes, expert en rondeurs qui débordent',
         "Amoureux d'Elie et fier de l'être — Elie, moins",
         "Elie et lui, une histoire d'amour que personne n'a demandée",
-        "Bestpig, grand amateur de filles rondes — la rondeur avant tout",
-        "Bestpig : les filles rondes, c'est son créneau",
-        "Bestpig aime les filles rondes ; elles, elles ne savent pas pourquoi",
-        "Bestpig, collectionneur de rondeurs certifiées",
-        "Bestpig préfère les courbes aux lignes droites",
-        "Bestpig, expert en rondeurs : son cœur penche pour les filles rondes",
         'Putain de boulet, certificat garanti à vie',
         'Connard fini, tireur médiocre',
         'Grosse merde ambulante… mais qui bouge encore',
@@ -148,15 +141,8 @@ _SPLASH_SUBS: Dict[str, List[str]] = {
         'Butt-fingerer, honours degree in questionable touch',
         'Competitive butt-fingerer, trained on sleeping Skags',
         "Elie's lover — Elie never asked for this",
-        'Enjoyer of fat girls, certified connoisseur of roundness',
         'In love with Elie and proud of it — Elie, less so',
         'Elie and him: a love story nobody asked for',
-        "Bestpig, connoisseur of round girls — roundness above all",
-        "Bestpig: fat girls are his niche",
-        "Bestpig loves fat girls, and fat girls have no idea why",
-        "Bestpig, collector of certified curves",
-        "Bestpig prefers curves to straight lines",
-        "Bestpig, the roundest heart for round girls",
         'Fucking idiot, certified for life',
         'Useless bastard, mediocre aim',
         'A walking pile of shit that still somehow moves',
@@ -170,26 +156,46 @@ _SPLASH_SUBS: Dict[str, List[str]] = {
         'Certified moron, licensed public hazard',
     ],
 }
+_SPLASH_FAT: Dict[str, List[str]] = {
+    'fr': [
+        "Connaisseur de filles rondes, expert en rondeurs qui débordent",
+        "Grand amateur de filles rondes — la rondeur avant tout",
+        "Les filles rondes, c'est son créneau",
+        "Il aime les filles rondes ; elles, elles ne savent pas pourquoi",
+        "Collectionneur de rondeurs certifiées",
+        "Il préfère les courbes aux lignes droites",
+        "Expert en rondeurs : son cœur penche pour les filles rondes",
+        "Un faible pour les filles rondes — la gravité est son alliée",
+    ],
+    'en': [
+        "Enjoyer of fat girls, certified connoisseur of roundness",
+        "Connoisseur of round girls — roundness above all",
+        "Fat girls are his niche",
+        "Loves fat girls, and fat girls have no idea why",
+        "Collector of certified curves",
+        "Prefers curves to straight lines",
+        "The roundest heart for round girls",
+        "A weakness for round girls — gravity is his ally",
+    ],
+}
 _last_sub = [None]
 
 
-def _splash_sub() -> str:
-    """Weighted pick for the intro splash: Bestpig lines land ~1 time in 3."""
-    pool = _SPLASH_SUBS.get(i18n.LANG) or _SPLASH_SUBS['en']
-    pigs = [x for x in pool if 'bestpig' in x.lower()]
-    others = [x for x in pool if 'bestpig' not in x.lower()]
-    weighted = [(x, 1.0) for x in others]
-    if pigs and others:
-        w = len(others) / (2.0 * len(pigs))          # pigs ~= 1/3 of total weight
-        weighted += [(x, w) for x in pigs]
-    elif pigs:
-        weighted = [(x, 1.0) for x in pigs]
-    lines = [x for x, _ in weighted]
-    weights = [w for _, w in weighted]
-    pick = lines[0]
+def _splash_sub(viewer: str = '') -> str:
+    """Random (or viewer-targeted) subtitle for the intro splash.
+
+    Viewer 'bestpig' (cookie blwho, set via ?who=bestpig): 1 load in 3 gets a
+    fat-girl reference; everybody else never does.
+    """
+    lang = i18n.LANG if i18n.LANG in _SPLASH_SUBS else 'en'
+    if (viewer or '').strip().lower() == 'bestpig' and random.random() < 1.0 / 3.0:
+        pool = _SPLASH_FAT.get(lang) or _SPLASH_FAT['en']
+    else:
+        pool = _SPLASH_SUBS.get(lang) or _SPLASH_SUBS['en']
+    pick = pool[0]
     for _ in range(4):
-        pick = random.choices(lines, weights=weights, k=1)[0]
-        if pick != _last_sub[0]:
+        pick = random.choice(pool)
+        if pick != _last_sub[0] or len(pool) == 1:
             break
     _last_sub[0] = pick
     return pick
@@ -678,13 +684,14 @@ SORTS = ('rarity', 'zone')
 
 def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: str = 'rarity',
                 game: Optional[str] = None, char: Optional[str] = None, only: bool = False,
-                got: bool = True, sec: bool = False, theme: bool = True, hid: bool = False) -> str:
+                got: bool = True, sec: bool = False, theme: bool = True, hid: bool = False,
+                viewer: str = '') -> str:
     """Server-side render, so the dashboard never depends on JavaScript."""
     payload = live.payload(game, char)
     splash = ''
     if theme:
         who_name = _steam_persona() or i18n.t('sp_hunter')
-        sub = _splash_sub()
+        sub = _splash_sub(viewer)
         splash = (SPLASH.replace('__NAME__', _esc(who_name)).replace('__SUB__', _esc(sub))
                   + '<template id="sp-tpl">'
                   + SPLASH.replace('__NAME__', '').replace('__SUB__', '') + '</template>')
@@ -1775,12 +1782,15 @@ def run_server(live: Live, port: int, host: str = '127.0.0.1') -> None:
         protocol_version = 'HTTP/1.1'
         server_version = 'bl2-live/1.0'
 
-        def _send(self, body: bytes, ctype: str, status: int = 200, cache: str = 'no-store') -> None:
+        def _send(self, body: bytes, ctype: str, status: int = 200, cache: str = 'no-store',
+                  extra: Optional[List[Tuple[str, str]]] = None) -> None:
             self.send_response(status)
             self.send_header('Content-Type', ctype)
             self.send_header('Content-Length', str(len(body)))
             self.send_header('Cache-Control', cache)
             self.send_header('Connection', 'close')
+            for k, v in (extra or []):
+                self.send_header(k, v)
             self.end_headers()
             self.wfile.write(body)
             self.close_connection = True
@@ -1820,13 +1830,24 @@ def run_server(live: Live, port: int, host: str = '127.0.0.1') -> None:
                     return
                 tab = (query.get('tab') or ['challenges'])[0]
                 sort = (query.get('sort') or ['rarity'])[0]
+                from urllib.parse import unquote
+                ck = self.headers.get('Cookie', '') if self.headers else ''
+                cw = re.search(r'(?:^|;\s*)blwho=([^;]+)', ck or '')
+                viewer = (unquote(cw.group(1)) if cw else '').strip().lower()[:32]
+                who_q = (query.get('who') or [''])[0].strip().lower()[:32]
+                extra = []
+                if who_q:
+                    viewer = who_q
+                    extra.append(('Set-Cookie',
+                                  f'blwho={who_q}; Path=/; Max-Age=31536000; SameSite=Lax'))
                 self._send(render_page(live, tab=tab, sort=sort, game=game, char=char,
                                        only=(query.get('only') or ['0'])[0] == '1',
                                        got=(query.get('got') or ['1'])[0] != '0',
                                        sec=(query.get('sec') or ['0'])[0] == '1',
                                        theme=(query.get('theme') or ['1'])[0] != '0',
-                                       hid=(query.get('hid') or ['0'])[0] == '1').encode('utf-8'),
-                           'text/html; charset=utf-8')
+                                       hid=(query.get('hid') or ['0'])[0] == '1',
+                                       viewer=viewer).encode('utf-8'),
+                           'text/html; charset=utf-8', extra=extra)
             except Exception as exc:  # noqa: BLE001 - never leave the browser hanging
                 try:
                     if self.path.startswith('/state.json'):
