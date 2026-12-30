@@ -91,6 +91,14 @@ _SPLASH_SUBS: Dict[str, List[str]] = {
         'Doigte-cul de compétition, entraîné sur des Skags endormis',
         "Amoureux d'Elie, Elie n'a rien demandé",
         'Connaisseur de filles rondes, expert en rondeurs qui débordent',
+        "Amoureux d'Elie et fier de l'être — Elie, moins",
+        "Elie et lui, une histoire d'amour que personne n'a demandée",
+        "Bestpig : la moitié porc, l'autre moitié mauvaise foi",
+        'Bestpig, le cochon qui tient le mur de la bergerie',
+        'Bestpig : élevé au grain et à la bière tiède',
+        'Bestpig — même les Skags reniflent et reculent',
+        'Bestpig : 100 % porc, 0 % dignité',
+        'Bestpig, le seul cochon que ses amis truffent',
         'Putain de boulet, certificat garanti à vie',
         'Connard fini, tireur médiocre',
         'Grosse merde ambulante… mais qui bouge encore',
@@ -141,6 +149,14 @@ _SPLASH_SUBS: Dict[str, List[str]] = {
         'Competitive butt-fingerer, trained on sleeping Skags',
         "Elie's lover — Elie never asked for this",
         'Enjoyer of fat girls, certified connoisseur of roundness',
+        'In love with Elie and proud of it — Elie, less so',
+        'Elie and him: a love story nobody asked for',
+        'Bestpig: half hog, half bad faith',
+        'Bestpig, the pig holding up the barn wall',
+        'Bestpig — raised on slop and lukewarm beer',
+        'Bestpig: even the Skags sniff and back off',
+        'Bestpig: 100% pork, 0% dignity',
+        'Bestpig, the only pig his friends keep stuffing',
         'Fucking idiot, certified for life',
         'Useless bastard, mediocre aim',
         'A walking pile of shit that still somehow moves',
@@ -158,11 +174,23 @@ _last_sub = [None]
 
 
 def _splash_sub() -> str:
-    """A random Borderlands-style subtitle for the intro splash (fresh on each load)."""
+    """Weighted pick for the intro splash: Bestpig lines land ~1 time in 3."""
     pool = _SPLASH_SUBS.get(i18n.LANG) or _SPLASH_SUBS['en']
-    pick = random.choice(pool)
-    if len(pool) > 1 and pick == _last_sub[0]:
-        pick = random.choice(pool)
+    pigs = [x for x in pool if 'bestpig' in x.lower()]
+    others = [x for x in pool if 'bestpig' not in x.lower()]
+    weighted = [(x, 1.0) for x in others]
+    if pigs and others:
+        w = len(others) / (2.0 * len(pigs))          # pigs ~= 1/3 of total weight
+        weighted += [(x, w) for x in pigs]
+    elif pigs:
+        weighted = [(x, 1.0) for x in pigs]
+    lines = [x for x, _ in weighted]
+    weights = [w for _, w in weighted]
+    pick = lines[0]
+    for _ in range(4):
+        pick = random.choices(lines, weights=weights, k=1)[0]
+        if pick != _last_sub[0]:
+            break
     _last_sub[0] = pick
     return pick
 
