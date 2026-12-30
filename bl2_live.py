@@ -907,40 +907,6 @@ EASTER_EGG = r"""
   var el = document.getElementById('cl4p'); if (!el) return;
   var bub = document.getElementById('cl4p-bub'), fig = el.querySelector('.fig'), busy = false, seen = 0, timers = [];
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Claptrap's "da-di-da-di-dou": synthesized chip-tune (no audio file needed)
-  var actx = null;
-  function audio() {
-    if (!actx) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      try { actx = new AC(); } catch (e) { return null; }
-    }
-    if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
-    return actx;
-  }
-  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
-    document.addEventListener(ev, function unlock() { audio(); }, { once: true, passive: true });
-  });
-  function daDiDaDiDou(delay) {
-    var ac = audio(); if (!ac) return;
-    var t = ac.currentTime + (delay || 0);
-    var seq = [[392.0, .13], [523.25, .13], [392.0, .13], [523.25, .13], [659.25, .34]];
-    seq.forEach(function (n, i) {
-      var osc = ac.createOscillator(), g = ac.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(n[0], t);
-      if (i === seq.length - 1) {                 // "dou": little glide down
-        osc.frequency.setValueAtTime(n[0], t + .14);
-        osc.frequency.exponentialRampToValueAtTime(n[0] * .78, t + n[1]);
-      }
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.11, t + .015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] - .02);
-      osc.connect(g); g.connect(ac.destination);
-      osc.start(t); osc.stop(t + n[1]);
-      t += n[1] + .035;
-    });
-  }
   function fill(t) {
     var w = document.getElementById('w'), pill = document.querySelector('a.gpill.on');
     var steam = w && (w.dataset.tab === 'steam' || w.dataset.game !== 'bl2') && pill;
@@ -994,7 +960,6 @@ EASTER_EGG = r"""
   }
   function pass() {
     if (busy) return; busy = true;
-    daDiDaDiDou(0.25);                                   // da-di-da-di-dou while he rolls in
     var w = document.getElementById('w');
     bub.textContent = pick(Math.random() < .5 ? 'any' : (w && (w.dataset.tab === 'steam' || w.dataset.game !== 'bl2') ? 'steam' : 'challenges'));
     if (reduce) {                                    // no rolling: pop in at the corner, talk, leave
