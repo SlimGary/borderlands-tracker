@@ -281,6 +281,7 @@ PAGE_HEAD = """<!doctype html>
 <p class="sub" id="s" hidden>{sub}</p>
 <p class="note"><span class="chip live" id="live">{live}</span> &nbsp;<span id="n">{note}</span> &nbsp;<a class="chip thm" id="th" href="#" role="button"><span id="thl">{theme_label}</span></a></p>
 </div>
+{splash}
 <script>
 /* Progressive enhancement only: if this fails, the server-rendered content
    plus the meta refresh above keep the page live anyway. */
@@ -314,6 +315,7 @@ PAGE_HEAD = """<!doctype html>
   }} catch (e) {{}}
   function thLabel() {{ var el = document.getElementById('thl'); if (el) el.textContent = wrap.dataset.theme === '0' ? {theme_off_js} : {theme_on_js}; }}
   thLabel();
+  setTimeout(function () {{ var sp = document.getElementById('splash'); if (sp && sp.parentNode) sp.parentNode.removeChild(sp); }}, 2400);
   document.addEventListener('click', function (ev) {{
     var b = ev.target.closest && ev.target.closest('#th');
     if (!b) return;
@@ -443,6 +445,38 @@ PAGE_HEAD = """<!doctype html>
 </script>{easter}</body></html>
 """
 
+SPLASH = '''
+<div id="splash" aria-hidden="true">
+<span class="sp-kick">BORDERLANDS TRACKER</span>
+<div class="sp-stage">
+<svg class="sp-burst" viewBox="-105 -105 210 210" aria-hidden="true">
+<polygon points="11.8,-96.3 22.9,-56.6 58.4,-77.5 48.1,-37.6 89.3,-37.9 60.4,-8.5 96.3,11.8 56.6,22.9 77.5,58.4 37.6,48.1 37.9,89.3 8.5,60.4 -11.8,96.3 -22.9,56.6 -58.4,77.5 -48.1,37.6 -89.3,37.9 -60.4,8.5 -96.3,-11.8 -56.6,-22.9 -77.5,-58.4 -37.6,-48.1 -37.9,-89.3 -8.5,-60.4" fill="#ffc400" stroke="#0b0a08" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="12.5,-58.7 18.0,-28.8 47.3,-36.9 32.3,-10.5 60.0,2.1 31.5,12.7 44.6,40.1 16.0,30.0 8.4,59.4 -7.1,33.3 -31.8,50.9 -26.8,20.9 -57.1,18.5 -34.0,-1.2 -55.6,-22.5 -25.3,-22.8 -28.2,-53.0 -4.7,-33.7" fill="#ff7a00" stroke="#0b0a08" stroke-width="4" stroke-linejoin="round"/>
+</svg>
+<svg class="sp-psycho" viewBox="0 0 240 220" aria-hidden="true">
+<path d="M4 94 L54 102 L54 126 L4 134 Z" fill="#7a4a16" stroke="#0b0a08" stroke-width="6"/>
+<path d="M236 94 L186 102 L186 126 L236 134 Z" fill="#7a4a16" stroke="#0b0a08" stroke-width="6"/>
+<path d="M62 32 Q62 14 80 14 L160 14 Q178 14 178 32 L190 68 Q194 78 190 88 L190 154 Q190 188 158 192 L82 192 Q50 188 50 154 L50 88 Q46 78 50 68 Z" fill="#e8b33c" stroke="#0b0a08" stroke-width="7" stroke-linejoin="round"/>
+<path d="M62 32 Q62 14 80 14 L160 14 Q178 14 178 32 L181 44 Q120 26 59 44 Z" fill="#f6d377" opacity=".7"/>
+<circle cx="70" cy="32" r="6" fill="#8a5a18" stroke="#0b0a08" stroke-width="4"/>
+<circle cx="170" cy="32" r="6" fill="#8a5a18" stroke="#0b0a08" stroke-width="4"/>
+<ellipse cx="92" cy="90" rx="26" ry="31" fill="#14110c" stroke="#0b0a08" stroke-width="6"/>
+<ellipse cx="148" cy="90" rx="26" ry="31" fill="#14110c" stroke="#0b0a08" stroke-width="6"/>
+<circle cx="99" cy="94" r="8" fill="#fffbe8"/>
+<circle cx="141" cy="94" r="8" fill="#fffbe8"/>
+<path d="M62 51 L114 68 L111 77 L58 63 Z" fill="#0b0a08"/>
+<path d="M178 51 L126 68 L129 77 L182 63 Z" fill="#0b0a08"/>
+<rect x="82" y="138" width="76" height="34" rx="10" fill="#14110c" stroke="#0b0a08" stroke-width="6"/>
+<path d="M94 144 V166 M108 142 V168 M124 142 V168 M140 142 V168 M154 144 V166" stroke="#e8b33c" stroke-width="5" stroke-linecap="round"/>
+<path d="M60 110 L74 118 M180 110 L166 118" stroke="#0b0a08" stroke-width="5" stroke-linecap="round"/>
+<path d="M72 172 L80 178 M162 58 L170 52" stroke="#0b0a08" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<span class="sp-shard s1" style="--dx:-30vmax;--dy:-21vmax;--r:-260deg"></span><span class="sp-shard s2" style="--dx:26vmax;--dy:-25vmax;--r:230deg"></span><span class="sp-shard s3" style="--dx:35vmax;--dy:5vmax;--r:310deg"></span><span class="sp-shard s4" style="--dx:22vmax;--dy:24vmax;--r:-200deg"></span><span class="sp-shard s5" style="--dx:-5vmax;--dy:31vmax;--r:180deg"></span><span class="sp-shard s6" style="--dx:-28vmax;--dy:16vmax;--r:-300deg"></span><span class="sp-shard s7" style="--dx:-36vmax;--dy:-5vmax;--r:260deg"></span><span class="sp-shard s8" style="--dx:9vmax;--dy:-33vmax;--r:-180deg"></span>
+<span class="sp-boom">BOOM!</span>
+</div>
+<i class="sp-flash"></i>
+</div>'''
+
 
 TABS = ('challenges', 'steam')
 SORTS = ('rarity', 'zone')
@@ -461,6 +495,7 @@ def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: s
                             sec='1' if sec else '0',
                             hid='1' if hid else '0',
                             theme='1' if theme else '0',
+                            splash=SPLASH if theme else '',
                             theme_css=theme_css(theme),
                             theme_label=_esc(i18n.t('ui_theme_on' if theme else 'ui_theme_off')),
                             theme_on_js=json.dumps(i18n.t('ui_theme_on')),
