@@ -708,6 +708,15 @@ def theme_css() -> str:
                      f'radial-gradient(1200px 600px at 10% -10%,{t["bg"]} 0%,transparent 60%),'
                      f'radial-gradient(900px 500px at 110% 0%,color-mix(in srgb,{t["c1"]} 18%,#0b0d10) 0%,'
                      f'transparent 55%),var(--bg)}}')
+    # Local restyle: an untracked theme.local.css next to this file is appended last, so a
+    # custom look survives git pulls without touching tracked files.
+    local = os.path.join(HERE, 'theme.local.css')
+    if os.path.exists(local):
+        try:
+            with open(local, encoding='utf-8') as fh:
+                rules.append(fh.read())
+        except OSError:
+            pass
     return '\n'.join(rules)
 
 
