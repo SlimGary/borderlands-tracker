@@ -51,6 +51,33 @@ _SVG_PLATE = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
               " font-family='Impact,Arial Black,sans-serif'>?</text></svg>")
 ICON_FALLBACK = 'data:image/svg+xml;utf8,' + urllib.parse.quote(_SVG_PLATE, safe='')
 
+
+def _steam_persona() -> str:
+    """Steam profile name (PersonaName) of the most recent login, from loginusers.vdf."""
+    bases = [os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)'), r'C:\Program Files']
+    for base in bases:
+        p = os.path.join(base, 'Steam', 'config', 'loginusers.vdf')
+        if not os.path.exists(p):
+            continue
+        try:
+            txt = open(p, 'r', encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        best = ''
+        for m in re.finditer(r'"(\d{17})"\s*\{(.*?)\}', txt, re.S):
+            body = m.group(2)
+            pm = re.search(r'"PersonaName"\s*"([^"]*)"', body)
+            if not pm:
+                continue
+            if re.search(r'"MostRecent"\s*"1"', body):
+                return pm.group(1).strip()
+            if not best:
+                best = pm.group(1).strip()
+        if best:
+            return best
+    return ''
+
+
 PAGE_HEAD = """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <noscript><meta http-equiv="refresh" content="{refresh}"></noscript>
@@ -315,7 +342,8 @@ PAGE_HEAD = """<!doctype html>
   }} catch (e) {{}}
   function thLabel() {{ var el = document.getElementById('thl'); if (el) el.textContent = wrap.dataset.theme === '0' ? {theme_off_js} : {theme_on_js}; }}
   thLabel();
-  setTimeout(function () {{ var sp = document.getElementById('splash'); if (sp && sp.parentNode) sp.parentNode.removeChild(sp); }}, 2400);
+  var sp0 = document.getElementById('splash');
+  if (sp0) setTimeout(function () {{ if (sp0.parentNode) sp0.parentNode.removeChild(sp0); }}, 2950);
   document.addEventListener('click', function (ev) {{
     var b = ev.target.closest && ev.target.closest('#th');
     if (!b) return;
@@ -415,6 +443,27 @@ PAGE_HEAD = """<!doctype html>
     }});
   }}
   ago(); setInterval(ago, 5000);
+  var seenAch = {{}};
+  function achSplash(nm, gkey) {{
+    if (wrap.dataset.theme !== '1') return;
+    var tp = document.getElementById('sp-tpl'); if (!tp) return;
+    var old = document.getElementById('splash'); if (old && old.parentNode) old.parentNode.removeChild(old);
+    var host = document.createElement('div'); host.innerHTML = tp.innerHTML.trim();
+    var el = host.firstElementChild; if (!el) return;
+    var k = el.querySelector('.sp-kick'); if (k) k.textContent = {sp_ach_js};
+    var n = el.querySelector('.sp-name'); if (n) {{ n.textContent = nm; if (nm.length > 16) n.classList.add('long'); }}
+    var sb = el.querySelector('.sp-sub'); if (sb) sb.textContent = (gkey || '').toUpperCase();
+    document.body.appendChild(el);
+    setTimeout(function () {{ if (el.parentNode) el.parentNode.removeChild(el); }}, 2950);
+  }}
+  function checkAch(j) {{
+    if (!j || !j.unlocked) return;
+    var g = j.game || '';
+    if (!seenAch[g]) {{ seenAch[g] = {{}}; j.unlocked.forEach(function (u) {{ seenAch[g][u[0]] = 1; }}); return; }}
+    var fresh = [];
+    j.unlocked.forEach(function (u) {{ if (!seenAch[g][u[0]]) {{ seenAch[g][u[0]] = 1; fresh.push(u); }} }});
+    if (fresh.length) achSplash(fresh[fresh.length - 1][1], g);
+  }}
   async function poll() {{
     try {{
       const want = wrap.dataset.game, who = wrap.dataset.char || '';
@@ -435,6 +484,7 @@ PAGE_HEAD = """<!doctype html>
       document.getElementById('s').textContent = j.sub;
       if (j.title) document.title = j.title;
       document.getElementById('n').textContent = new Date().toLocaleTimeString();
+      checkAch(j);
       fails = 0; live.classList.remove('off'); live.textContent = {live_js};
     }} catch (e) {{
       if (++fails >= 3) {{ live.classList.add('off'); live.textContent = {off_js}; }}
@@ -473,6 +523,7 @@ SPLASH = '''
 </svg>
 <span class="sp-shard s1" style="--dx:-30vmax;--dy:-21vmax;--r:-260deg"></span><span class="sp-shard s2" style="--dx:26vmax;--dy:-25vmax;--r:230deg"></span><span class="sp-shard s3" style="--dx:35vmax;--dy:5vmax;--r:310deg"></span><span class="sp-shard s4" style="--dx:22vmax;--dy:24vmax;--r:-200deg"></span><span class="sp-shard s5" style="--dx:-5vmax;--dy:31vmax;--r:180deg"></span><span class="sp-shard s6" style="--dx:-28vmax;--dy:16vmax;--r:-300deg"></span><span class="sp-shard s7" style="--dx:-36vmax;--dy:-5vmax;--r:260deg"></span><span class="sp-shard s8" style="--dx:9vmax;--dy:-33vmax;--r:-180deg"></span>
 <span class="sp-boom">BOOM!</span>
+<span class="sp-who"><b class="sp-name">__NAME__</b><span class="sp-sub">__SUB__</span></span>
 </div>
 <i class="sp-flash"></i>
 </div>'''
@@ -487,6 +538,18 @@ def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: s
                 got: bool = True, sec: bool = False, theme: bool = True, hid: bool = False) -> str:
     """Server-side render, so the dashboard never depends on JavaScript."""
     payload = live.payload(game, char)
+    splash = ''
+    if theme:
+        who_name = _steam_persona() or i18n.t('sp_hunter')
+        sub = i18n.t('sp_hunter_word')
+        if game in (None, 'bl2'):
+            st = live.state
+            if st:
+                sub += (f" \u00b7 {st['meta']['character']} "
+                        f"{i18n.t('level_word')} {st['meta']['level']}")
+        splash = (SPLASH.replace('__NAME__', _esc(who_name)).replace('__SUB__', _esc(sub))
+                  + '<template id="sp-tpl">'
+                  + SPLASH.replace('__NAME__', '').replace('__SUB__', '') + '</template>')
     return PAGE_HEAD.format(refresh=refresh,
                             game=_esc(payload['game'] or ''),
                             char=_esc(char or ''),
@@ -495,7 +558,8 @@ def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: s
                             sec='1' if sec else '0',
                             hid='1' if hid else '0',
                             theme='1' if theme else '0',
-                            splash=SPLASH if theme else '',
+                            splash=splash,
+                            sp_ach_js=json.dumps(i18n.t('sp_ach')),
                             theme_css=theme_css(theme),
                             theme_label=_esc(i18n.t('ui_theme_on' if theme else 'ui_theme_off')),
                             theme_on_js=json.dumps(i18n.t('ui_theme_on')),
@@ -1453,8 +1517,17 @@ class Live:
         with self.lock:
             state = self.state
         game = self.pick_game(game)
+        unlocked: List[List[str]] = []
+        try:
+            if game and game in {g['key'] for g in self.steam_games()}:
+                st = self.steam_watcher(game).get()
+                if st:
+                    unlocked = [[a['api'], a['name'] or a['name_en']]
+                                for a in st['items'] if a.get('unlocked')]
+        except Exception:
+            unlocked = []
         if state is None:
-            return {'html': self.html(game, char), 'game': game,
+            return {'html': self.html(game, char), 'game': game, 'unlocked': unlocked,
                     'heading': i18n.t('title'), 'sub': i18n.t('waiting'),
                     'pct': 0, 'title': 'BL2 tracker - waiting', 'text': ''}
         total = state['required_count']
@@ -1468,7 +1541,8 @@ class Live:
                + (' - ' + i18n.t('wrapped_counters', n=len(state['overflow'])) if state.get('overflow') else '')
                + f" | {meta['character']} {i18n.t('level_word')} {meta['level']} | "
                + f"{i18n.t('save_written')} {meta['written']}")
-        return {'html': self.html(game, char), 'game': game, 'heading': i18n.t('title'), 'sub': sub,
+        return {'html': self.html(game, char), 'game': game, 'unlocked': unlocked,
+                'heading': i18n.t('title'), 'sub': sub,
                 'pct': round(100.0 * done / total, 1) if total else 0,
                 'title': self.title(), 'text': '\n'.join(self.text(max_items=40, budget=200))}
 
