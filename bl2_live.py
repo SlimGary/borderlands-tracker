@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import random
 import re
 import socket
 import subprocess
@@ -50,6 +51,81 @@ _SVG_PLATE = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
               "<text x='32' y='45' font-size='34' text-anchor='middle' fill='#ffc400'"
               " font-family='Impact,Arial Black,sans-serif'>?</text></svg>")
 ICON_FALLBACK = 'data:image/svg+xml;utf8,' + urllib.parse.quote(_SVG_PLATE, safe='')
+
+
+_SPLASH_SUBS: Dict[str, List[str]] = {
+    'fr': [
+        "Chasseur de coffres, collectionneur de plomb",
+        "Le seul survivant de son équipe depuis trois saisons",
+        "Tire d'abord, oublie la question",
+        "N'a jamais raté un Skag à l'arrêt",
+        "Tombe plus souvent qu'il ne se relève",
+        "Armé jusqu'aux dents, dénué de bon sens",
+        "Le cimetière lui a offert une carte de fidélité",
+        "Se soigne au jus de ses adversaires",
+        "Déjà mort douze fois. Toujours pas vacciné.",
+        "Brise les cœurs et les clavicules",
+        "Un corps, deux armes, zéro plan",
+        "A survécu à Pandore ; personne d'autre n'a essayé",
+        "Tue d'abord, compte les balles ensuite",
+        "Sa chance est morte avant son premier duel",
+        "Toujours prêt à mourir pour presque rien",
+        "Tire sur tout ce qui bouge, et sur pas mal de ce qui ne bouge pas",
+        "Le butin d'abord, la dignité après",
+        "Inventaire plein, bon sens vide",
+        "Ménage ses alliés comme ses munitions : mal",
+        "Le héros dont Pandore ne voulait pas — et qui insiste",
+        "Secouru plus de fois qu'il ne l'avouera",
+        "Sa méthode de guérison : supprimer le problème",
+        "Expert en rechutes et en sacs de butin",
+        "Un jour il gagnera. On lui a promis une tombe.",
+        "La mort, c'est comme les munitions : il ne sait jamais combien il en reste",
+        "Chasseur de trésors, aimant à balles",
+        "Survit par erreur, revient par habitude",
+        "Toujours le dernier debout… parmi les cadavres",
+    ],
+    'en': [
+        "Vault Hunter, lead collector",
+        "Sole survivor of his own fireteam, three seasons running",
+        "Shoots first, forgets to ask",
+        "Has never missed a stationary Skag",
+        "Falls down more often than he gets up",
+        "Armed to the teeth, unarmed by common sense",
+        "The respawn station gave him a loyalty card",
+        "Heals by removing the offending party",
+        "Died twelve times. Never took the hint.",
+        "Breaks hearts and collarbones",
+        "One body, two guns, zero plan",
+        "Survived Pandora \u2014 nobody else tried",
+        "Kills first, counts bullets later",
+        "His luck died before his first duel",
+        "Always ready to die for almost nothing",
+        "Shoots at anything that moves, and a lot that doesn't",
+        "Loot first, dignity posthumously",
+        "Full inventory, empty judgment",
+        "Treats allies like ammo: poorly",
+        "Pandora's unwanted hero \u2014 and he insists",
+        "Rescued more times than he'll admit",
+        "His healing method: delete the problem",
+        "Looting by day, respawning by night",
+        "He'll win one day. They promised him a grave.",
+        "Death is like ammo: never knows how much is left",
+        "Treasure hunter, bullet magnet",
+        "Survives by mistake, returns by habit",
+        "Always the last one standing \u2026 among the corpses",
+    ],
+}
+_last_sub = [None]
+
+
+def _splash_sub() -> str:
+    """A random Borderlands-style subtitle for the intro splash (fresh on each load)."""
+    pool = _SPLASH_SUBS.get(i18n.LANG) or _SPLASH_SUBS['en']
+    pick = random.choice(pool)
+    if len(pool) > 1 and pick == _last_sub[0]:
+        pick = random.choice(pool)
+    _last_sub[0] = pick
+    return pick
 
 
 def _steam_persona() -> str:
@@ -541,12 +617,7 @@ def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: s
     splash = ''
     if theme:
         who_name = _steam_persona() or i18n.t('sp_hunter')
-        sub = i18n.t('sp_hunter_word')
-        if game in (None, 'bl2'):
-            st = live.state
-            if st:
-                sub += (f" \u00b7 {st['meta']['character']} "
-                        f"{i18n.t('level_word')} {st['meta']['level']}")
+        sub = _splash_sub()
         splash = (SPLASH.replace('__NAME__', _esc(who_name)).replace('__SUB__', _esc(sub))
                   + '<template id="sp-tpl">'
                   + SPLASH.replace('__NAME__', '').replace('__SUB__', '') + '</template>')
