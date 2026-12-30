@@ -61,21 +61,27 @@
   "levels": [
    {
     "label": "Headhunter",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Chasseur de têtes"
    },
    {
     "label": "Not Really a People Person",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Antisocial"
    },
    {
     "label": "Misanthrope",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Misanthrope"
    },
    {
     "label": "War Criminal",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Criminel de guerre"
    }
-  ]
+  ],
+  "name_fr": "Éliminations d’humains",
+  "desc_fr": "Tuer x ennemis humains"
  },
  {
   "id": 110,
@@ -84,21 +90,27 @@
   "levels": [
    {
     "label": "Lucky Shot!",
-    "threshold": 100
+    "threshold": 100,
+    "label_fr": "Un coup de chance !"
    },
    {
     "label": "Crack Shot",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Tireur confirmé"
    },
    {
     "label": "Don't You Ever Miss?",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Jamais je ne rate ma cible !"
    },
    {
     "label": "Brain Surgeon",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Neurochirurgien"
    }
-  ]
+  ],
+  "name_fr": "Éliminations par tirs critiques",
+  "desc_fr": "Tuer x ennemis avec des tirs critiques"
  },
  {
   "id": 178,
@@ -107,21 +119,27 @@
   "levels": [
    {
     "label": "Relentless",
-    "threshold": 5
+    "threshold": 5,
+    "label_fr": "Impitoyable"
    },
    {
     "label": "Chain Killer",
-    "threshold": 10
+    "threshold": 10,
+    "label_fr": "Tueur à la chaîne"
    },
    {
     "label": "Killing Spree",
-    "threshold": 15
+    "threshold": 15,
+    "label_fr": "Folie meurtrière"
    },
    {
     "label": "Conveyor of Death",
-    "threshold": 25
+    "threshold": 25,
+    "label_fr": "Semeur de mort"
    }
-  ]
+  ],
+  "name_fr": "Éliminations en série",
+  "desc_fr": "Tuer x ennemis d’affilée (7 s max entre chaque)"
  },
  {
   "id": 166,
@@ -130,7 +148,8 @@
   "levels": [
    {
     "label": "Action Hero",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Homme d'action"
    },
    {
     "label": "Beware! Mad Skills!",
@@ -138,13 +157,17 @@
    },
    {
     "label": "Why do you even carry a gun?",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Les armes, c'est pour les nuls !"
    },
    {
     "label": "Your Kung Fu is Best",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Mon kung fu est plus fort"
    }
-  ]
+  ],
+  "name_fr": "Éliminations avec compétence",
+  "desc_fr": "Tuer x ennemis avec votre compétence spéciale"
  },
  {
   "id": 95,
@@ -153,21 +176,27 @@
   "levels": [
    {
     "label": "Seasoned Killer",
-    "threshold": 500
+    "threshold": 500,
+    "label_fr": "Tueur confirmé"
    },
    {
     "label": "Numb to the Voices",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Guidé par une petite voix"
    },
    {
     "label": "Terror of Pandora",
-    "threshold": 4000
+    "threshold": 4000,
+    "label_fr": "Terreur de Pandore"
    },
    {
     "label": "I am become Death...",
-    "threshold": 10000
+    "threshold": 10000,
+    "label_fr": "Je suis la Mort..."
    }
-  ]
+  ],
+  "name_fr": "Éliminations",
+  "desc_fr": "Tuer x ennemis"
  },
  {
   "id": 161,
@@ -176,7 +205,8 @@
   "levels": [
    {
     "label": "Pocket Change",
-    "threshold": 10000
+    "threshold": 10000,
+    "label_fr": "Argent de poche"
    },
    {
     "label": "Money. It buys Happiness",
@@ -184,13 +214,17 @@
    },
    {
     "label": "The Rich get Richer",
-    "threshold": 1000000
+    "threshold": 1000000,
+    "label_fr": "L'argent attire l'argent !"
    },
    {
     "label": "How Much For The Planet?",
-    "threshold": 9999999
+    "threshold": 9999999,
+    "label_fr": "Combien pour la planète ?"
    }
-  ]
+  ],
+  "name_fr": "Argent gagné",
+  "desc_fr": "Gagner x dollars"
  },
  {
   "id": 123,
@@ -199,21 +233,27 @@
   "levels": [
    {
     "label": "Duelist",
-    "threshold": 10
+    "threshold": 10,
+    "label_fr": "Duelliste"
    },
    {
     "label": "Smack Down!",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Correction !"
    },
    {
     "label": "Bragging Rights",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Fanfaron"
    },
    {
     "label": "Invincible",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Invincible"
    }
-  ]
+  ],
+  "name_fr": "Duels remportés",
+  "desc_fr": "Gagner x duels"
  },
  {
   "id": 96,
@@ -222,21 +262,27 @@
   "levels": [
    {
     "label": "Skag Slayer",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Chasseur de Skags"
    },
    {
     "label": "SIT! STAY! PLAY DEAD!",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "ASSIS ! COUCHÉ ! FAIS LE MORT !"
    },
    {
     "label": "I hate dogs",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Je déteste les chiens"
    },
    {
     "label": "You Are The Skagpocalypse",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Vous êtes la Skagpocalypse"
    }
-  ]
+  ],
+  "name_fr": "Éliminations de Skags",
+  "desc_fr": "Tuer x Skags"
  },
  {
   "id": 119,
@@ -245,21 +291,27 @@
   "levels": [
    {
     "label": "Spiderant Slayer",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Chasseur d'Hyménoptères"
    },
    {
     "label": "Bug Crusher",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Fourmicide"
    },
    {
     "label": "I hate bugs",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "J'aime pas les insectes"
    },
    {
     "label": "The Exterminator",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "L'Exterminateur"
    }
-  ]
+  ],
+  "name_fr": "Éliminations de Spiderants",
+  "desc_fr": "Tuer x Spiderants"
  },
  {
   "id": 121,
@@ -268,21 +320,27 @@
   "levels": [
    {
     "label": "Rakk Slayer",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Chasseur de Rakks"
    },
    {
     "label": "If it flies, it dies",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Si ça vole, je le tue !"
    },
    {
     "label": "Rakk Flak",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Rakk Flak"
    },
    {
     "label": "If I can't fly, no one flies",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Si je vole pas, personne ne vole !"
    }
-  ]
+  ],
+  "name_fr": "Éliminations de Rakks",
+  "desc_fr": "Tuer x Rakks"
  },
  {
   "id": 157,
@@ -291,21 +349,27 @@
   "levels": [
    {
     "label": "What is that thing?",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "C'est quoi ce truc ?"
    },
    {
     "label": "The Vault is mine",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "L'Arche est à moi !"
    },
    {
     "label": "Xenophobe",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Xénophobe"
    },
    {
     "label": "Dominant species",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Espèces dominantes"
    }
-  ]
+  ],
+  "name_fr": "Éliminations de Gardiens",
+  "desc_fr": "Tuer x Gardiens"
  },
  {
   "id": 101,
@@ -314,21 +378,27 @@
   "levels": [
    {
     "label": "Spray and Prey",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Tire et prie"
    },
    {
     "label": "Size matters",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "La taille compte"
    },
    {
     "label": "Make Chunks",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "De la charpie !"
    },
    {
     "label": "One Man Army",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Une armée à moi tout seul"
    }
-  ]
+  ],
+  "name_fr": "Éliminations au fusil",
+  "desc_fr": "Obtenir x éliminations au fusil"
  },
  {
   "id": 97,
@@ -337,21 +407,27 @@
   "levels": [
    {
     "label": "Draw!",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Dégaine ton arme !"
    },
    {
     "label": "Size doesn't matter",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "La taille ne compte pas"
    },
    {
     "label": "No one's laughing now",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Ça rigole moins maintenant"
    },
    {
     "label": "Pistolero",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Pistolero"
    }
-  ]
+  ],
+  "name_fr": "Éliminations au pistolet",
+  "desc_fr": "Obtenir x éliminations au pistolet"
  },
  {
   "id": 98,
@@ -360,21 +436,27 @@
   "levels": [
    {
     "label": "Get off my lawn!",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Ne marchez pas sur ma pelouse !"
    },
    {
     "label": "Taste the red mist",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "On a vu rouge ?"
    },
    {
     "label": "Instant Autopsy",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Autopsie instantanée"
    },
    {
     "label": "Buckshot Legend",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "La légende du plomb"
    }
-  ]
+  ],
+  "name_fr": "Éliminations au fusil à pompe",
+  "desc_fr": "Obtenir x éliminations au fusil à pompe"
  },
  {
   "id": 102,
@@ -383,21 +465,27 @@
   "levels": [
    {
     "label": "Boom",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Boum !"
    },
    {
     "label": "BOOM",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "BOUM !"
    },
    {
     "label": "KaBOOM!",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "KaBOUM !"
    },
    {
     "label": "KA BOOOOOOOM!!!!",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "KABOUUUUUM !"
    }
-  ]
+  ],
+  "name_fr": "Éliminations au lance-roquettes",
+  "desc_fr": "Obtenir x éliminations au lance-roquettes"
  },
  {
   "id": 99,
@@ -406,21 +494,27 @@
   "levels": [
    {
     "label": "Rat a Tat!",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Taratata !"
    },
    {
     "label": "So many little holes...",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Des trous, des petits trous !"
    },
    {
     "label": "Bullet Hose",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Une pluie de balles !"
    },
    {
     "label": "Human Tsunami",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Tsunami humain"
    }
-  ]
+  ],
+  "name_fr": "Éliminations au PM",
+  "desc_fr": "Obtenir x éliminations au PM"
  },
  {
   "id": 100,
@@ -429,21 +523,27 @@
   "levels": [
    {
     "label": "One Shot, One Kill",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Un tir, un mort !"
    },
    {
     "label": "I'll wait back here...",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Je vais attendre ici..."
    },
    {
     "label": "Brain Ventilator",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "J'aère les cerveaux !"
    },
    {
     "label": "Finger of God",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Doigt de Dieu"
    }
-  ]
+  ],
+  "name_fr": "Éliminations au sniper",
+  "desc_fr": "Obtenir x éliminations au sniper"
  },
  {
   "id": 114,
@@ -452,21 +552,27 @@
   "levels": [
    {
     "label": "Punchy",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Champion poids plume"
    },
    {
     "label": "Brawler",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Champion poids légers"
    },
    {
     "label": "Boxer",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Champion poids moyens"
    },
    {
     "label": "Heavyweight Champion",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Champion poids lourds"
    }
-  ]
+  ],
+  "name_fr": "Éliminations au corps à corps",
+  "desc_fr": "Obtenir x éliminations au corps à corps"
  },
  {
   "id": 107,
@@ -475,21 +581,27 @@
   "levels": [
    {
     "label": "Hot! Too Hot!",
-    "threshold": 25
+    "threshold": 25,
+    "label_fr": "Attention, c'est chaud !"
    },
    {
     "label": "Toasty!",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "À point !"
    },
    {
     "label": "Plays with matches",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Jouez avec des allumettes !"
    },
    {
     "label": "Pyromaniac",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Pyromane"
    }
-  ]
+  ],
+  "name_fr": "Éliminations incendiaires",
+  "desc_fr": "Obtenir x éliminations avec des attaques incendiaires"
  },
  {
   "id": 108,
@@ -498,21 +610,27 @@
   "levels": [
    {
     "label": "Zap!",
-    "threshold": 25
+    "threshold": 25,
+    "label_fr": "Zap !"
    },
    {
     "label": "Nikola is a friend of mine",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Nikola est mon pote"
    },
    {
     "label": "Puts forks in sockets",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "La fourchette dans la prise !"
    },
    {
     "label": "Shocker",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Électrocutueur"
    }
-  ]
+  ],
+  "name_fr": "Éliminations électriques",
+  "desc_fr": "Obtenir x éliminations avec des attaques électriques"
  },
  {
   "id": 106,
@@ -521,21 +639,27 @@
   "levels": [
    {
     "label": "Chemistry Rocks!",
-    "threshold": 25
+    "threshold": 25,
+    "label_fr": "Vive la chimie !"
    },
    {
     "label": "Why is the floor all gooey?",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Pourquoi le sol est tout gluant ?"
    },
    {
     "label": "Mixes household chemicals",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Petit chimiste amateur"
    },
    {
     "label": "Chemist",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Chimiste"
    }
-  ]
+  ],
+  "name_fr": "Éliminations corrosives",
+  "desc_fr": "Obtenir x éliminations avec des attaques corrosives"
  },
  {
   "id": 109,
@@ -544,21 +668,27 @@
   "levels": [
    {
     "label": "Boom goes the Dynamite!",
-    "threshold": 25
+    "threshold": 25,
+    "label_fr": "''Boum !'', fait la dynamite"
    },
    {
     "label": "Too bad about the Tinnitus",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Épidémie d'acouphènes"
    },
    {
     "label": "Crosses border for fireworks",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Feux d'artifice à gogo"
    },
    {
     "label": "Demolitionist",
-    "threshold": 2500
+    "threshold": 2500,
+    "label_fr": "Démolisseur"
    }
-  ]
+  ],
+  "name_fr": "Éliminations explosives",
+  "desc_fr": "Obtenir x éliminations avec des attaques explosives"
  },
  {
   "id": 104,
@@ -567,21 +697,27 @@
   "levels": [
    {
     "label": "Road Rage",
-    "threshold": 25
+    "threshold": 25,
+    "label_fr": "Violence routière"
    },
    {
     "label": "Vehicular Manslaughter",
-    "threshold": 150
+    "threshold": 150,
+    "label_fr": "Danger public"
    },
    {
     "label": "School bus Driver",
-    "threshold": 500
+    "threshold": 500,
+    "label_fr": "Conducteur du dimanche"
    },
    {
     "label": "Hell on Wheels",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "L'enfer sur roues"
    }
-  ]
+  ],
+  "name_fr": "Éliminations en véhicule",
+  "desc_fr": "Tuer x ennemis en véhicule"
  },
  {
   "id": 134,
@@ -590,21 +726,27 @@
   "levels": [
    {
     "label": "What's in here?",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Qu'est-ce qu'il y a là-dedans ?"
    },
    {
     "label": "Scavenger",
-    "threshold": 250
+    "threshold": 250,
+    "label_fr": "Chineur"
    },
    {
     "label": "Wilderness Survivor",
-    "threshold": 1000
+    "threshold": 1000,
+    "label_fr": "Grand débrouillard"
    },
    {
     "label": "No stone unturned",
-    "threshold": 5000
+    "threshold": 5000,
+    "label_fr": "Au peigne fin"
    }
-  ]
+  ],
+  "name_fr": "Contenants ouverts",
+  "desc_fr": "Ouvrir x objets à fouiller"
  },
  {
   "id": 133,
@@ -613,21 +755,27 @@
   "levels": [
    {
     "label": "Ooo! Shiney!",
-    "threshold": 5
+    "threshold": 5,
+    "label_fr": "Ooohhh ! Ça brille !"
    },
    {
     "label": "Treasure Hunter",
-    "threshold": 25
+    "threshold": 25,
+    "label_fr": "Chasseur de trésor"
    },
    {
     "label": "Swag Master",
-    "threshold": 100
+    "threshold": 100,
+    "label_fr": "Découvreur de magot"
    },
    {
     "label": "Envy of Pirates",
-    "threshold": 500
+    "threshold": 500,
+    "label_fr": "Héros chez les pirates"
    }
-  ]
+  ],
+  "name_fr": "Coffres ouverts",
+  "desc_fr": "Ouvrir x coffres"
  },
  {
   "id": 142,
@@ -636,21 +784,27 @@
   "levels": [
    {
     "label": "How much for the gun?",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Combien pour ce flingue ?"
    },
    {
     "label": "Gun runner",
-    "threshold": 100
+    "threshold": 100,
+    "label_fr": "Receleur d'armes"
    },
    {
     "label": "Arms dealer",
-    "threshold": 400
+    "threshold": 400,
+    "label_fr": "Trafiquant d'armes"
    },
    {
     "label": "Merchant of Death",
-    "threshold": 1200
+    "threshold": 1200,
+    "label_fr": "Marchand de mort"
    }
-  ]
+  ],
+  "name_fr": "Objets vendus",
+  "desc_fr": "Vendre x objets"
  },
  {
   "id": 141,
@@ -659,21 +813,27 @@
   "levels": [
    {
     "label": "Impulse buyer",
-    "threshold": 5
+    "threshold": 5,
+    "label_fr": "Acheteur impulsif"
    },
    {
     "label": "Good Consumer",
-    "threshold": 50
+    "threshold": 50,
+    "label_fr": "Bon client"
    },
    {
     "label": "I want it all!",
-    "threshold": 200
+    "threshold": 200,
+    "label_fr": "Je veux tout !"
    },
    {
     "label": "Self contained economy",
-    "threshold": 500
+    "threshold": 500,
+    "label_fr": "Économie autosuffisante"
    }
-  ]
+  ],
+  "name_fr": "Objets achetés",
+  "desc_fr": "Acheter x objets"
  },
  {
   "id": 85,
@@ -682,21 +842,27 @@
   "levels": [
    {
     "label": "Lots of shots",
-    "threshold": 2000
+    "threshold": 2000,
+    "label_fr": "Tirs nombreux"
    },
    {
     "label": "Keep firing",
-    "threshold": 10000
+    "threshold": 10000,
+    "label_fr": "Tireur invétéré"
    },
    {
     "label": "Who made that man a gunner?",
-    "threshold": 25000
+    "threshold": 25000,
+    "label_fr": "Il tire plus vite que son ombre !"
    },
    {
     "label": "I fired every bullet ever",
-    "threshold": 100000
+    "threshold": 100000,
+    "label_fr": "Jusqu'à la dernière balle"
    }
-  ]
+  ],
+  "name_fr": "Tirs effectués",
+  "desc_fr": "Tirer x fois"
  },
  {
   "id": 162,
@@ -709,7 +875,8 @@
    },
    {
     "label": "Airborne",
-    "threshold": 3000
+    "threshold": 3000,
+    "label_fr": "Aéroporté"
    },
    {
     "label": "This is not a flight simultor",
@@ -717,8 +884,11 @@
    },
    {
     "label": "Orbit Achieved",
-    "threshold": 5000
+    "threshold": 5000,
+    "label_fr": "Mise en orbite réussie !"
    }
-  ]
+  ],
+  "name_fr": "Temps de vol en véhicule",
+  "desc_fr": "Cumuler x secondes de vol en véhicule"
  }
 ]

@@ -27,6 +27,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.parse
 from typing import Any, Dict, List, Optional, Tuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +43,13 @@ import bl1_save  # noqa: E402
 import bl2_places  # noqa: E402
 import zone_now  # noqa: E402
 import other_challenges  # noqa: E402
+
+# Steam's CDN has no icon for a few Borderlands 4 DLC achievements (they answer 404): show a plate
+_SVG_PLATE = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
+              "<rect width='64' height='64' rx='8' fill='#181510' stroke='#c9973a' stroke-width='3'/>"
+              "<text x='32' y='45' font-size='34' text-anchor='middle' fill='#ffc400'"
+              " font-family='Impact,Arial Black,sans-serif'>?</text></svg>")
+ICON_FALLBACK = 'data:image/svg+xml;utf8,' + urllib.parse.quote(_SVG_PLATE, safe='')
 
 PAGE_HEAD = """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -204,6 +212,11 @@ PAGE_HEAD = """<!doctype html>
  .wrap[data-sec="1"] .ach.secret .ico{{filter:grayscale(1)}}
  .wrap[data-sec="0"] .seg a[data-sec="0"],.wrap[data-sec="1"] .seg a[data-sec="1"]{{
    background:var(--g1);color:#0b0d10;font-weight:600}}
+ .wrap[data-hid="0"] .seg a[data-h="0"],.wrap[data-hid="1"] .seg a[data-h="1"]{{
+   background:var(--g1);color:#0b0d10;font-weight:600}}
+ /* hide the finished challenges (Challenges tab switch) */
+ .wrap[data-hid="1"] .p-challenges .card.got,
+ .wrap[data-hid="1"] .p-challenges section.allgot{{display:none}}
  .seg{{display:inline-flex;align-items:center;gap:4px;margin:4px 8px 0 0;padding:3px;border-radius:999px;
    background:var(--panel);border:1px solid var(--line);font-size:.85rem}}
  .seg .k{{color:var(--dim);padding:0 8px 0 10px}}
@@ -263,7 +276,7 @@ PAGE_HEAD = """<!doctype html>
  @media (min-width:2400px){{ html{{font-size:22px}} .wrap{{max-width:2800px}} }}
  @media (prefers-reduced-motion:reduce){{ *{{animation:none!important;transition:none!important}} }}
 {theme_css}
-</style></head><body><div class="wrap" id="w" data-tab="{tab}" data-sort="{sort}" data-game="{game}" data-char="{char}" data-only="{only}" data-got="{got}" data-sec="{sec}" data-theme="{theme}">
+</style></head><body><div class="wrap" id="w" data-tab="{tab}" data-sort="{sort}" data-game="{game}" data-char="{char}" data-only="{only}" data-got="{got}" data-sec="{sec}" data-hid="{hid}" data-theme="{theme}">
 <div id="t">{body}</div>
 <p class="sub" id="s" hidden>{sub}</p>
 <p class="note"><span class="chip live" id="live">{live}</span> &nbsp;<span id="n">{note}</span> &nbsp;<a class="chip thm" id="th" href="#" role="button"><span id="thl">{theme_label}</span></a></p>
@@ -319,6 +332,7 @@ PAGE_HEAD = """<!doctype html>
     if (!q.has('only') && localStorage.getItem('bl2.only')) wrap.dataset.only = localStorage.getItem('bl2.only');
     if (!q.has('got') && localStorage.getItem('bl2.got')) wrap.dataset.got = localStorage.getItem('bl2.got');
     if (!q.has('sec') && localStorage.getItem('bl2.sec')) wrap.dataset.sec = localStorage.getItem('bl2.sec');
+    if (!q.has('hid') && localStorage.getItem('bl2.hid')) wrap.dataset.hid = localStorage.getItem('bl2.hid');
   }} catch (e) {{}}
   var hideCss = document.createElement('style'); document.head.appendChild(hideCss);
   function hiddenGames() {{
@@ -328,6 +342,7 @@ PAGE_HEAD = """<!doctype html>
     history.replaceState(null, '', '?tab=' + wrap.dataset.tab + '&sort=' + wrap.dataset.sort + '&game=' + wrap.dataset.game
                          + '&only=' + wrap.dataset.only + '&got=' + wrap.dataset.got
                          + '&sec=' + wrap.dataset.sec
+                         + '&hid=' + wrap.dataset.hid
                          + (wrap.dataset.char ? '&char=' + encodeURIComponent(wrap.dataset.char) : ''));
   }}
   function selectGame(g) {{
@@ -357,7 +372,7 @@ PAGE_HEAD = """<!doctype html>
       try {{ localStorage.setItem('bl2.hidden', JSON.stringify(h)); }} catch (e) {{}}
       applyHidden(); return;
     }}
-    var a = ev.target.closest && ev.target.closest('a[data-t],a[data-s],a[data-g],a[data-c],a[data-z],a[data-o],a[data-sec]');
+    var a = ev.target.closest && ev.target.closest('a[data-t],a[data-s],a[data-g],a[data-c],a[data-z],a[data-o],a[data-sec],a[data-h]');
     if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
     ev.preventDefault();
     if (a.dataset.t) wrap.dataset.tab = a.dataset.t;
@@ -376,6 +391,10 @@ PAGE_HEAD = """<!doctype html>
     if (a.dataset.sec) {{
       wrap.dataset.sec = a.dataset.sec;
       try {{ localStorage.setItem('bl2.sec', a.dataset.sec); }} catch (e) {{}}
+    }}
+    if (a.dataset.h) {{
+      wrap.dataset.hid = a.dataset.h;
+      try {{ localStorage.setItem('bl2.hid', a.dataset.h); }} catch (e) {{}}
     }}
     if (a.dataset.g) {{ selectGame(a.dataset.g); return; }}
     if (a.hasAttribute('data-c')) {{ wrap.dataset.char = a.dataset.c; setAddress(); poll(); return; }}
@@ -431,7 +450,7 @@ SORTS = ('rarity', 'zone')
 
 def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: str = 'rarity',
                 game: Optional[str] = None, char: Optional[str] = None, only: bool = False,
-                got: bool = True, sec: bool = False, theme: bool = True) -> str:
+                got: bool = True, sec: bool = False, theme: bool = True, hid: bool = False) -> str:
     """Server-side render, so the dashboard never depends on JavaScript."""
     payload = live.payload(game, char)
     return PAGE_HEAD.format(refresh=refresh,
@@ -440,6 +459,7 @@ def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: s
                             only='1' if only else '0',
                             got='1' if got else '0',
                             sec='1' if sec else '0',
+                            hid='1' if hid else '0',
                             theme='1' if theme else '0',
                             theme_css=theme_css(theme),
                             theme_label=_esc(i18n.t('ui_theme_on' if theme else 'ui_theme_off')),
@@ -1120,8 +1140,11 @@ class Live:
                 tags.append(f'<a class="tag link" data-t="challenges" href="?tab=challenges">'
                             f'{e(i18n.t("st_ca_link", done=len(state["done"]), total=state["required_count"]))}'
                             '</a>')
-            img = (f'<img class="ico" src="{e(a["icon"])}" alt="" loading="lazy" '
-                   'referrerpolicy="no-referrer">' if a['icon'] else '<span class="ico"></span>')
+            if a['icon']:
+                img = (f'<img class="ico" src="{e(a["icon"])}" alt="" loading="lazy" referrerpolicy="no-referrer" '
+                       + 'onerror="this.onerror=null;this.src=\'' + ICON_FALLBACK + '\'">')
+            else:
+                img = '<span class="ico"></span>'
             focus = ' tabindex="0"' if cls == 'secret' else ''
             label = (f'<span class="tag hid">{e(i18n.t("st_secret"))}</span>' if cls == 'secret' else '')
             return (f'<div class="card ach {cls}{mine}"{focus}>{img}<div class="body">{label}'
@@ -1554,7 +1577,8 @@ def run_server(live: Live, port: int, host: str = '127.0.0.1') -> None:
                                        only=(query.get('only') or ['0'])[0] == '1',
                                        got=(query.get('got') or ['1'])[0] != '0',
                                        sec=(query.get('sec') or ['0'])[0] == '1',
-                                       theme=(query.get('theme') or ['1'])[0] != '0').encode('utf-8'),
+                                       theme=(query.get('theme') or ['1'])[0] != '0',
+                                       hid=(query.get('hid') or ['0'])[0] == '1').encode('utf-8'),
                            'text/html; charset=utf-8')
             except Exception as exc:  # noqa: BLE001 - never leave the browser hanging
                 try:

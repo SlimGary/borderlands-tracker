@@ -146,6 +146,60 @@ def _tr_prefix(prefix: str, lang: str) -> str:
     return _words(prefix)
 
 
+# lowercase words translated inside generated item names (French UI); unknown words stay as-is
+_WORD_FR: Dict[str, str] = {
+    'grasslands': 'prairies', 'mountains': 'montagnes', 'shatteredlands': 'terres brisées',
+    'city': 'ville', 'region': 'région', 'safehouse': 'planque', 'safehouses': 'planques',
+    'silo': 'silo', 'silos': 'silos', 'crawler': 'crawler', 'crawlers': 'crawlers',
+    'bounty': 'prime', 'bounties': 'primes', 'augurbounty': 'prime Augur',
+    'orderbounty': 'prime Order', 'vanguardbounty': 'prime Vanguard',
+    'vaultsymbol': 'symbole de la Chambre', 'vaultsymbols': 'symboles de la Chambre',
+    'vaultkey': 'clé', 'vaultpower': 'puissance', 'cache': 'cachette', 'caches': 'cachettes',
+    'shrine': 'sanctuaire', 'shrines': 'sanctuaires', 'safe': 'coffre-fort',
+    'safes': 'coffres-forts', 'capsule': 'capsule', 'capsules': 'capsules',
+    'evocarium': 'évocarium', 'evocariums': 'évocariums', 'propaspeakers': 'haut-parleurs',
+    'echolog': 'journal ECHO', 'echologs': 'journaux ECHO', 'golden': 'doré', 'dice': 'dé',
+    'scroll': 'parchemin', 'scrolls': 'parchemins', 'lost': 'perdu', 'page': 'page',
+    'pages': 'pages', 'marble': 'bille', 'marbles': 'billes', 'secret': 'secret',
+    'secrets': 'secrets', 'symbol': 'symbole', 'symbols': 'symboles', 'enemy': 'ennemi',
+    'enemies': 'ennemis', 'kill': 'élimination', 'kills': 'éliminations', 'boss': 'boss',
+    'miniboss': 'mini-boss', 'crew': 'équipage', 'side': 'secondaire', 'plot': 'histoire',
+    'main': 'principale', 'story': 'histoire', 'mission': 'mission', 'missions': 'missions',
+    'weapon': 'arme', 'weapons': 'armes', 'rifle': 'fusil', 'pistol': 'pistolet',
+    'shotgun': 'fusil à pompe', 'sniper': 'sniper', 'launcher': 'lance-roquettes',
+    'shield': 'bouclier', 'grenade': 'grenade', 'melee': 'mêlée', 'spell': 'sort',
+    'spells': 'sorts', 'class': 'classe', 'collection': 'collection', 'journal': 'journal',
+    'non': 'non', 'vehicle': 'véhicule', 'vehicles': 'véhicules', 'switch': 'interrupteur',
+    'rune': 'rune', 'rune switch': 'interrupteur runique', 'obelisk': 'obélisque',
+    'ancient': 'ancien', 'shortcut': 'raccourci', 'shortcuts': 'raccourcis',
+    'overworld': 'grand monde', 'progression': 'progression', 'proving': 'épreuve',
+    'grounds': 'terrains', 'slaughter': 'abattoir', 'guardians': 'gardiens',
+    'indigenous': 'indigènes', 'beast': 'bête', 'beasts': 'bêtes', 'captain': 'capitaine',
+    'trial': 'procès', 'difficulty': 'difficulté', 'challenges': 'défis',
+    'discovery': 'découverte', 'collect': 'collecte', 'reward': 'récompense', 'stat': 'stat',
+    'complete': 'terminé', 'all': 'tous', 'optional': 'optionnel', 'objective': 'objectif',
+    'objectives': 'objectifs', 'meta': 'méta', 'map': 'carte', 'tracked': 'suivi',
+    'interaction': 'interaction', 'intro': 'intro', 'arena': 'arène', 'camp': 'camp',
+    'woods': 'bois', 'beach': 'plage', 'desert': 'désert', 'prison': 'prison',
+    'tower': 'tour', 'towers': 'tours', 'festival': 'festival', 'archive': 'archives',
+    'casino': 'casino', 'bots': 'bots', 'feral': 'sauvage', 'reward': 'récompense',
+}
+
+
+def _fr_word(word: str) -> str:
+    low = word.lower()
+    if low in _WORD_FR:
+        rep = _WORD_FR[low]
+        return rep[:1].upper() + rep[1:] if word[:1].isupper() else rep
+    return word
+
+
+def _tr_name(name: str, lang: str) -> str:
+    if lang != 'fr':
+        return name
+    return ' '.join(_fr_word(w) for w in name.split(' '))
+
+
 # --------------------------------------------------------------------------
 # finding saves (including Documents folders left on other drives)
 # --------------------------------------------------------------------------
@@ -214,10 +268,14 @@ def _bl1_data(st: Dict[str, Any], lang: str) -> Dict[str, Any]:
             reached = sum(1 for t in thresholds if value >= t)
             done = reached >= len(levels)
             target = thresholds[-1] if done else thresholds[reached]
+            fr = lang == 'fr'
+            tier = levels[reached - 1] if reached else None
             items.append({
-                'name': c['name'], 'desc': c['desc'], 'done': done, 'kind': 'tier',
+                'name': (c.get('name_fr') if fr and c.get('name_fr') else c['name']),
+                'desc': (c.get('desc_fr') if fr and c.get('desc_fr') else c['desc']),
+                'done': done, 'kind': 'tier',
                 'value': value, 'target': target, 'level': reached, 'level_max': len(levels),
-                'tag': (levels[reached - 1]['label'] if reached else ''),
+                'tag': ((tier.get('label_fr') if fr else None) or tier['label']) if tier else '',
             })
         names = _BL1_SECTION_NAMES[key]
         sections.append({'title': names[1] if lang == 'fr' else names[0], 'items': items})
@@ -298,19 +356,29 @@ def _oak_data(game: str, data: bytes, lang: str) -> Dict[str, Any]:
         counter = row['counter']
         if not counter and row['stats']:
             counter = row['stats'][0][0]
-        tag = ''
-        if row['level']:
-            tag = i18n.t('ui_tier', n=row['level'])
-        items = groups.setdefault(gkey, [])
+        level = int(row['level'] or 0)
+        done_now = bool(row['done']) or row['count'] > 0
         if 'TrackedInteraction_GoldenDice' in leaf:            # one hashed record per die
             suffix = leaf.rsplit('_', 1)[-1][:6]
             name = f"{i18n.t('ch_die')} {suffix}"
         else:
-            name = _words(leaf)
-        items.append({'name': name, 'done': row['done'] or row['count'] > 0,
-                      'kind': 'tier' if (row['level'] or row['stats']) else 'check',
-                      'counter': counter if counter else None, 'tag': tag,
-                      'desc': '', 'value': counter if counter else None})
+            name = _tr_name(_words(leaf), lang)
+        tag = f'{counter:,}'.replace(',', '\u202f') if counter else ''
+        items = groups.setdefault(gkey, [])
+        if level > 0 or row['stats'] or (done_now and counter):
+            # ranked challenge: ranks reached out of 5 (one-shot ones are out of 1)
+            top = level if (done_now and level > 0) else 5
+            if done_now and level == 0:
+                top, level = 1, 1
+            item = {'name': name, 'done': done_now or level >= top, 'kind': 'tier',
+                    'value': level, 'target': top, 'counter': counter or None, 'tag': tag, 'desc': ''}
+        elif counter:
+            item = {'name': name, 'done': False, 'kind': 'counter', 'value': counter,
+                    'counter': counter, 'tag': '', 'desc': ''}
+        else:
+            item = {'name': name, 'done': done_now, 'kind': 'check',
+                    'value': 1 if done_now else 0, 'target': 1, 'tag': '', 'desc': ''}
+        items.append(item)
     sections = [{'title': _group_title(k, lang), 'items': v} for k, v in groups.items()]
     sections.sort(key=lambda s: (-len(s['items']), s['title']))
     # character name / level
@@ -479,7 +547,7 @@ def _bl4_data(text: str, lang: str) -> Dict[str, Any]:
             items = []
             for name, val in rows:
                 done = bool(val) and not isinstance(val, str)
-                items.append({'name': _words(name), 'done': done, 'kind': 'check',
+                items.append({'name': _tr_name(_words(name), lang), 'done': done, 'kind': 'check',
                               'counter': int(val) if isinstance(val, (int, float)) and val not in (0, 1) else None})
             if items:
                 sections.append({'title': f'{title} · {_tr_prefix(cat, lang)}', 'items': items})
@@ -499,7 +567,7 @@ def _bl4_data(text: str, lang: str) -> Dict[str, Any]:
                 val = int(v)
             except (TypeError, ValueError):
                 continue
-            groups.setdefault(p, []).append({'name': _words(rest or k), 'done': False, 'kind': 'counter',
+            groups.setdefault(p, []).append({'name': _tr_name(_words(rest or k), lang), 'done': False, 'kind': 'counter',
                                              'counter': val, 'value': val})
         for p, items in groups.items():
             sections.append({'title': f'{i18n.t("ui_counter")} · {_tr_prefix(p, lang)}', 'items': items})
@@ -508,7 +576,7 @@ def _bl4_data(text: str, lang: str) -> Dict[str, Any]:
     if isinstance(ach, dict) and ach:
         rows_a: List[Tuple[str, Any]] = []
         _flatten({re.sub(r'^\d+_', '', k): v for k, v in ach.items()}, rows_a)
-        items = [{'name': _words(str(n)), 'done': False, 'kind': 'counter',
+        items = [{'name': _tr_name(_words(str(n)), lang), 'done': False, 'kind': 'counter',
                   'counter': int(v) if isinstance(v, (int, float)) else None,
                   'value': int(v) if isinstance(v, (int, float)) else None}
                  for n, v in rows_a if v is not None]
@@ -519,7 +587,7 @@ def _bl4_data(text: str, lang: str) -> Dict[str, Any]:
         if isinstance(block, dict) and block:
             rows_b: List[Tuple[str, Any]] = []
             _flatten(block, rows_b)
-            items = [{'name': _words(re.sub(r'^\d+_', '', str(n))), 'done': bool(v) and isinstance(v, bool),
+            items = [{'name': _tr_name(_words(re.sub(r'^\d+_', '', str(n))), lang), 'done': bool(v) and isinstance(v, bool),
                       'kind': 'counter' if isinstance(v, (int, float)) else 'check',
                       'counter': int(v) if isinstance(v, (int, float)) else None,
                       'value': int(v) if isinstance(v, (int, float)) else None}
@@ -667,7 +735,8 @@ def _section_html(sec: Dict[str, Any]) -> str:
     count = f'{n_done}/{total}' if any(it.get('kind') != 'counter' for it in items) else str(total)
     cards = ''.join(_card(it) for it in shown)
     more = f'<p class="sub">{e(i18n.t("more", n=hidden))}</p>' if hidden > 0 else ''
-    return (f'<section><h2>{e(sec["title"])}<span class="count num">{e(count)}</span></h2>'
+    done_only = ' class="allgot"' if items and all(it.get('done') for it in items) else ''
+    return (f'<section{done_only}><h2>{e(sec["title"])}<span class="count num">{e(count)}</span></h2>'
             f'<div class="grid">{cards}</div>{more}</section>')
 
 
@@ -713,5 +782,10 @@ def page(game: str, char: Optional[str] = None) -> Dict[str, Any]:
     key = 'ch_note_' + game
     note_text = (i18n.T.get(i18n.LANG) or {}).get(key) or i18n.T['en'].get(key)
     note = f'<p class="sub" style="margin-top:14px">{e(note_text)}</p>' if note_text else ''
-    body = head + stats + ''.join(_section_html(s) for s in data['sections']) + note
+    seg = ('<div class="seg">'
+           f'<span class="k">{e(i18n.t("ch_done_ones"))}</span>'
+           f'<a data-h="0" href="?tab=challenges&amp;game={e(game)}&amp;hid=0">{e(i18n.t("st_got_show"))}</a>'
+           f'<a data-h="1" href="?tab=challenges&amp;game={e(game)}&amp;hid=1">{e(i18n.t("st_got_hide"))}</a>'
+           '</div>')
+    body = head + stats + seg + ''.join(_section_html(s) for s in data['sections']) + note
     return {'html': body, 'done': done, 'total': total, 'missing': False}
