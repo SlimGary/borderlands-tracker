@@ -205,6 +205,10 @@ def _is_bestpig(who: str) -> bool:
     if who in _BESTPIG_FALLBACK:
         return True
     nm = _steam_friends().get(who, '')
+    if not nm:
+        sid, per = _steam_login()
+        if who == sid:
+            nm = per
     return 'bestpig' in nm.lower()
 
 
@@ -236,8 +240,9 @@ _last_sub = [None]
 def _splash_sub(viewer: str = '') -> str:
     """Random (or viewer-targeted) subtitle for the intro splash.
 
-    Viewer = SteamID64 from ?who=<id>: if it resolves to BestPig in the local Steam
-    friends cache, 1 load in 3 gets a fat-girl reference; everybody else never does.
+    Viewer = SteamID64 (?who=<id>, else the Steam account logged in on this PC):
+    BestPig (by id or by name in the local friend cache / loginusers.vdf) gets a
+    fat-girl reference 1 load in 3; everybody else never does.
     """
     lang = i18n.LANG if i18n.LANG in _SPLASH_SUBS else 'en'
     if _is_bestpig(viewer) and random.random() < 1.0 / 3.0:
@@ -253,8 +258,8 @@ def _splash_sub(viewer: str = '') -> str:
     return pick
 
 
-def _steam_persona() -> str:
-    """Steam profile name (PersonaName) of the most recent login, from loginusers.vdf."""
+def _steam_login() -> Tuple[str, str]:
+    """(steamid64, PersonaName) of the Steam account logged in on this PC (loginusers.vdf)."""
     bases = [os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)'), r'C:\Program Files']
     for base in bases:
         p = os.path.join(base, 'Steam', 'config', 'loginusers.vdf')
@@ -264,20 +269,24 @@ def _steam_persona() -> str:
             txt = open(p, 'r', encoding='utf-8', errors='replace').read()
         except OSError:
             continue
-        best = ''
+        best = ('', '')
         for m in re.finditer(r'"(\d{17})"\s*\{(.*?)\}', txt, re.S):
-            body = m.group(2)
+            sid, body = m.group(1), m.group(2)
             pm = re.search(r'"PersonaName"\s*"([^"]*)"', body)
             if not pm:
                 continue
             if re.search(r'"MostRecent"\s*"1"', body):
-                return pm.group(1).strip()
-            if not best:
-                best = pm.group(1).strip()
-        if best:
+                return sid, pm.group(1).strip()
+            if not best[0]:
+                best = (sid, pm.group(1).strip())
+        if best[0]:
             return best
-    return ''
+    return '', ''
 
+
+def _steam_persona() -> str:
+    """Steam profile name (PersonaName) of the most recent login."""
+    return _steam_login()[1]
 
 PAGE_HEAD = """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -545,7 +554,7 @@ PAGE_HEAD = """<!doctype html>
   function thLabel() {{ var el = document.getElementById('thl'); if (el) el.textContent = wrap.dataset.theme === '0' ? {theme_off_js} : {theme_on_js}; }}
   thLabel();
   var sp0 = document.getElementById('splash');
-  if (sp0) setTimeout(function () {{ if (sp0.parentNode) sp0.parentNode.removeChild(sp0); }}, 2950);
+  if (sp0) setTimeout(function () {{ if (sp0.parentNode) sp0.parentNode.removeChild(sp0); }}, 3450);
   document.addEventListener('click', function (ev) {{
     var b = ev.target.closest && ev.target.closest('#th');
     if (!b) return;
@@ -657,7 +666,7 @@ PAGE_HEAD = """<!doctype html>
     var n = el.querySelector('.sp-name'); if (n) {{ n.textContent = nm; if (nm.length > 16) n.classList.add('long'); }}
     var sb = el.querySelector('.sp-sub'); if (sb) sb.textContent = (gkey || '').toUpperCase();
     document.body.appendChild(el);
-    setTimeout(function () {{ if (el.parentNode) el.parentNode.removeChild(el); }}, 2950);
+    setTimeout(function () {{ if (el.parentNode) el.parentNode.removeChild(el); }}, 3450);
   }}
   function checkAch(j) {{
     if (!j || !j.unlocked) return;
@@ -745,6 +754,7 @@ def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: s
     splash = ''
     if theme:
         who_name = _steam_persona() or i18n.t('sp_hunter')
+        viewer = viewer or _steam_login()[0]      # no link: the PC's own Steam account decides
         sub = _splash_sub(viewer)
         splash = (SPLASH.replace('__NAME__', _esc(who_name)).replace('__SUB__', _esc(sub))
                   + '<template id="sp-tpl">'
