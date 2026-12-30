@@ -346,6 +346,42 @@ def _oak_group(path: str) -> Tuple[Optional[str], str]:
     return key, leaf
 
 
+_WIKI_CACHE: Dict[str, Dict[str, Any]] = {}
+
+
+def _wiki_map() -> Dict[str, Dict[str, Any]]:
+    """Challenge names/objectives/thresholds cross-checked against borderlands.fandom.com."""
+    if not _WIKI_CACHE:
+        try:
+            with open(os.path.join(HERE, 'assets', 'wiki_challenges.json'), encoding='utf-8') as f:
+                d = json.load(f)
+            _WIKI_CACHE.update({'bl3': d.get('bl3', {}), 'ttw': d.get('ttw', {})})
+        except Exception:
+            _WIKI_CACHE.update({'bl3': {}, 'ttw': {}})
+    return _WIKI_CACHE
+
+
+def _tier_item(name: str, desc: str, counter: int, level: int, done: bool,
+               thr: Optional[List[Optional[int]]], tag: str) -> Dict[str, Any]:
+    """Ranked challenge: 'n / 5' ranks, and the real counter measured against the next
+    tier threshold taken from the wiki (when known)."""
+    if thr and any(t is not None for t in thr):
+        if done:
+            return {'name': name, 'desc': desc, 'done': True, 'kind': 'tier', 'value': None,
+                    'target': None, 'level': len(thr), 'level_max': len(thr),
+                    'counter': counter or None, 'tag': ''}
+        nxt = next((t for t in thr if t is not None and t > (counter or 0)), None)
+        if nxt is not None:
+            return {'name': name, 'desc': desc, 'done': False, 'kind': 'tier',
+                    'value': counter or 0, 'target': nxt, 'counter': counter or None,
+                    'tag': f'{level} / {len(thr)}'}
+    top = level if (done and level > 0) else 5
+    if done and level == 0:
+        top, level = 1, 1
+    return {'name': name, 'desc': desc, 'done': done or level >= top, 'kind': 'tier',
+            'value': level, 'target': top, 'counter': counter or None, 'tag': tag}
+
+
 def _oak_data(game: str, data: bytes, lang: str) -> Dict[str, Any]:
     rows = _oak_rows(data)
     groups: Dict[str, List[Dict[str, Any]]] = {}
@@ -357,27 +393,28 @@ def _oak_data(game: str, data: bytes, lang: str) -> Dict[str, Any]:
         if not counter and row['stats']:
             counter = row['stats'][0][0]
         level = int(row['level'] or 0)
-        done_now = bool(row['done']) or row['count'] > 0
+        done_now = bool(row['done']) or level >= 5            # the save flag is authoritative
+        key = re.sub(r'^BP_', '', leaf)
+        wk = (_wiki_map().get(game) or {}).get(key)           # cross-checked against the wiki
         if 'TrackedInteraction_GoldenDice' in leaf:            # one hashed record per die
             suffix = leaf.rsplit('_', 1)[-1][:6]
             name = f"{i18n.t('ch_die')} {suffix}"
+        elif wk:
+            name = wk['n']
         else:
             name = _tr_name(_words(leaf), lang)
+        desc = (wk.get('d') or '') if wk else ''
         tag = f'{counter:,}'.replace(',', '\u202f') if counter else ''
         items = groups.setdefault(gkey, [])
         if level > 0 or row['stats'] or (done_now and counter):
-            # ranked challenge: ranks reached out of 5 (one-shot ones are out of 1)
-            top = level if (done_now and level > 0) else 5
-            if done_now and level == 0:
-                top, level = 1, 1
-            item = {'name': name, 'done': done_now or level >= top, 'kind': 'tier',
-                    'value': level, 'target': top, 'counter': counter or None, 'tag': tag, 'desc': ''}
+            item = _tier_item(name, desc, counter or 0, level, done_now,
+                              (wk or {}).get('t'), tag)
         elif counter:
             item = {'name': name, 'done': False, 'kind': 'counter', 'value': counter,
-                    'counter': counter, 'tag': '', 'desc': ''}
+                    'counter': counter, 'tag': '', 'desc': desc}
         else:
             item = {'name': name, 'done': done_now, 'kind': 'check',
-                    'value': 1 if done_now else 0, 'target': 1, 'tag': '', 'desc': ''}
+                    'value': 1 if done_now else 0, 'target': 1, 'tag': '', 'desc': desc}
         items.append(item)
     sections = [{'title': _group_title(k, lang), 'items': v} for k, v in groups.items()]
     sections.sort(key=lambda s: (-len(s['items']), s['title']))

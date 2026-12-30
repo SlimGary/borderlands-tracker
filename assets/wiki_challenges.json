@@ -1,0 +1,2945 @@
+{
+"_note": "Cross-checked against borderlands.fandom.com Challenge pages (BL3 / Tiny Tina's Wonderlands), 2026-12-30. n=name, d=objective, t=5 tier thresholds in save-counter units (null=unknown on wiki).",
+"source": "https://borderlands.fandom.com/wiki/Challenge_(Borderlands_3) ; https://borderlands.fandom.com/wiki/Challenge_(Tina%27s_Wonderlands)",
+"bl3": {
+"Challenge_Weapon_Shotgun_Kills": {
+"n": "Shotgun Diplomacy",
+"d": "Kill enemies with shotguns.",
+"t": [
+50,
+100,
+400,
+1000,
+2000
+]
+},
+"Challenge_Weapon_Shotgun_CritHits": {
+"n": "Sorry About Your Face",
+"d": "Get critical hits with shotguns.",
+"t": [
+100,
+250,
+1000,
+2500,
+5000
+]
+},
+"Challenge_Weapon_Shotgun_CritKills": {
+"n": "Tight Spread",
+"d": "Kill enemies with critical hits using shotguns.",
+"t": [
+20,
+60,
+200,
+400,
+750
+]
+},
+"Challenge_Weapon_Shotgun_SecondWind": {
+"n": "A Shell Away From Hell",
+"d": "Get Second Winds with shotguns.",
+"t": [
+5,
+15,
+30,
+50,
+75
+]
+},
+"Challenge_Weapon_Shotgun_CloseRange": {
+"n": "Close and Personal",
+"d": "Kill enemies from point-blank range with shotguns.",
+"t": [
+25,
+75,
+250,
+1000,
+1500
+]
+},
+"Challenge_Weapon_Shotgun_LongRange": {
+"n": "Skeet Shooting",
+"d": "Kill enemies from long range using shotguns.",
+"t": [
+10,
+50,
+150,
+300,
+600
+]
+},
+"Challenge_Weapon_Pistol_Kills": {
+"n": "High Noon",
+"d": "Kill enemies with pistols.",
+"t": [
+50,
+100,
+400,
+1000,
+2000
+]
+},
+"Challenge_Weapon_Pistol_CritHits": {
+"n": "Holdin' Iron",
+"d": "Get critical hits with pistols.",
+"t": [
+100,
+250,
+1000,
+2500,
+5000
+]
+},
+"Challenge_Weapon_Pistol_SecondWind": {
+"n": "Desperado",
+"d": "Get Second Winds with pistols.",
+"t": [
+5,
+15,
+30,
+50,
+75
+]
+},
+"Challenge_Weapon_SniperRifle_CritHits": {
+"n": "Sweet Spotter",
+"d": "Get critical hits with sniper rifles.",
+"t": [
+150,
+450,
+900,
+2500,
+4500
+]
+},
+"Challenge_Weapon_SniperRifle_Kills": {
+"n": "Assassin",
+"d": "Kill enemies with sniper rifles.",
+"t": [
+50,
+200,
+500,
+1000,
+2000
+]
+},
+"Challenge_Weapon_SniperRifle_NoScopeKills": {
+"n": "The Jackal",
+"d": "Kill enemies with sniper rifles without using the scope.",
+"t": [
+5,
+20,
+50,
+100,
+200
+]
+},
+"Challenge_Weapon_SniperRifle_SecondWind": {
+"n": "No-Scope Hope",
+"d": "Get Second Winds with sniper rifles.",
+"t": [
+5,
+15,
+30,
+50,
+75
+]
+},
+"Challenge_Weapon_SniperRifle_UnawareKills": {
+"n": "Bullet Beat the Bang",
+"d": "Kill unaware enemies with sniper rifles.",
+"t": [
+10,
+25,
+75,
+150,
+300
+]
+},
+"Challenge_Weapon_SniperRifle_CloseRangeKills": {
+"n": "You're in My Shot",
+"d": "Kill enemies at close range with sniper rifles.",
+"t": [
+10,
+50,
+150,
+400,
+750
+]
+},
+"Challenge_Weapon_AssaultRifle_CritHits": {
+"n": "Stopping Power",
+"d": "Get critical hits with assault rifles.",
+"t": [
+100,
+250,
+1500,
+4500,
+7500
+]
+},
+"Challenge_Weapon_AssaultRifle_CritKills": {
+"n": "Deadly Weapons",
+"d": "Kill enemies with critical hits using assault rifles.",
+"t": [
+25,
+75,
+250,
+500,
+1000
+]
+},
+"Challenge_Weapon_AssaultRifle_Kills": {
+"n": "With Rifle in Hand",
+"d": "Kill enemies with assault rifles.",
+"t": [
+50,
+150,
+400,
+1000,
+2500
+]
+},
+"Challenge_Weapon_AssualtRifle_SecondWind": {
+"n": "Come And Take It",
+"d": "Get Second Winds with assault rifles.",
+"t": [
+5,
+15,
+30,
+50,
+75
+]
+},
+"Challenge_Weapon_Heavy_Kills": {
+"n": "Cannon Fodder",
+"d": "Kill enemies with heavy weapons.",
+"t": [
+25,
+75,
+150,
+450,
+750
+]
+},
+"Challenge_Weapon_HeavyWeapon_SecondWind": {
+"n": "From Hell's Heart",
+"d": "Get Second Winds with heavy weapons.",
+"t": [
+5,
+15,
+30,
+50,
+75
+]
+},
+"Challenge_Weapon_SMG_CritHits": {
+"n": "Spittin' n' Crittin",
+"d": "Get critical hits with SMGs.",
+"t": [
+150,
+500,
+2500,
+5000,
+10000
+]
+},
+"Challenge_Weapon_SMG_CritKills": {
+"n": "Tango Down",
+"d": "Kill enemies with critical hits using SMGs.",
+"t": [
+25,
+75,
+250,
+500,
+1000
+]
+},
+"Challenge_Weapon_SMG_Kills": {
+"n": "Spray and Prey",
+"d": "Kill enemies with SMGs.",
+"t": [
+50,
+150,
+450,
+1000,
+2000
+]
+},
+"Challenge_Weapon_SMG_SecondWindKill": {
+"n": "Rising on Wings of Lead",
+"d": "Get Second Winds with SMGs.",
+"t": [
+5,
+15,
+30,
+50,
+75
+]
+},
+"Challenge_Weapon_SMG_MovingKills": {
+"n": "Move and Groove",
+"d": "Kill enemies with SMGs while moving at full speed.",
+"t": [
+50,
+500,
+500,
+1000,
+1500
+]
+},
+"Challenge_EnemiesKilled": {
+"n": "The Glorious Dead",
+"d": "Kill enemies.",
+"t": [
+500,
+2000,
+4000,
+6000,
+8000
+]
+},
+"Challenge_BadassKills": {
+"n": "There's Always a Badder Ass",
+"d": "Kill badass enemies.",
+"t": [
+25,
+50,
+100,
+200,
+500
+]
+},
+"Challenge_Enemy_CoV_Enforcer": {
+"n": "Who Enforces The Enforcers?",
+"d": "Kill Enforcers.",
+"t": [
+25,
+75,
+150,
+300,
+750
+]
+},
+"Challenge_Enemy_CoV_Goliath": {
+"n": "BIG HURT",
+"d": "Kill Goliaths.",
+"t": [
+5,
+15,
+75,
+150,
+300
+]
+},
+"Challenge_Enemy_CoV_Goon": {
+"n": "Mistress Blaster",
+"d": "Kill Hags.",
+"t": [
+5,
+10,
+50,
+125,
+250
+]
+},
+"Challenge_Enemy_CoV_Psycho": {
+"n": "Masque of Death",
+"d": "Kill Psychos.",
+"t": [
+50,
+150,
+450,
+900,
+1500
+]
+},
+"Challenge_Enemy_CoV_Punk": {
+"n": "Purging the Follower List",
+"d": "Kill Fanatics.",
+"t": [
+40,
+125,
+375,
+750,
+1250
+]
+},
+"Challenge_Enemy_CoV_Tink": {
+"n": "Tink Tink Boom!",
+"d": "Kill Tinks.",
+"t": [
+20,
+60,
+150,
+450,
+750
+]
+},
+"Challenge_Enemy_CoV_Turret": {
+"n": "But I made It for You",
+"d": "Kill Tink Turrets.",
+"t": [
+10,
+25,
+75,
+150,
+300
+]
+},
+"Challenge_Enemy_Maliwan_Heavy": {
+"n": "Heavy Stuff, Man",
+"d": "Kill Heavies.",
+"t": [
+20,
+50,
+100,
+200,
+600
+]
+},
+"Challenge_Enemy_Maliwan_Mech": {
+"n": "Mech Wrecker",
+"d": "Kill Mechs.",
+"t": [
+15,
+45,
+150,
+250,
+450
+]
+},
+"Challenge_Enemy_Maliwan_Nog": {
+"n": "NOG Gonna Work Here Anymore",
+"d": "Kill Nogs.",
+"t": [
+25,
+75,
+150,
+300,
+750
+]
+},
+"Challenge_Enemy_Maliwan_Oversphere": {
+"n": "Ball Buster",
+"d": "Kill Overspheres.",
+"t": [
+25,
+50,
+150,
+250,
+350
+]
+},
+"Challenge_Enemy_Maliwan_RobotDog": {
+"n": "Spot.Playdead()",
+"d": "Kill Frontrunners.",
+"t": [
+25,
+50,
+150,
+225,
+300
+]
+},
+"Challenge_Enemy_Maliwan_Trooper": {
+"n": "Customer Dissatisfaction Survey",
+"d": "Kill Maliwan Troopers.",
+"t": [
+50,
+150,
+450,
+500,
+1500
+]
+},
+"Challenge_Enemy_Guardians_Guardian": {
+"n": "Eyes Up",
+"d": "Kill Guardians.",
+"t": [
+50,
+125,
+375,
+750,
+1250
+]
+},
+"Challenge_Enemy_Indigenous_Nekrobug": {
+"n": "What Even Was That?",
+"d": "Kill Nekrobugs.",
+"t": [
+25,
+50,
+200,
+350,
+500
+]
+},
+"Challenge_Enemy_Indigenous_Rakk": {
+"n": "A Murderer of Rakks",
+"d": "Kill rakks.",
+"t": [
+25,
+50,
+150,
+300,
+500
+]
+},
+"Challenge_Enemy_Indigenous_Ratch": {
+"n": "Ratch Clanker",
+"d": "Kill ratch.",
+"t": [
+30,
+75,
+200,
+400,
+750
+]
+},
+"Challenge_Enemy_Indigenous_Saurian": {
+"n": "Saurian, Not Sorry",
+"d": "Kill saurians.",
+"t": [
+25,
+75,
+150,
+400,
+750
+]
+},
+"Challenge_Enemy_Indigenous_ServiceBot": {
+"n": "Some Disassembly Required",
+"d": "Kill service bots.",
+"t": [
+25,
+50,
+150,
+300,
+500
+]
+},
+"Challenge_Enemy_Indigenous_Skag": {
+"n": "Skag, You're It",
+"d": "Kill skags.",
+"t": [
+50,
+100,
+500,
+1000,
+1500
+]
+},
+"Challenge_Enemy_Indigenous_Spiderant": {
+"n": "Skitter, Scattered",
+"d": "Kill spiderants.",
+"t": [
+25,
+75,
+250,
+500,
+750
+]
+},
+"Challenge_Enemy_Indigenous_Varkid": {
+"n": "Varkin' Up The Wrong Tree",
+"d": "Kill varkids.",
+"t": [
+50,
+100,
+250,
+400,
+600
+]
+},
+"Challenge_Enemy_Group_CoV": {
+"n": "Smash That Kill Button",
+"d": "Kill Children of the Vault troops.",
+"t": [
+250,
+750,
+2000,
+3500,
+5000
+]
+},
+"Challenge_Enemy_Group_Indigenous": {
+"n": "Bloodstained Safari",
+"d": "Kill creatures.",
+"t": [
+250,
+1000,
+2500,
+5000,
+10000
+]
+},
+"Challenge_Enemy_Group_Maliwan": {
+"n": "Mal-Contents",
+"d": "Kill Maliwan troops.",
+"t": [
+150,
+450,
+1250,
+2500,
+4000
+]
+},
+"Challenge_Enemy_Indigenous_Nekro": {
+"n": "Beasts of Legend",
+"d": "Kill Nekrotafeyo creatures.",
+"t": [
+100,
+250,
+500,
+750,
+1000
+]
+},
+"Challenge_Enemy_Indigenous_Pandora": {
+"n": "Barely Worth a Bullet",
+"d": "Kill Pandora creatures.",
+"t": [
+100,
+250,
+750,
+1500,
+2500
+]
+},
+"Challenge_Enemy_Indigenous_Promethea": {
+"n": "Vault Hunter in the Big City",
+"d": "Kill Promethea creatures.",
+"t": [
+100,
+200,
+450,
+750,
+1500
+]
+},
+"Challenge_Grenade_Kills": {
+"n": "Fire in the Hole",
+"d": "Kill enemies with grenades.",
+"t": [
+50,
+125,
+250,
+500,
+1000
+]
+},
+"Challenge_Melee_Kills": {
+"n": "Boop.",
+"d": "Kill enemies with melee attacks.",
+"t": [
+25,
+100,
+400,
+1000,
+2000
+]
+},
+"Challenge_Melee_GroundSlamKills": {
+"n": "Ticket to Poundtown",
+"d": "Kill enemies with ground slams.",
+"t": [
+10,
+25,
+50,
+100,
+200
+]
+},
+"Challenge_Elemental_Damage_Corrosive": {
+"n": "A Strong Poison",
+"d": "Deal corrosive damage.",
+"t": [
+25000,
+100000,
+500000,
+5000000,
+50000000
+]
+},
+"Challenge_Elemental_Damage_Cryo": {
+"n": "Freezer Burn",
+"d": "Deal cryo damage.",
+"t": [
+25000,
+100000,
+500000,
+5000000,
+50000000
+]
+},
+"Challenge_Elemental_Damage_Fire": {
+"n": "This is Fine",
+"d": "Deal Incendiary damage.",
+"t": [
+25000,
+100000,
+500000,
+5000000,
+50000000
+]
+},
+"Challenge_Elemental_Damage_Shock": {
+"n": "The Power You're Supplying...",
+"d": "Deal shock damage.",
+"t": [
+25000,
+100000,
+500000,
+5000000,
+50000000
+]
+},
+"Challenge_Elemental_Damage_Radiation": {
+"n": "Rad!",
+"d": "Deal Radiation damage.",
+"t": [
+25000,
+100000,
+500000,
+5000000,
+50000000
+]
+},
+"Challenge_Elemental_Kills_Corrosive": {
+"n": "Secrets of the Ooze",
+"d": "Kill enemies with corrosive damage.",
+"t": [
+40,
+200,
+600,
+1000,
+1600
+]
+},
+"Challenge_Elemental_Kills_Cryo": {
+"n": "New Ice Age",
+"d": "Kill enemies with cryo damage.",
+"t": [
+25,
+100,
+250,
+500,
+1000
+]
+},
+"Challenge_Elemental_Kills_Fire": {
+"n": "El Scorcho",
+"d": "Kill enemies with incendiary damage.",
+"t": [
+50,
+250,
+750,
+1500,
+2500
+]
+},
+"Challenge_Elemental_Kills_Radiation": {
+"n": "Half-Life Empty",
+"d": "Kill enemies with radiation damage.",
+"t": [
+50,
+250,
+750,
+1500,
+2500
+]
+},
+"Challenge_Elemental_Kills_Shock": {
+"n": "High Voltage, Low Resistance",
+"d": "Kill enemies with shock damage.",
+"t": [
+40,
+200,
+650,
+1250,
+2000
+]
+},
+"Challenge_Elemental_Kills_ExplosiveBarrel": {
+"n": "They Hate These Cans",
+"d": "Kill enemies using explosive barrels.",
+"t": [
+25,
+25,
+150,
+300,
+500
+]
+},
+"Challenge_Recovery_SecondWinds": {
+"n": "...But Not Out",
+"d": "Get Second Winds by killing enemies.",
+"t": [
+10,
+25,
+50,
+100,
+200
+]
+},
+"Challenge_Recovery_CoopRevives": {
+"n": "Make the Dream Work",
+"d": "Revive co-op partners.",
+"t": [
+10,
+25,
+50,
+100,
+200
+]
+},
+"Challenge_Recovery_CorrosiveDoTSecondWinds": {
+"n": "It Likes the Taste of You",
+"d": "Get Second Winds by killing enemies with Melt damage.",
+"t": [
+5,
+10,
+15,
+35,
+60
+]
+},
+"Challenge_Recovery_FireDoTSecondWinds": {
+"n": "The Third Degree",
+"d": "Get Second Winds by killing enemies with Ignite damage.",
+"t": [
+5,
+10,
+20,
+45,
+75
+]
+},
+"Challenge_Recovery_ShockDoTSecondWinds": {
+"n": "Vicarious Defibrilation",
+"d": "Get Second Winds by killing enemies with Electrocute damage.",
+"t": [
+5,
+10,
+20,
+45,
+75
+]
+},
+"Challenge_Recovery_HealthVialPickups": {
+"n": "That Good Red Stuff",
+"d": "Recover health.",
+"t": [
+10,
+50,
+125,
+300,
+500
+]
+},
+"Challenge_Recovery_DoTSecondWinds_Frozen": {
+"n": "Hypothermia",
+"d": "Get Second Winds by killing frozen enemies.",
+"t": [
+5,
+10,
+15,
+30,
+50
+]
+},
+"Challenge_Recovery_SecondWinds_Badass": {
+"n": "David's Slingshot",
+"d": "Get Second Winds by killing badass enemies.",
+"t": [
+5,
+10,
+15,
+30,
+60
+]
+},
+"Challenge_Loot_OpenRedChests": {
+"n": "Treasured Moments",
+"d": "Open red chests.",
+"t": [
+5,
+25,
+75,
+150,
+250
+]
+},
+"Challenge_Loot_OpenLootables": {
+"n": "Loot the Six Galaxies",
+"d": "Open lootables.",
+"t": [
+50,
+250,
+750,
+1500,
+2500
+]
+},
+"Challenge_Loot_WhiteItems": {
+"n": "Better Than Nothing",
+"d": "Loot or purchase {{Rarity link|white|white|:Category:White}} quality items.",
+"t": [
+25,
+50,
+100,
+150,
+200
+]
+},
+"Challenge_Loot_GreenItems": {
+"n": "Mean Green Machine",
+"d": "Loot or purchase {{Rarity link|green|green|:Category:Green}} quality items.",
+"t": [
+25,
+50,
+100,
+150,
+200
+]
+},
+"Challenge_Loot_BlueItems": {
+"n": "I Got The Blues",
+"d": "Loot or purchase {{Rarity link|blue|blue|:Category:Blue}} quality items.",
+"t": [
+5,
+25,
+50,
+75,
+150
+]
+},
+"Challenge_Loot_PurpleItems": {
+"n": "Purp Walk",
+"d": "Loot or purchase {{Rarity link|purple|purple|:Category:Purple}} quality items.",
+"t": [
+5,
+10,
+20,
+40,
+75
+]
+},
+"Challenge_Loot_OrangeItems": {
+"n": "Tangerine Dreamer",
+"d": "Loot or purchase {{Rarity link|legendary|legendary|legendary}} quality items.",
+"t": [
+3,
+6,
+10,
+15,
+25
+]
+},
+"Challenge_Loot_Weapons": {
+"n": "Combat Connoisseur",
+"d": "Loot or purchase weapons.",
+"t": [
+25,
+100,
+200,
+350,
+500
+]
+},
+"Challenge_Shield_Kills": {
+"n": "Break Yourself Upon My Body",
+"d": "Kill enemies with damage from a shield.",
+"t": [
+10,
+100,
+150,
+450,
+750
+]
+},
+"Challenge_Shield_DamageAbsorbed": {
+"n": "Soak It Up",
+"d": "Take shield damage.",
+"t": [
+5000,
+50000,
+500000,
+1000000,
+2000000
+]
+},
+"Challenge_Shield_BoostersPickedUp": {
+"n": "A Little Pick-Me-Up",
+"d": "Pick up shield boosters.",
+"t": [
+25,
+100,
+250,
+500,
+1000
+]
+},
+"Challenge_Shield_AmpKills": {
+"n": "Amp Champ",
+"d": "Kill enemies while buffed by an amp shield.",
+"t": [
+25,
+50,
+125,
+250,
+500
+]
+},
+"Challenge_Shield_AmmoAbsorbed": {
+"n": "Tasty Bullets",
+"d": "Absorb enemy ammo with an absorb shield.",
+"t": [
+250,
+500,
+1250,
+2500,
+5000
+]
+},
+"Challenge_Economy_BuyItemsOfTheDay": {
+"n": "Bang for your Buck",
+"d": "Buy Items of the Day.",
+"t": [
+1,
+5,
+15,
+30,
+50
+]
+},
+"Challenge_Economy_EridiumPurchases": {
+"n": "Earls Before Swine",
+"d": "Purchase cosmetics from Crazy Earl.",
+"t": [
+5,
+10,
+15,
+20,
+25
+]
+},
+"Challenge_Economy_ItemsSold": {
+"n": "Vendor Trash",
+"d": "Sell items to vending machines.",
+"t": [
+5,
+25,
+100,
+250,
+500
+]
+},
+"Challenge_Economy_CashLooted": {
+"n": "My Fight Money",
+"d": "Loot cash from pickups.",
+"t": [
+5000,
+25000,
+125000,
+500000,
+1000000
+]
+},
+"Challenge_Economy_Trades": {
+"n": "One For You, One For Me",
+"d": "Trade with other players.",
+"t": [
+1,
+5,
+15,
+30,
+50
+]
+},
+"Challenge_Combat_KillWith_Crits": {
+"n": "Hit 'Em Where it Hurts",
+"d": "Kill enemies with critical hits.",
+"t": [
+25,
+100,
+400,
+1000,
+2000
+]
+},
+"Challenge_DuelsWon": {
+"n": "Da Champ",
+"d": "Win duels with other players",
+"t": [
+5,
+10,
+15,
+20,
+25
+]
+},
+"Challenge_MovingKills": {
+"n": "Pain Train",
+"d": "Kill enemies while moving at full speed.",
+"t": [
+50,
+250,
+750,
+1500,
+2500
+]
+},
+"Challenge_Manufacturer_Atlas_DartTags": {
+"n": "Once Bitten",
+"d": "Tag enemies with Atlas tracker darts.",
+"t": [
+150,
+450,
+1250,
+2500,
+4000
+]
+},
+"Challenge_Manufacturer_Atlas_GrenadeTags": {
+"n": "No Escape",
+"d": "Tag enemies with Atlas tracker grenades.",
+"t": [
+75,
+250,
+500,
+1000,
+1500
+]
+},
+"Challenge_Manufacturer_Atlas_PuckTags": {
+"n": "Knuckle Puck",
+"d": "Tag enemies with Atlas tracker pucks.",
+"t": [
+50,
+150,
+400,
+650,
+1000
+]
+},
+"Challenge_Manufacturer_Dahl_Auto": {
+"n": "Going Loud",
+"d": "Kill enemies with Dahl weapons in full-auto mode.",
+"t": [
+50,
+100,
+250,
+500,
+1000
+]
+},
+"Challenge_Manufacturer_Hyperion_HighAccKills": {
+"n": "Keep It Tight",
+"d": "Kill enemies with Hyperion guns with increased accuracy.",
+"t": [
+75,
+150,
+300,
+750,
+1500
+]
+},
+"Challenge_Manufacturer_Hyperion_AbsorbAmmo": {
+"n": "I'll Take That",
+"d": "Absorb ammo with Hyperion weapon shield.",
+"t": [
+100,
+500,
+2000,
+5000,
+10000
+]
+},
+"Challenge_Manufacturer_Jakobs_RicochetKills": {
+"n": "Bank Shot",
+"d": "Kill enemies with Ricochet bullets with Jakobs weapons.",
+"t": [
+5,
+10,
+25,
+45,
+75
+]
+},
+"Challenge_Manufacturer_Jakobs_CritHits": {
+"n": "Between the Eyes",
+"d": "Get critical hits with Jakobs weapons.",
+"t": [
+100,
+250,
+500,
+1000,
+1500
+]
+},
+"Challenge_Manufacturer_Jakobs_CritKills": {
+"n": "The Old-Fashioned",
+"d": "Kill enemies with critical hits with Jakobs weapons.",
+"t": [
+25,
+50,
+100,
+200,
+400
+]
+},
+"Challenge_Manufacturer_Maliwan_DotKill": {
+"n": "Elementary",
+"d": "Kill enemies with status effect with Maliwan weapons.",
+"t": [
+50,
+100,
+250,
+500,
+1250
+]
+},
+"Challenge_Manufacturer_Tediore_TurretKills": {
+"n": "Yeets Shoots and Leaves",
+"d": "Kill enemies with Tediore shooting turrets.",
+"t": [
+25,
+50,
+100,
+250,
+500
+]
+},
+"Challenge_Manufacturer_Torgue_ImpactKills": {
+"n": "Howitzer Haymaker",
+"d": "Kill enemies with Torgue impact bullets.",
+"t": [
+100,
+200,
+400,
+750,
+1250
+]
+},
+"Challenge_Manufacturer_Torgue_SplashKills": {
+"n": "BOOM! Ker-SPLOOSH!",
+"d": "Kill enemies with Torgue weapon splash damage.",
+"t": [
+50,
+125,
+250,
+400,
+600
+]
+},
+"Challenge_Mission_OptionalObjectives": {
+"n": "The Hero We Need",
+"d": "Complete optional mission objectives.",
+"t": [
+10,
+25,
+50,
+75,
+100
+]
+},
+"Challenge_Mission_SideMissionsCompleted_Main": {
+"n": "Moonlighter",
+"d": "Complete side missions.",
+"t": [
+5,
+15,
+30,
+50,
+80
+]
+},
+"Challenge_Siren_Phasecast": {
+"n": "Throwing Hands",
+"d": "Kill enemies with Amara's Phasecast skills.",
+"t": [
+5,
+10,
+25,
+50,
+null
+]
+},
+"Challenge_Siren_Phasegrasp": {
+"n": "Choke Hold",
+"d": "Grab enemies with Amara's Phasegrasp skill.",
+"t": [
+5,
+10,
+25,
+50,
+125
+]
+},
+"Challenge_Siren_SoulSap": {
+"n": "Chicken Soup",
+"d": "Steal life from enemies with Amara's Soul Sap skill.",
+"t": [
+1000,
+5000,
+25000,
+100000,
+500000
+]
+},
+"Challenge_Siren_Glamour": {
+"n": "A Ten Is Talking",
+"d": "Confuse enemies with Amara's Glamour skill.",
+"t": [
+5,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Siren_Blitz": {
+"n": "Everyone Attack",
+"d": "Kill enemies with Amara's Blitz Melee.",
+"t": [
+5,
+10,
+25,
+50,
+100
+]
+},
+"Challenge_Operative_Barrier": {
+"n": "Can't Touch This",
+"d": "Use Zane's Barrier.",
+"t": [
+5,
+25,
+null,
+null,
+null
+]
+},
+"Challenge_Operative_DeterrenceField": {
+"n": "Shock Blocker",
+"d": "Stagger enemies with Zane's Deterrence Field.",
+"t": [
+5,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Gunner_IronBearBearFist": {
+"n": "Bear Knuckle Boxing",
+"d": "Kill enemies with Iron Bear's Bear Fist.",
+"t": [
+5,
+10,
+25,
+50,
+125
+]
+},
+"Challenge_Gunner_IronBearGrenadeLauncher": {
+"n": "Ka-Thunk",
+"d": "Kill enemies with Iron Bear's Grenade Launcher.",
+"t": [
+5,
+10,
+25,
+50,
+125
+]
+},
+"Challenge_Gunner_IronBearMinigun": {
+"n": "They Spinnin",
+"d": "Kill enemies with Iron Bear's Minigun.",
+"t": [
+5,
+10,
+25,
+50,
+125
+]
+},
+"Challenge_Gunner_IronBearRailgun": {
+"n": "On-Rails Shooter",
+"d": "Kill enemies with Iron Bear's Railgun.",
+"t": [
+5,
+10,
+25,
+50,
+125
+]
+},
+"Challenge_Gunner_IronBearSalamander": {
+"n": "Seared to Perfection",
+"d": "Kill enemies with Iron Bear's Salamander.",
+"t": [
+5,
+10,
+25,
+50,
+125
+]
+},
+"Challenge_Gunner_IronBearVanquisherPod": {
+"n": "Homing on the Range",
+"d": "Kill enemies with Iron Bear's Vanquisher Pod.",
+"t": [
+5,
+10,
+25,
+50,
+125
+]
+},
+"Challenge_Beastmaster_RakkAttack": {
+"n": "Angry Flap Flaps",
+"d": "Kill enemies with Rakk Attack!",
+"t": [
+5,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Beastmaster_JabberKills": {
+"n": "Prehensile Tale",
+"d": "Get pet kills with FL4K's Jabber.",
+"t": [
+10,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Beastmaster_SpiderantKills": {
+"n": "Snicker Snack",
+"d": "Get pet kills with FL4K's Spiderant.",
+"t": [
+10,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Beastmaster_SkagKills": {
+"n": "Good Good Boy",
+"d": "Get pet kills with FL4K's Skag.",
+"t": [
+10,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Vehicle_KillsWith_VehicleWeapons": {
+"n": "The Crow's Nest",
+"d": "Kill enemies using a vehicle mounted weapon.",
+"t": [
+50,
+150,
+300,
+500,
+750
+]
+},
+"Challenge_Vehicle_KillsWith_Ramming": {
+"n": "Up in My Grille",
+"d": "Kill enemies by ramming them with a vehicle.",
+"t": [
+5,
+15,
+30,
+50,
+75
+]
+},
+"Challenge_VehicleKill_Outrunner": {
+"n": "Outrun, Outlast",
+"d": "Kill enemies in an Outrunner.",
+"t": [
+25,
+100,
+200,
+350,
+500
+]
+},
+"Challenge_VehicleKill_Revolver": {
+"n": "You Spin Me Right Round",
+"d": "Kill enemies in a Cyclone.",
+"t": [
+25,
+100,
+200,
+350,
+500
+]
+},
+"Challenge_VehicleKill_Technical": {
+"n": "Hear Me Baby, Hold Together",
+"d": "Kill enemies in a Technical.",
+"t": [
+25,
+100,
+200,
+350,
+500
+]
+},
+"Challenge_Enemy_Frostbiters": {
+"n": "I Like The Cut Of Your Gibber",
+"d": "Kill frostbiters.",
+"t": [
+50,
+100,
+150,
+200,
+300
+]
+},
+"Challenge_Enemy_Bonded": {
+"n": "Scratch An Eldritch",
+"d": "Kill Bonded",
+"t": [
+150,
+450,
+1250,
+2000,
+3000
+]
+},
+"Challenge_Enemy_Wolven": {
+"n": "Torment's Howl",
+"d": "Kill wolven.",
+"t": [
+25,
+50,
+150,
+225,
+300
+]
+},
+"Challenge_Enemy_Kriches": {
+"n": "Chitinfall",
+"d": "Kill kriches.",
+"t": [
+25,
+50,
+150,
+225,
+300
+]
+},
+"Challenge_IO_CursehavenShutIns": {
+"n": "What A Wonderful Night To Have A Curse",
+"d": "Talk to Cursehaven's shut-in citizens.",
+"t": [
+2,
+4,
+6,
+8,
+10
+]
+},
+"Challenge_IO_MancubitesPet": {
+"n": "He Likes you",
+"d": "Pet Mancubite.",
+"t": [
+10,
+20,
+30,
+40,
+50
+]
+},
+"Challenge_Kill_RewardStat_DLC1_Done": {
+"n": "The Decommissioner",
+"d": "Kill Hyperion Enemies",
+"t": [
+null,
+null,
+null,
+null,
+4000
+]
+},
+"Challenge_Sabotage_RewardStat_DLC1_Done": {
+"n": "Bunch of Tossers",
+"d": "Kill jabbers.",
+"t": [
+50,
+100,
+250,
+500,
+1000
+]
+},
+"Challenge_JackHolo_AllDone": {
+"n": "Problems in Paradise",
+"d": "Kill Eden-6 creatures.",
+"t": [
+100,
+250,
+750,
+1250,
+2000
+]
+},
+"Challenge_Enemy_CasinoBots": {
+"n": "Dealer, No Deal",
+"d": "Kill Casino Bots.",
+"t": [
+25,
+50,
+150,
+225,
+300
+]
+},
+"Challenge_Enemy_FeralClaptrap": {
+"n": "Catharsis",
+"d": "Kill Scraptraps.",
+"t": [
+50,
+75,
+100,
+150,
+250
+]
+},
+"Challenge_Enemy_Group_Looter": {
+"n": "Should've Cashed Out",
+"d": "Kill Looters.",
+"t": [
+150,
+450,
+1250,
+2500,
+4000
+]
+},
+"Challenge_Enemy_Hyperion_Constructors": {
+"n": "Tear You Down to Build",
+"d": "Kill Constructors.",
+"t": [
+5,
+15,
+25,
+45,
+75
+]
+},
+"Challenge_Enemy_Hyperion_Loaders": {
+"n": "Really Melty Now",
+"d": "Kill Hyperion Enemies with corrosive damage.",
+"t": [
+25,
+75,
+225,
+400,
+1000
+]
+},
+"Challenge_Enemy_Hyperion_Surveyors": {
+"n": "It's a Bird, It's a Pain",
+"d": "Kill Surveyors.",
+"t": [
+25,
+50,
+150,
+225,
+300
+]
+},
+"Challenge_Enemy_Hyperion_Turrets": {
+"n": "No-Point Defense",
+"d": "Kill Hyperion Turrets.",
+"t": [
+25,
+50,
+150,
+225,
+300
+]
+},
+"Challenge_Enemy_Hyperion_SlotMachines": {
+"n": "Too-Hot Shots",
+"d": "Kill Mimic Machines",
+"t": [
+5,
+15,
+25,
+50,
+100
+]
+},
+"Challenge_Enemy_LoaderCorrosiveKill": {
+"n": "You Pass Butter",
+"d": "Kill Loaders.",
+"t": [
+50,
+150,
+450,
+900,
+1500
+]
+},
+"Challenge_IO_BlackjackChests": {
+"n": "Bet it all",
+"d": "Open Blackjack Chests.",
+"t": [
+5,
+15,
+30,
+50,
+75
+]
+},
+"Challenge_IO_SlotMachines": {
+"n": "Dingdingdingding!",
+"d": "Open Slot Machines.",
+"t": [
+25,
+100,
+250,
+750,
+1000
+]
+},
+"Challenge_IO_JackHolograms": {
+"n": "Let's Hear Him Out!",
+"d": "Use Jack Holograms.",
+"t": [
+1,
+3,
+5,
+8,
+11
+]
+},
+"Challenge_IO_FightClubWins": {
+"n": "Real Steal",
+"d": "Win bets at the fight club.",
+"t": [
+1,
+5,
+10,
+15,
+25
+]
+},
+"Challenge_IO_PrizeDoors": {
+"n": "Part the Velvet Rope",
+"d": "Open VIP Doors.",
+"t": [
+5,
+15,
+30,
+50,
+75
+]
+},
+"Challenge_Enemy_ALI_Psychos": {
+"n": "Qu'est-Ce Que C'est",
+"d": "Kill psychos in Krieg's Mind.",
+"t": [
+25,
+50,
+100,
+200,
+300
+]
+},
+"Challenge_Enemy_ALI_HyperionOfficers": {
+"n": "Demotion of the Notion",
+"d": "Kill Hyperion Officers in Krieg's Mind.",
+"t": [
+20,
+30,
+40,
+50,
+90
+]
+},
+"Challenge_Enemy_BulletRider": {
+"n": "Blackhearts of Darkness",
+"d": "Kill bullet riders in Krieg's Mind.",
+"t": [
+10,
+25,
+50,
+100,
+200
+]
+},
+"Challenge_Siren_Stillness": {
+"n": "Namaste Down Here",
+"d": "Trap enemies with Amara's Sillness of Mind skill.",
+"t": [
+3,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Operative_SNTRY": {
+"n": "Sent on Their Way",
+"d": "Kill enemies with Zane's SNTNL drone.",
+"t": [
+5,
+10,
+25,
+null,
+null
+]
+},
+"Challenge_Enemy_Indigenous_Eden6": {
+"n": "Problems in Paradise",
+"d": "Kill Eden-6 creatures.",
+"t": [
+100,
+250,
+750,
+1250,
+2000
+]
+}
+},
+"ttw": {
+"Challenge_Weapon_AssaultRifle_Kill": {
+"n": "Dire Rat-a-Tat-Tat",
+"d": "Slay foes with assault rifles.",
+"t": [
+null,
+null,
+250,
+null,
+1000
+]
+},
+"Challenge_Weapon_AssaultRifle_Crit": {
+"n": "An Eyeful of Rifle",
+"d": "Deal critical hits with Assault Rifles.",
+"t": [
+10,
+null,
+250,
+500,
+1000
+]
+},
+"Challenge_Weapon_Pistol_Kill": {
+"n": "That Was Ten Paces, Right?",
+"d": "Slay foes with pistols.",
+"t": [
+null,
+null,
+250,
+null,
+1000
+]
+},
+"Challenge_Weapon_Pistol_HipFireKill": {
+"n": "Fastest Hand in the Wibbles",
+"d": "Slay foes with hip-fired pistols.",
+"t": [
+null,
+null,
+null,
+250,
+500
+]
+},
+"Challenge_Weapon_Pistol_Crit": {
+"n": "Epistolary Drama",
+"d": "Deal critical hits with pistols.",
+"t": [
+null,
+null,
+null,
+null,
+1000
+]
+},
+"Challenge_Weapon_Shotgun_Kill": {
+"n": "Blunderblasted",
+"d": "Slay foes with Shotguns.",
+"t": [
+10,
+null,
+250,
+500,
+1000
+]
+},
+"Challenge_Weapon_Shotgun_CloseRangeKill": {
+"n": "Shotgun Reproach",
+"d": "Slay foes with shotguns at close range.",
+"t": [
+null,
+50,
+100,
+250,
+null
+]
+},
+"Challenge_Weapon_Shotgun_Crit": {
+"n": "Sunderdrome",
+"d": "Deal critical hits with shotguns.",
+"t": [
+null,
+null,
+250,
+null,
+1000
+]
+},
+"Challenge_Weapon_SniperRifle_Kill": {
+"n": "Long Guns",
+"d": "Slay foes with sniper rifles.",
+"t": [
+10,
+null,
+250,
+null,
+null
+]
+},
+"Challenge_Weapon_SniperRifle_UnawareKill": {
+"n": "Surprise Siesta",
+"d": "Slay unaware foes with sniper rifles.",
+"t": [
+5,
+25,
+50,
+null,
+null
+]
+},
+"Challenge_Weapon_SniperRifle_Crit": {
+"n": "Noggin Floggin",
+"d": "Deal critical hits with sniper rifles.",
+"t": [
+10,
+null,
+250,
+500,
+null
+]
+},
+"Challenge_Weapon_SMG_Kill": {
+"n": "Spray and Slay",
+"d": "Slay foes with SMGs.",
+"t": [
+null,
+null,
+250,
+null,
+1000
+]
+},
+"Challenge_Weapon_SMG_Crit": {
+"n": "Stinging Cloud of Lead",
+"d": "Deal critical hits with SMGs.",
+"t": [
+null,
+null,
+null,
+null,
+1000
+]
+},
+"Challenge_Weapon_Melee_Kill": {
+"n": "Good Old Fashioned Chop-Chop",
+"d": "Slay foes with melee weapons.",
+"t": [
+null,
+25,
+null,
+100,
+null
+]
+},
+"Challenge_Kill_Crit": {
+"n": "How You Like That?",
+"d": "Slay foes with critical hits.",
+"t": [
+null,
+null,
+null,
+null,
+1000
+]
+},
+"Challenge_ShieldDamageTaken": {
+"n": "Untouchable",
+"d": "Absorb damage with your ward.",
+"t": [
+null,
+null,
+null,
+null,
+100000
+]
+},
+"Challenge_Combat_ExplosiveHazardKill": {
+"n": "Cask of Whoop Ass",
+"d": "Slay foes with exploding barrels and hazards.",
+"t": [
+null,
+null,
+null,
+null,
+100
+]
+},
+"Challenge_Weapon_Spell_Kill": {
+"n": "No Mere Illusions",
+"d": "Slay foes with spells.",
+"t": [
+null,
+null,
+null,
+250,
+500
+]
+},
+"Challenge_Weapon_Spell_Multikill": {
+"n": "This Spells Disaster!",
+"d": "Slay 5 foes with spells in 5 seconds or less.",
+"t": [
+5,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Enemy_Any": {
+"n": "Boomtown for Baddos",
+"d": "Slay foes.",
+"t": [
+null,
+null,
+null,
+null,
+6000
+]
+},
+"Challenge_Enemy_Crab": {
+"n": "No Pinch",
+"d": "Slay crabs.",
+"t": [
+null,
+null,
+750,
+null,
+2500
+]
+},
+"Challenge_Enemy_Cyclops": {
+"n": "Eye Guys",
+"d": "Slay cyclops.",
+"t": [
+50,
+250,
+750,
+null,
+null
+]
+},
+"Challenge_Enemy_Eyeclops": {
+"n": "Sorry I Was Bossy and Monstrous",
+"d": "Slay eyeclops.",
+"t": [
+50,
+250,
+null,
+1500,
+null
+]
+},
+"Challenge_Enemy_Goblin": {
+"n": "Pissy Little Brussels Sprouts",
+"d": "Slay goblins.",
+"t": [
+null,
+null,
+null,
+1500,
+2500
+]
+},
+"Challenge_Enemy_Mimic": {
+"n": "Chestburster",
+"d": "Slay mimics.",
+"t": [
+null,
+null,
+50,
+80,
+125
+]
+},
+"Challenge_Enemy_Mushroom": {
+"n": "Truffle Scuffle",
+"d": "Slay mushrooms.",
+"t": [
+null,
+null,
+750,
+1500,
+null
+]
+},
+"Challenge_Enemy_Naga": {
+"n": "Kick Some Asp",
+"d": "Slay Coiled.",
+"t": [
+null,
+null,
+750,
+1500,
+2500
+]
+},
+"Challenge_Enemy_Shark": {
+"n": "Vin Warned Us",
+"d": "Slat seawargs.",
+"t": [
+null,
+null,
+750,
+1500,
+2500
+]
+},
+"Challenge_Enemy_Skeleton": {
+"n": "Nyah Yourself",
+"d": "Slay skeletons",
+"t": [
+null,
+null,
+null,
+null,
+2500
+]
+},
+"Challenge_Enemy_Troll": {
+"n": "The Bell Trolls For Thee",
+"d": "Slay trolls.",
+"t": [
+null,
+250,
+null,
+1500,
+null
+]
+},
+"Challenge_Enemy_Wyvern": {
+"n": "Dragon(ish) Slayer",
+"d": "Slay wyverns.",
+"t": [
+null,
+250,
+750,
+1500,
+null
+]
+},
+"Challenge_Enemy_Splotch": {
+"n": "What Even Was That",
+"d": "Slay splotches.",
+"t": [
+null,
+250,
+null,
+750,
+2500
+]
+},
+"Challenge_Enemy_Badass": {
+"n": "Badass? Deadass.",
+"d": "Slay Badass foes.",
+"t": [
+null,
+null,
+null,
+200,
+800
+]
+},
+"Challenge_Boss_Banshee": {
+"n": "Screeee!",
+"d": "Defeat the Banshee.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Boss_DragonLord": {
+"n": "Tyrant's Fall",
+"d": "Defeat the Dragon Lord",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Boss_Knightmare": {
+"n": "Shot to Trot",
+"d": "Defeat Knight Mare.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Miniboss_Parasite": {
+"n": "Stalk Blocked",
+"d": "Defeat the Parasite in Tangledrift.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Miniboss_Ribula": {
+"n": "Dead First",
+"d": "Defeat Ribula.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Miniboss_LeChance": {
+"n": "The Taming of the Crew",
+"d": "Defeat LaChance.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Miniboss_Sarilla": {
+"n": "Coiled, Foiled.",
+"d": "Defeat Salissa.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Miniboss_Vorcanar": {
+"n": "Gobsmacked",
+"d": "Defeat Vorcanar.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Miniboss_Wastard": {
+"n": "The Hexorcist",
+"d": "Defeat the Wastard's possessed body.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Miniboss_ZombieQueen": {
+"n": "Cuties Smartie",
+"d": "Defeat Zomboss.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Barbarian_SlayFrozenFoes": {
+"n": "Mad Shatter",
+"d": "As a Brr-Zerker, slay frozen enemies with your melee weapon.",
+"t": [
+10,
+null,
+100,
+250,
+null
+]
+},
+"Challenge_ClawKnight_SlayWithHammer": {
+"n": "Everything's A Nail",
+"d": "As a Clawbringer, slay foes with your hammer.",
+"t": [
+5,
+null,
+null,
+null,
+500
+]
+},
+"Challenge_GunMage_SlaySkeeps": {
+"n": "I Herd That",
+"d": "As a Spellshot, slay Skeeps.",
+"t": [
+10,
+50,
+null,
+null,
+null
+]
+},
+"Challenge_Necromancer_LeechHealth": {
+"n": "I Sup Of Thee",
+"d": "|As a Graveborn, leech health from your foes using the Dark Magic element.",
+"t": [
+200,
+null,
+null,
+null,
+20000
+]
+},
+"Challenge_Ranger_SlayWhileAiming": {
+"n": "Scope Creep",
+"d": "As a Spore Warden, slay foes while aiming down the scopes of your gun.",
+"t": [
+10,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Rogue_SlayWithKnife": {
+"n": "Knife's Out",
+"d": "As a Stabbomancer, slay foes with your Ghost Blade action skill.",
+"t": [
+10,
+null,
+null,
+null,
+500
+]
+},
+"Challenge_Level10": {
+"n": "A Recent Hope",
+"d": "Reach level 10.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Level20": {
+"n": "Hero Protagonist",
+"d": "Reach level 20.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Level30": {
+"n": "Wyvernheart",
+"d": "Reach level 30.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Level40": {
+"n": "Living Legend",
+"d": "Reach level 40.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Console_Chaos_Level_10": {
+"n": "\"You Mean the Chaos Levels?\"",
+"d": "Reach Chaos level 10.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Console_Chaos_Level_20": {
+"n": "Controled Chaos",
+"d": "Reach Chaos level 20.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Console_Chaos_Complete": {
+"n": "Thank the Maker",
+"d": "Complete Chaos Chamber runs.",
+"t": [
+1,
+10,
+null,
+null,
+100
+]
+},
+"Challenge_Console_RevivePartner": {
+"n": "Grab My Hand!",
+"d": "Revive an ally",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Console_SecondWindBadassOrBoss": {
+"n": "Reversal of Fates",
+"d": "Get a Death Save off a badass foe or a boss.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Console_FindEnchantedLegendary": {
+"n": "Put the RNG in Orange",
+"d": "Find an enchanted legendary item in the wild.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Console_Cosmetic": {
+"n": "Shop, Drop, and Roleplay",
+"d": "Pick up and redeem a cosmetic item.",
+"t": [
+null,
+null,
+null,
+null,
+100
+]
+},
+"Challenge_Console_ReRollEnchantment": {
+"n": "Keep On Rollin",
+"d": "Enchant or re-enchant your gear.",
+"t": [
+null,
+null,
+25,
+null,
+100
+]
+},
+"Challenge_Console_Overworld_Encampments": {
+"n": "Fired Festival",
+"d": "Clear out encampments in the Overworld.",
+"t": [
+null,
+null,
+null,
+25,
+50
+]
+},
+"Challenge_Console_CompleteAllSideMissions": {
+"n": "Completionist Is Next to Godliness",
+"d": "Complete side quests",
+"t": [
+null,
+null,
+null,
+null,
+48
+]
+},
+"Challenge_Overworld_EncampmentsCleared": {
+"n": "Fired Festival",
+"d": "Clear out encampments in the Overworld.",
+"t": [
+null,
+null,
+null,
+25,
+50
+]
+},
+"Challenge_Overworld_MiniDungeonsCleared": {
+"n": "Ruler of the Over and Under",
+"d": "Clear mini-dungeons in the Overworld.",
+"t": [
+null,
+null,
+null,
+25,
+50
+]
+},
+"Challenge_Overworld_EncountersCleared": {
+"n": "Mow the Tall Grass",
+"d": "Defeat random encounters in the Overworld.",
+"t": [
+null,
+8,
+24,
+48,
+90
+]
+},
+"Challenge_Overworld_EnemiesStunned": {
+"n": "Back Off!",
+"d": "Punch an enemy chasing you in the Overworld.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Economy_ItemsSold": {
+"n": "That Clinking Clanking Sound",
+"d": "Sell items to vending machines.",
+"t": [
+null,
+null,
+null,
+null,
+1000
+]
+},
+"Challenge_Economy_LootCash": {
+"n": "Crypt O' Currency",
+"d": "Pick up gold.",
+"t": [
+null,
+null,
+null,
+null,
+1000000
+]
+},
+"Challenge_Economy_LootEGC": {
+"n": "To the Moon",
+"d": "Pick up Moon Orbs",
+"t": [
+null,
+null,
+null,
+null,
+1000
+]
+},
+"Challenge_Economy_COOPTrade": {
+"n": "Take This",
+"d": "Trade with another player.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Economy_MaxCash1": {
+"n": "Bursting Coffers",
+"d": "Have at least 100,000 gold.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Economy_MaxCash2": {
+"n": "Goldionaire",
+"d": "Have at least 100,000,000 gold.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Economy_MaxAllSDUs": {
+"n": "Mule Character",
+"d": "Purchase every inventory upgrade.",
+"t": [
+9,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Economy_Enchantments": {
+"n": "Keep On Rollin",
+"d": "Enchant or re-enchant your gear.",
+"t": [
+null,
+null,
+25,
+null,
+100
+]
+},
+"Challenge_Elemental_Kills_Fire": {
+"n": "Seared to Perfection",
+"d": "Slay foes with Fire damage.",
+"t": [
+10,
+null,
+250,
+500,
+1000
+]
+},
+"Challenge_Elemental_Kills_Shock": {
+"n": "The Shattering Light",
+"d": "Slay foes with Lightning damage.",
+"t": [
+null,
+null,
+250,
+500,
+null
+]
+},
+"Challenge_Elemental_Kills_Cryo": {
+"n": "Iceheart",
+"d": "Slay foes with Frost damage.",
+"t": [
+10,
+null,
+250,
+500,
+1000
+]
+},
+"Challenge_Elemental_Kills_Poison": {
+"n": "Induce Vomiting",
+"d": "|Slay foes with Poison damage.",
+"t": [
+10,
+100,
+250,
+500,
+1000
+]
+},
+"Challenge_Elemental_Kills_DarkMagic": {
+"n": "Void Touched",
+"d": "Slay foes with Dark Magic damage.",
+"t": [
+10,
+100,
+250,
+500,
+1000
+]
+},
+"Challenge_Elemental_Kills_StatusEffect": {
+"n": "Elementalist",
+"d": "Finish off foes with Status Effects.",
+"t": [
+null,
+null,
+null,
+null,
+500
+]
+},
+"Challenge_HealthAndRecovery_SecondWinds": {
+"n": "Death, a Lover Spurned",
+"d": "Get Death Saves.",
+"t": [
+null,
+null,
+null,
+null,
+50
+]
+},
+"Challenge_HealthAndRecovery_BadassSecondWind": {
+"n": "Reversal of Fates",
+"d": "Get a Death Save off a badass foe or a boss.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_HealthAndRecovery_CoopRevive": {
+"n": "Grab My Hand!",
+"d": "Revive an ally",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_HealthAndRecovery_HealthPickups": {
+"n": "Balanced Humours",
+"d": "Pick up health potions.",
+"t": [
+null,
+null,
+null,
+null,
+600
+]
+},
+"Challenge_Loot_Rare": {
+"n": "Adventure Kit",
+"d": "Loot or purchase rare items.",
+"t": [
+null,
+null,
+null,
+null,
+125
+]
+},
+"Challenge_Loot_VeryRare": {
+"n": "Every Epic Needs a Hero",
+"d": "Loot or purchase epic items.",
+"t": [
+null,
+null,
+null,
+null,
+75
+]
+},
+"Challenge_Loot_Legendary": {
+"n": "Splinters of Honor",
+"d": "Loot or purchase legendary items.",
+"t": [
+null,
+null,
+null,
+15,
+30
+]
+},
+"Challenge_Loot_Lootables": {
+"n": "No Stone Unturned",
+"d": "Open lootable objects.",
+"t": [
+null,
+null,
+null,
+null,
+2500
+]
+},
+"Challenge_Loot_WhiteChests": {
+"n": "Coffer Offers",
+"d": "Open basic chests.",
+"t": [
+null,
+null,
+null,
+null,
+100
+]
+},
+"Challenge_Loot_RedChests": {
+"n": "Chest Intentions",
+"d": "Open red chests.",
+"t": [
+null,
+null,
+null,
+40,
+75
+]
+},
+"Challenge_Loot_Weapons": {
+"n": "Have Gun!",
+"d": "Loot weapons.",
+"t": [
+null,
+null,
+null,
+500,
+1000
+]
+},
+"Challenge_Loot_MeleeWeapons": {
+"n": "Sworderlands",
+"d": "Loot melee weapons.",
+"t": [
+null,
+null,
+null,
+500,
+1000
+]
+},
+"Challenge_Loot_Spells": {
+"n": "Voracious Reader",
+"d": "Loot spells.",
+"t": [
+null,
+null,
+null,
+500,
+1000
+]
+},
+"Challenge_Loot_Wards": {
+"n": "Wards and All",
+"d": "Loot wards.",
+"t": [
+null,
+null,
+250,
+null,
+1000
+]
+},
+"Challenge_Loot_Armors": {
+"n": "Dressed for Battle",
+"d": "Loot armor.",
+"t": [
+null,
+null,
+null,
+500,
+1000
+]
+},
+"Challenge_Loot_Amulets": {
+"n": "Protect Ya Neck",
+"d": "Loot amulets.",
+"t": [
+null,
+null,
+250,
+null,
+1000
+]
+},
+"Challenge_Loot_Rings": {
+"n": "One Bling to Rule Them All",
+"d": "Loot rings.",
+"t": [
+null,
+null,
+250,
+null,
+1000
+]
+},
+"Challenge_Loot_EnchantedLegendary": {
+"n": "Put the RNG in Orange",
+"d": "Find an enchanted legendary item in the wild.",
+"t": [
+1,
+null,
+null,
+null,
+null
+]
+},
+"Challenge_Loot_MayhemGear": {
+"n": "Touched by Madness",
+"d": "Loot chaos-imbued items.",
+"t": [
+null,
+null,
+50,
+100,
+250
+]
+},
+"Challenge_Mission_Side_CompleteAll": {
+"n": "Completionist Is Next to Godliness",
+"d": "Complete side quests",
+"t": [
+null,
+null,
+null,
+null,
+48
+]
+},
+"Challenge_Mission_OptionalObjectives": {
+"n": "Hungry for Responsibility",
+"d": "Complete Optional quest objectives.",
+"t": [
+null,
+null,
+50,
+null,
+null
+]
+}
+}
+}
