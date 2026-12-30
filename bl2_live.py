@@ -41,6 +41,7 @@ import bl1_details  # noqa: E402
 import bl1_save  # noqa: E402
 import bl2_places  # noqa: E402
 import zone_now  # noqa: E402
+import other_challenges  # noqa: E402
 
 PAGE_HEAD = """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -161,9 +162,7 @@ PAGE_HEAD = """<!doctype html>
  .det li .st{{font-size:.72rem;color:var(--warn)}}
  .det li .pl{{flex-basis:100%;padding-left:1.8em;font-size:.76rem;color:var(--dim)}}
  .det .dnote{{font-size:.76rem;color:var(--dim);margin:6px 0 0;line-height:1.4}}
- .wrap:not([data-game=bl2]):not([data-game=tps]) .tabs,
- .wrap:not([data-game=bl2]):not([data-game=tps]) .p-challenges{{display:none}}
- .wrap:not([data-game=bl2]):not([data-game=tps]) .p-steam{{display:block}}
+ /* every game now has a Challenges tab: only the tab switch hides a pane */
  .p-steam .ring{{background:conic-gradient(var(--g1) calc(var(--p)*1%),var(--line) 0)}}
  .p-steam h1{{background-image:linear-gradient(90deg,var(--g2),var(--g1))}}
  .p-steam .big>i{{background:linear-gradient(90deg,var(--g1),var(--g2))}}
@@ -264,10 +263,10 @@ PAGE_HEAD = """<!doctype html>
  @media (min-width:2400px){{ html{{font-size:22px}} .wrap{{max-width:2800px}} }}
  @media (prefers-reduced-motion:reduce){{ *{{animation:none!important;transition:none!important}} }}
 {theme_css}
-</style></head><body><div class="wrap" id="w" data-tab="{tab}" data-sort="{sort}" data-game="{game}" data-char="{char}" data-only="{only}" data-got="{got}" data-sec="{sec}">
+</style></head><body><div class="wrap" id="w" data-tab="{tab}" data-sort="{sort}" data-game="{game}" data-char="{char}" data-only="{only}" data-got="{got}" data-sec="{sec}" data-theme="{theme}">
 <div id="t">{body}</div>
 <p class="sub" id="s" hidden>{sub}</p>
-<p class="note"><span class="chip live" id="live">{live}</span> &nbsp;<span id="n">{note}</span></p>
+<p class="note"><span class="chip live" id="live">{live}</span> &nbsp;<span id="n">{note}</span> &nbsp;<a class="chip thm" id="th" href="#" role="button"><span id="thl">{theme_label}</span></a></p>
 </div>
 <script>
 /* Progressive enhancement only: if this fails, the server-rendered content
@@ -293,6 +292,26 @@ PAGE_HEAD = """<!doctype html>
   }}
   var wrap = document.getElementById('w');
   var q = new URLSearchParams(location.search);
+  try {{   // the skin switch: ?theme=0/1 wins, else the device remembers
+    if (q.has('theme')) localStorage.setItem('bl2.theme', wrap.dataset.theme);
+    else if (localStorage.getItem('bl2.theme') === '0' && wrap.dataset.theme !== '0') {{
+      q.set('theme', '0'); q.set('tab', wrap.dataset.tab); q.set('game', wrap.dataset.game || '');
+      location.replace('?' + q.toString()); return;
+    }}
+  }} catch (e) {{}}
+  function thLabel() {{ var el = document.getElementById('thl'); if (el) el.textContent = wrap.dataset.theme === '0' ? {theme_off_js} : {theme_on_js}; }}
+  thLabel();
+  document.addEventListener('click', function (ev) {{
+    var b = ev.target.closest && ev.target.closest('#th');
+    if (!b) return;
+    ev.preventDefault();
+    var next = wrap.dataset.theme === '0' ? '1' : '0';
+    try {{ localStorage.setItem('bl2.theme', next); }} catch (e) {{}}
+    var p = new URLSearchParams(location.search);
+    p.set('theme', next); p.set('tab', wrap.dataset.tab); p.set('game', wrap.dataset.game || '');
+    ['sort', 'only', 'got', 'sec', 'char'].forEach(function (k) {{ if (wrap.dataset[k]) p.set(k, wrap.dataset[k]); }});
+    location.search = '?' + p.toString();
+  }});
   if (location.hash === '#steam' || location.hash === '#challenges') wrap.dataset.tab = location.hash.slice(1);
   try {{   // nothing in the address: reuse the last choices made on this device
     if (!q.has('sort') && localStorage.getItem('bl2.sort')) wrap.dataset.sort = localStorage.getItem('bl2.sort');
@@ -412,7 +431,7 @@ SORTS = ('rarity', 'zone')
 
 def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: str = 'rarity',
                 game: Optional[str] = None, char: Optional[str] = None, only: bool = False,
-                got: bool = True, sec: bool = False) -> str:
+                got: bool = True, sec: bool = False, theme: bool = True) -> str:
     """Server-side render, so the dashboard never depends on JavaScript."""
     payload = live.payload(game, char)
     return PAGE_HEAD.format(refresh=refresh,
@@ -421,7 +440,11 @@ def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: s
                             only='1' if only else '0',
                             got='1' if got else '0',
                             sec='1' if sec else '0',
-                            theme_css=theme_css(),
+                            theme='1' if theme else '0',
+                            theme_css=theme_css(theme),
+                            theme_label=_esc(i18n.t('ui_theme_on' if theme else 'ui_theme_off')),
+                            theme_on_js=json.dumps(i18n.t('ui_theme_on')),
+                            theme_off_js=json.dumps(i18n.t('ui_theme_off')),
                             easter=easter_egg(),
                             tab=tab if tab in TABS else TABS[0],
                             sort=sort if sort in SORTS else SORTS[0],
@@ -711,7 +734,7 @@ def easter_egg() -> str:
             .replace('__LINES__', json.dumps(lines, ensure_ascii=False)))
 
 
-def theme_css() -> str:
+def theme_css(theme: bool = True) -> str:
     """Per-game colours: the Steam tab takes the palette of the game picked in it."""
     rules = []
     for key, t in steam_achievements.THEMES.items():
@@ -724,7 +747,7 @@ def theme_css() -> str:
     # Local restyle: an untracked theme.local.css next to this file is appended last, so a
     # custom look survives git pulls without touching tracked files.
     local = os.path.join(HERE, 'theme.local.css')
-    if os.path.exists(local):
+    if theme and os.path.exists(local):
         try:
             with open(local, encoding='utf-8') as fh:
                 rules.append(fh.read())
@@ -917,19 +940,29 @@ class Live:
             with tracker.lock:
                 state = tracker.state
         place = self.where(game, state, char)
-        ch_count = (f'{len(state["done"])}/{state["required_count"]}' if state
-                    else ('—' if tracker.save is None else '…'))
-        tab_game = 'tps' if game == 'tps' else 'bl2'
+        if game in ('bl2', 'tps'):
+            ch_count = (f'{len(state["done"])}/{state["required_count"]}' if state
+                        else ('—' if tracker.save is None else '…'))
+            ch_html = tracker.challenges_html(place)
+        elif game in other_challenges.GAMES:
+            ch = other_challenges.page(game, char)
+            if ch.get('total'):
+                ch_count = f'{ch["done"]}/{ch["total"]}'
+            elif ch.get('done'):
+                ch_count = str(ch['done'])
+            else:
+                ch_count = '—'
+            ch_html = ch['html']
+        else:
+            ch_count, ch_html = '—', ''
         st_count = f'{steam["unlocked"]}/{steam["total"]}' if steam else ('…' if found else '—')
-        # The game bar comes first. Only BL2 (Challenge Accepted) and the Pre-Sequel (Challenger)
-        # have a "complete every challenge" achievement, so the tab bar only shows on those two
-        # (CSS, keyed on the wrap's data-game); other games go straight to their Steam achievements.
+        # Every game has both tabs; CSS (keyed on the wrap's data-tab) shows the active pane.
         return (self.games_bar(game) + '<nav class="tabs">'
-                f'<a class="tab" data-t="challenges" href="?tab=challenges&amp;game={tab_game}">{e(i18n.t("tab_challenges"))}'
+                f'<a class="tab" data-t="challenges" href="?tab=challenges&amp;game={game or ""}">{e(i18n.t("tab_challenges"))}'
                 f'<span class="count num">{ch_count}</span></a>'
-                f'<a class="tab" data-t="steam" href="?tab=steam&amp;game={tab_game}">{e(i18n.t("tab_steam"))}'
+                f'<a class="tab" data-t="steam" href="?tab=steam&amp;game={game or ""}">{e(i18n.t("tab_steam"))}'
                 f'<span class="count num">{st_count}</span></a></nav>'
-                f'<div class="p-challenges">{tracker.challenges_html(place)}</div>'
+                f'<div class="p-challenges">{ch_html}</div>'
                 f'<div class="p-steam">{self.steam_html(steam, state, game, watcher, char, place)}</div>')
 
     def where(self, game: Optional[str], state: Optional[Dict[str, Any]],
@@ -1520,7 +1553,8 @@ def run_server(live: Live, port: int, host: str = '127.0.0.1') -> None:
                 self._send(render_page(live, tab=tab, sort=sort, game=game, char=char,
                                        only=(query.get('only') or ['0'])[0] == '1',
                                        got=(query.get('got') or ['1'])[0] != '0',
-                                       sec=(query.get('sec') or ['0'])[0] == '1').encode('utf-8'),
+                                       sec=(query.get('sec') or ['0'])[0] == '1',
+                                       theme=(query.get('theme') or ['1'])[0] != '0').encode('utf-8'),
                            'text/html; charset=utf-8')
             except Exception as exc:  # noqa: BLE001 - never leave the browser hanging
                 try:

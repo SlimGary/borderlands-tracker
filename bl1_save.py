@@ -69,7 +69,12 @@ class _Reader:
 
 
 def parse(data: bytes) -> Dict[str, Any]:
-    """{'character', 'class', 'level', 'station', 'missions': {code: best status}, 'stats': {id: value}}."""
+    """{'character', 'class', 'level', 'station', 'missions': {code: best status},
+    'stats': {id: value}, 'challenges': {challenge id: value}}.
+
+    The stats block holds the game's challenge records: each one is a byte id, a short
+    ("static") and the counter value, read here as one 7-byte <HBi record whose low byte
+    is the challenge id."""
     if data[:3] != b'WSG' or data[7:11] != b'PLYR':
         raise SaveError('not a Borderlands 1 save')
     r = _Reader(data)
@@ -85,12 +90,14 @@ def parse(data: bytes) -> Dict[str, Any]:
         r.skip_records(9, 5)                # items
         r.skip_ints(2)                      # backpack size, weapon slots
         r.skip_records(14, 5)               # weapons
-        r.skip_ints(3)                      # counters: block size, id, size
-        stats = {}
-        for _ in range(r._unpack('<H')):
+        r.skip_ints(3)                      # challenge block: total size, block id, data size
+        stats: Dict[int, int] = {}
+        challenges: Dict[int, int] = {}
+        for _ in range(r._unpack('<H')):    # records: id (u8), static (i16), value (i32)
             key, _kind, value = struct.unpack_from('<HBi', data, r.pos)
             r.pos += 7
             stats[key] = value
+            challenges[key & 0xFF] = value
         r.skip_records(1, 0)                # fast travel stations reached
         station = r.text()                  # last one used
         r.skip_ints(8)
@@ -112,7 +119,7 @@ def parse(data: bytes) -> Dict[str, Any]:
         raise SaveError(f'truncated save: {exc}') from exc
     who = next((label for key, label in CLASSES.items() if key in class_path), '?')
     return {'character': name or who, 'class': who, 'level': level, 'station': station,
-            'missions': missions, 'stats': stats}
+            'missions': missions, 'stats': stats, 'challenges': challenges}
 
 
 def read(path: str) -> Dict[str, Any]:
