@@ -776,7 +776,7 @@ def render_page(live: 'Live', refresh: int = 2, tab: str = 'challenges', sort: s
     """Server-side render, so the dashboard never depends on JavaScript."""
     payload = live.payload(game, char)
     splash = ''
-    if theme:
+    if theme and has_theme():
         who_name = _steam_persona() or i18n.t('sp_hunter')
         viewer = viewer or _steam_login()[0]      # no link: the PC's own Steam account decides
         sub = _splash_sub(viewer)
@@ -1084,6 +1084,11 @@ def easter_egg() -> str:
             path = None
     return (EASTER_EGG.replace('__FIGURE__', figure).replace('__PATH__', json.dumps(path))
             .replace('__LINES__', json.dumps(lines, ensure_ascii=False)))
+
+
+def has_theme() -> bool:
+    """True when theme.local.css ships with this install (splash/styles depend on it)."""
+    return os.path.exists(os.path.join(HERE, 'theme.local.css'))
 
 
 def theme_css(theme: bool = True) -> str:
