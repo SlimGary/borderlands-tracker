@@ -578,7 +578,7 @@ PAGE_HEAD = """<!doctype html>
   function thLabel() {{ var el = document.getElementById('thl'); if (el) el.textContent = wrap.dataset.theme === '0' ? {theme_off_js} : {theme_on_js}; }}
   thLabel();
   var sp0 = document.getElementById('splash');
-  if (sp0) setTimeout(function () {{ if (sp0.parentNode) sp0.parentNode.removeChild(sp0); }}, 3450);
+  if (sp0) setTimeout(function () {{ if (sp0.parentNode) sp0.parentNode.removeChild(sp0); }}, 5450);
   document.addEventListener('click', function (ev) {{
     var b = ev.target.closest && ev.target.closest('#th');
     if (!b) return;
@@ -690,7 +690,7 @@ PAGE_HEAD = """<!doctype html>
     var n = el.querySelector('.sp-name'); if (n) {{ n.textContent = nm; if (nm.length > 16) n.classList.add('long'); }}
     var sb = el.querySelector('.sp-sub'); if (sb) sb.textContent = (gkey || '').toUpperCase();
     document.body.appendChild(el);
-    setTimeout(function () {{ if (el.parentNode) el.parentNode.removeChild(el); }}, 3450);
+    setTimeout(function () {{ if (el.parentNode) el.parentNode.removeChild(el); }}, 5450);
   }}
   function checkAch(j) {{
     if (!j || !j.unlocked) return;
